@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile — Brafé</title>
+  <link rel="icon" href="assets/images/logo/Brafe-02-bg.png">
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/nav-footer.css">
+  <link rel="stylesheet" href="assets/css/profile.css">
+</head>
+
+<body>
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div class="top-bar-left d-flex align-items-center gap-3">
+        <span><i class="bi bi-clock me-1"></i>Open Daily: 7:00 AM - 10:00 PM</span>
+        <span class="d-none d-md-inline"><i class="bi bi-geo-alt me-1"></i>Phnom Penh, Cambodia</span>
+      </div>
+      <div class="top-bar-right d-flex align-items-center gap-3">
+        <a href="tel:+855235550142"><i class="bi bi-telephone me-1"></i>+855 23 555 0142</a>
+        <div class="lang-switch">
+          <a href="#" class="active">EN</a>
+          <span>|</span>
+          <a href="#">KH</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top main-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="brand-logo-box">
+          <img src="assets/images/logo/Brafe-02-bg.png" alt="Brafe Logo" class="brand-logo">
+        </span>
+        <div class="brand-name">
+          <span class="brand-title">Brafé</span>
+          <small class="brand-sub d-block">Study Café & Library</small>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto my-3 my-lg-0 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#spaces">Spaces</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#library">Library</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="menu.html">Menu</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#about">About us</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions d-flex align-items-center gap-2">
+          <a href="cart.html" class="cart-btn" title="View Cart">
+            <i class="bi bi-bag"></i>
+            <span class="cart-count" id="cart-count">4</span>
+          </a>
+
+          <div class="dropdown">
+            <button class="profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown">
+              <span class="profile-avatar">
+                <i class="bi bi-person-fill"></i>
+              </span>
+              <span>Profile</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end profile-menu">
+              <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i>My Account</a></li>
+              <li><a class="dropdown-item" href="profile.html#bookings"><i class="bi bi-calendar-check me-2"></i>My Bookings</a></li>
+              <li><a class="dropdown-item" href="profile.html#books"><i class="bi bi-bookmark me-2"></i>Saved Books</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="index.html"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="profile-header">
+    <div class="container">
+      <div class="profile-breadcrumb">
+        <a href="index.html">Home</a> / <span>Student Profile</span>
+      </div>
+      <h1 class="section-title mb-1">My Student Profile</h1>
+      <p class="section-description mb-0">
+        Manage your student membership, study desk bookings, and borrowed library books.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Profile Section -->
+  <section class="section-light">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- Left Column: Student Info & Membership Pass -->
+        <div class="col-lg-4">
+          <div class="profile-card">
+            <div class="profile-avatar-lg">
+              <i class="bi bi-person-fill"></i>
+            </div>
+            <h3 class="profile-name">Sokha Chan</h3>
+            <p class="profile-major">Computer Science • Year 3 (RUPP)</p>
+            <span class="student-id-badge">
+              <i class="bi bi-card-heading me-1 text-sage"></i>ID: BRF-2026-084
+            </span>
+
+            <div class="profile-stats">
+              <div>
+                <div class="profile-stat-num">42h</div>
+                <div class="profile-stat-label">Study Hours</div>
+              </div>
+              <div>
+                <div class="profile-stat-num">6</div>
+                <div class="profile-stat-label">Books Read</div>
+              </div>
+              <div>
+                <div class="profile-stat-num">180</div>
+                <div class="profile-stat-label">Café Points</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="membership-card">
+            <span class="badge badge-sage mb-2">Active Membership</span>
+            <h4>Student Monthly Pass</h4>
+            <p class="mb-0">
+              Unlimited quiet zone desk access, borrow up to 3 books home, and 15% off all café drinks.
+            </p>
+            <div class="membership-meta">
+              <span><i class="bi bi-calendar3 me-1"></i>Valid until Dec 31, 2026</span>
+              <a href="index.html#pricing" class="text-white fw-semibold">Renew</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Account Form, Bookings, Saved Books -->
+        <div class="col-lg-8">
+
+          <!-- 1. Personal Information -->
+          <div class="profile-box" id="account">
+            <div class="profile-box-header">
+              <h4 class="profile-box-title"><i class="bi bi-person-gear me-2 text-sage"></i>Account Details</h4>
+              <span class="badge badge-cream">Verified Student</span>
+            </div>
+
+            <form id="profile-form">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label small text-secondary">Full Name</label>
+                  <input type="text" class="form-control" value="Sokha Chan">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-secondary">Email Address</label>
+                  <input type="email" class="form-control" value="sokha.chan@rupp.edu.kh">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-secondary">Phone Number</label>
+                  <input type="text" class="form-control" value="+855 12 345 678">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-secondary">Preferred Study Zone</label>
+                  <select class="form-select">
+                    <option selected>Silent Reading Room</option>
+                    <option>Group Study Pod</option>
+                    <option>Window Coffee Corner</option>
+                  </select>
+                </div>
+                <div class="col-12 mt-3">
+                  <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- 2. My Bookings -->
+          <div class="profile-box" id="bookings">
+            <div class="profile-box-header">
+              <h4 class="profile-box-title"><i class="bi bi-calendar-check me-2 text-sage"></i>My Space Bookings</h4>
+              <a href="index.html#spaces" class="small text-sage fw-semibold">+ New Booking</a>
+            </div>
+
+            <div class="booking-item">
+              <div class="booking-info">
+                <div class="booking-icon">
+                  <i class="bi bi-lamp"></i>
+                </div>
+                <div>
+                  <div class="booking-title">Silent Reading Room • Desk #12</div>
+                  <div class="booking-time">Today • 2:00 PM - 4:00 PM (2 Hours)</div>
+                </div>
+              </div>
+              <span class="badge badge-sage">Upcoming</span>
+            </div>
+
+            <div class="booking-item">
+              <div class="booking-info">
+                <div class="booking-icon">
+                  <i class="bi bi-people"></i>
+                </div>
+                <div>
+                  <div class="booking-title">Group Study Pod • Room B (5 Seats)</div>
+                  <div class="booking-time">Dec 05, 2026 • 9:00 AM - 12:00 PM</div>
+                </div>
+              </div>
+              <span class="badge badge-cream">Confirmed</span>
+            </div>
+
+            <div class="booking-item">
+              <div class="booking-info">
+                <div class="booking-icon">
+                  <i class="bi bi-cup-hot"></i>
+                </div>
+                <div>
+                  <div class="booking-title">Window Coffee Corner • Table #04</div>
+                  <div class="booking-time">Nov 28, 2026 • 1:00 PM - 3:00 PM</div>
+                </div>
+              </div>
+              <span class="badge badge-cream">Completed</span>
+            </div>
+          </div>
+
+          <!-- 3. Saved & Borrowed Books -->
+          <div class="profile-box" id="books">
+            <div class="profile-box-header">
+              <h4 class="profile-box-title"><i class="bi bi-bookmark-star me-2 text-sage"></i>Saved & Borrowed Books</h4>
+              <a href="index.html#library" class="small text-sage fw-semibold">Browse Catalog</a>
+            </div>
+
+            <div class="book-item">
+              <div class="book-info">
+                <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=200&q=80" alt="Clean Code" class="book-cover">
+                <div>
+                  <div class="book-title">Clean Code: A Handbook of Agile Software</div>
+                  <div class="book-author">Robert C. Martin • Shelf CS-14</div>
+                  <small class="text-sage fw-medium">Borrowed • Due Dec 10, 2026</small>
+                </div>
+              </div>
+              <span class="badge badge-sage">Borrowed</span>
+            </div>
+
+            <div class="book-item">
+              <div class="book-info">
+                <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=200&q=80" alt="Design of Everyday Things" class="book-cover">
+                <div>
+                  <div class="book-title">The Design of Everyday Things</div>
+                  <div class="book-author">Don Norman • Shelf UI-03</div>
+                  <small class="text-secondary">Available for in-house reading</small>
+                </div>
+              </div>
+              <span class="badge badge-cream">Saved</span>
+            </div>
+
+            <div class="book-item">
+              <div class="book-info">
+                <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=200&q=80" alt="Deep Work" class="book-cover">
+                <div>
+                  <div class="book-title">Deep Work: Rules for Focused Success</div>
+                  <div class="book-author">Cal Newport • Shelf SD-08</div>
+                  <small class="text-secondary">Available for in-house reading</small>
+                </div>
+              </div>
+              <span class="badge badge-cream">Saved</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 pb-4">
+
+        <div class="col-lg-4 col-md-6">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="footer-logo-box">
+              <img src="assets/images/logo/Brafe-02-bg.png" alt="Brafe Logo" class="footer-logo">
+            </div>
+            <div>
+              <h4 class="footer-brand mb-0">Brafé</h4>
+              <span class="footer-tagline">STUDY CAFÉ + LIBRARY</span>
+            </div>
+          </div>
+          <p class="footer-desc">
+            A calm study café and library space in Phnom Penh made for focused reading, group projects, and warm coffee.
+          </p>
+          <div class="social-links d-flex gap-2 mt-3">
+            <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" title="Telegram"><i class="bi bi-telegram"></i></a>
+            <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" title="TikTok"><i class="bi bi-tiktok"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="footer-title">Study Spaces</h5>
+          <ul class="footer-links">
+            <li><a href="index.html#spaces">All Spaces</a></li>
+            <li><a href="index.html#spaces">Quiet Zones</a></li>
+            <li><a href="#">Book a Room</a></li>
+            <li><a href="#">Live Availability</a></li>
+            <li><a href="index.html#pricing">Pricing Plans</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-6">
+          <h5 class="footer-title">Library & Café</h5>
+          <ul class="footer-links">
+            <li><a href="index.html#library">Book Catalog</a></li>
+            <li><a href="profile.html">Membership Card</a></li>
+            <li><a href="menu.html">Café Menu</a></li>
+            <li><a href="#">Student Reviews</a></li>
+            <li><a href="#">Rules & FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Visit Us</h5>
+          <ul class="footer-contact">
+            <li>
+              <i class="bi bi-geo-alt"></i>
+              <span>Street 310, BKK1, Phnom Penh, Cambodia</span>
+            </li>
+            <li>
+              <i class="bi bi-clock"></i>
+              <span>Mon - Sun: 7:00 AM - 10:00 PM</span>
+            </li>
+            <li>
+              <i class="bi bi-envelope"></i>
+              <span>hello@brafe.edu.kh</span>
+            </li>
+            <li>
+              <i class="bi bi-telephone"></i>
+              <span>+855 23 555 0142</span>
+            </li>
+          </ul>
+          <a href="index.html#spaces" class="footer-cta mt-2">
+            Book a Seat <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 pt-3">
+        <p class="mb-0">&copy; 2026 Brafé — Study Café & Library. All rights reserved.</p>
+        <div class="footer-bottom-links d-flex gap-3">
+          <a href="index.html#about">About Brafé</a>
+          <a href="#">Quiet Etiquette</a>
+          <a href="#">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="assets/js/global_cart.js"></script>
+</body>
+
+</html>
