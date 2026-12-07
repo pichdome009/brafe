@@ -1,0 +1,655 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: #F4EEE2;
+    font-family: "Poppins", sans-serif;
+    color: #352820;
+    padding-bottom: 40px;
+}
+
+/* ---------- Page header ---------- */
+.top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-top: 20px;
+    text-align: center;
+    padding: 0 20px;
+}
+.title {
+    font-family: "Playfair Display", serif;
+    font-size: 35px;
+}
+.top p {
+    font-size: 16px;
+}
+
+/* ---------- Section headers ---------- */
+.space {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 40px;
+    padding: 0 clamp(20px, 10vw, 160px);
+}
+.gap {
+    display: flex;
+    align-items: center;
+}
+.icon-bg {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #B7BEAA;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.main-icon {
+    padding-top: 4px;
+    color: #5F6D56;
+    font-size: 30px;
+}
+.space-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-left: 15px;
+    gap: 5px;
+}
+.sub-title {
+    font-size: 30px;
+    font-family: "Playfair Display", serif;
+    font-weight: 600;
+}
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #5F6D56;
+}
+.walk-in {
+    height: 32px;
+    background: #B7BEAA;
+    border-radius: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #5F6D56;
+    gap: 5px;
+    padding: 0 15px;
+}
+
+/* ---------- Table cards (grid) ---------- */
+.table {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 500px));
+    justify-content: center;
+    gap: 40px;
+    padding: 20px;
+    margin-top: 10px;
+}
+.table .card {
+    width: 100%;
+    max-width: 500px;
+    justify-self: center;
+    background: #F8F6F1;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.table .card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+}
+.table .card .desc {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.desc {
+    width: 100%;
+}
+.table .card .desc h3 {
+    font-size: 25px;
+    font-family: "Playfair Display", serif;
+}
+.table .card .desc p {
+    font-size: 16px;
+    line-height: 1.5;
+    font-family: "Poppins", sans-serif;
+}
+.desc .bubble {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.desc .bubble span {
+    background: #EDEBE5;
+    color: #788B70;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 13px;
+    border-radius: 20px;
+    margin-top: 10px;
+}
+.tb-button {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+}
+.tb-button button {
+    width: 97%;
+    height: 40px;
+    background: #788B70;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+    font-family: "Poppins", sans-serif;
+    color: #F4EEE2;
+    gap: 5px;
+    border: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+.tb-button button:hover {
+    background: #5F6D56;
+    cursor: pointer;
+}
+
+/* ---------- Room cards (770 x 280) ---------- */
+.room {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 0 20px;
+}
+.room .card {
+    display: flex;
+    position: relative;
+    margin-top: 30px;
+    width: 770px;
+    max-width: 100%;
+    height: 280px;
+    background-color: #F8F6F1;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+}
+.room .card img {
+    width: 45%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px 0 0 10px;
+}
+.regular {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 12px;
+    background-color: #788B70;
+    color: white;
+    font-family: "Poppins", sans-serif;
+    position: absolute;
+    top: 12px;
+    left: 10px;
+    border-radius: 15px;
+    font-size: 14px;
+}
+.room .card .desc {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    padding: 15px 20px;
+    gap: 10px;
+}
+.room .card .desc h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 27px;
+}
+.room .card .desc p {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 16px;
+    font-family: "Poppins", sans-serif;
+    line-height: 25px;
+}
+.price {
+    display: flex;
+    margin-top: 20px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+.price span {
+    font-family: "Playfair Display", serif;
+}
+.room .card .price button {
+    display: block;
+    padding: 12px 34px;
+    background-color: #352820;
+    border: 1px solid #352820;
+    border-radius: 10px;
+    color: white;
+    font-family: "Poppins", sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.room .card .price button:hover {
+    background-color: #F8F6F1;
+    color: #352820;
+}
+
+/* ---------- Register banner ---------- */
+.banner {
+    margin-top: 40px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+.sub-banner {
+    width: 86%;
+    min-height: 150px;
+    padding: 20px 40px;
+    background-color: #B7BEAA;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+.left {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex: 1;
+    min-width: 0;
+}
+.left .icon-bg {
+    flex-shrink: 0;
+}
+.instruct {
+    display: flex;
+    flex-direction: column;
+    line-height: 25px;
+}
+.instruct h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+}
+.instruct p {
+    font-family: "Poppins", sans-serif;
+    font-size: 17px;
+    margin-top: 5px;
+}
+.left span {
+    align-self: stretch;
+    margin-left: auto;
+    border-right: 1px solid grey;
+}
+.register-btt {
+    flex-shrink: 0;
+}
+.register-btt button {
+    border-radius: 10px;
+    padding: 18px 50px;
+    border: 1px solid #352820;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    white-space: nowrap;
+    font-size: 16px;
+    font-family: "Poppins", sans-serif;
+    color: #F8F6F1;
+    background-color: #352820;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.register-btt button:hover {
+    color: #5F6D56;
+    background-color: #F8F6F1;
+    border: 1px solid #5F6D56;
+}
+.register-btt button i {
+    font-size: larger;
+}
+
+/* ---------- Popup (modal) ---------- */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(53, 40, 32, 0.55);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+    overflow-y: auto;
+}
+.modal.open {
+    display: flex;
+}
+body.no-scroll {
+    overflow: hidden;
+}
+@keyframes pop {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+}
+.modal h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 24px;
+}
+.modal p {
+    margin-top: 5px;
+    font-family: "Poppins", sans-serif;
+    line-height: 25px;
+    font-size: 15px;
+}
+.modal .box {
+    position: relative;
+    width: 900px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background-color: #F8F6F1;
+    border-radius: 10px;
+    display: flex;
+    color: #352820;
+    animation: pop 0.25s ease;
+}
+.modal .m-left {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    margin: 30px;
+    width: 400px;
+    flex-shrink: 0;
+}
+.modal .m-left img {
+    width: 100%;
+    border-radius: 10px;
+}
+.modal .m-left span {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-family: "Poppins", sans-serif;
+    background-color: #788B70;
+    padding: 6px 14px;
+    border-radius: 20px;
+    color: #F8F6F1;
+    font-size: 14px;
+}
+.modal .m-title {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.modal .icon-bg {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #B7BEAA;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.modal .icon-bg i {
+    color: #788B70;
+    font-size: 20px;
+}
+.modal .list {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+.modal ul {
+    line-height: 25px;
+    font-family: "Poppins", sans-serif;
+}
+.modal .right {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    padding: 30px 30px 30px 0;
+    gap: 15px;
+}
+.modal .icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.modal .icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.modal .divider {
+    display: block;
+    border-bottom: 1px solid rgb(219, 218, 218);
+    width: 100%;
+}
+.modal .m-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 15px 30px;
+}
+.modal .m-top .ch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 140px;
+}
+.modal .info {
+    display: flex;
+    flex-direction: column;
+}
+.modal .info p {
+    font-size: 12px;
+    line-height: 12px;
+}
+.modal .info p:first-child {
+    color: #788B70;
+}
+.modal .m-top i {
+    font-size: 24px;
+    color: #788B70;
+}
+.modal .form {
+    border: 1px solid rgb(219, 218, 218);
+    width: 100%;
+    border-radius: 10px;
+    padding: 15px;
+}
+.modal .sd {
+    display: flex;
+    gap: 20px;
+}
+.modal .btt {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+.modal .btt p {
+    font-size: 12px;
+    color: #788B70;
+}
+.modal .btt input {
+    width: 100%;
+    border: 1px solid rgb(219, 218, 218);
+    border-radius: 5px;
+    background-color: #F8F6F1;
+    color: grey;
+    outline: none;
+}
+.modal .btt input:focus {
+    border-color: #E88FB0;
+    box-shadow: 0 0 0 3px rgba(232, 143, 176, 0.25);
+}
+.modal .butt {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+.modal button {
+    padding: 9px 20px;
+    background-color: #788B70;
+    color: #F8F6F1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.modal button:hover {
+    background-color: #352820;
+}
+.modal button i {
+    color: #F8F6F1;
+    font-size: 15px;
+}
+.modal .butt button {
+    width: 100%;
+}
+.modal .close-btn {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    background: none;
+    z-index: 5;
+}
+.modal .close-btn:hover {
+    background: none;
+}
+.modal .close-btn i {
+    color: grey;
+    font-size: 28px;
+}
+
+/* ================= Responsive (keep at the end) ================= */
+
+@media (max-width: 1000px) {
+    .sub-banner {
+        width: 90%;
+        flex-direction: column;
+        gap: 20px;
+        padding: 25px 20px;
+        text-align: center;
+    }
+    .left {
+        flex-direction: column;
+        align-items: center;
+        flex: none;
+    }
+    .left span {
+        display: none;
+    }
+    .register-btt,
+    .register-btt button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 900px) {
+    .room .card {
+        flex-direction: column;
+        height: auto;
+        width: 100%;
+    }
+    .room .card img {
+        width: 100%;
+        height: 220px;
+        border-radius: 10px 10px 0 0;
+    }
+    .room .card .desc {
+        padding: 20px;
+    }
+    .room .card .price {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 800px) {
+    .modal .box {
+        flex-direction: column;
+    }
+    .modal .m-left {
+        width: auto;
+        margin: 20px 20px 0;
+    }
+    .modal .right {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .title { font-size: 28px; }
+    .top p br,
+    .space-text p br { display: none; }
+    .sub-title { font-size: 24px; }
+    .table { gap: 24px; }
+}
+
+@media (max-width: 480px) {
+    .space {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .sub-title { font-size: 22px; }
+    .table .card img { height: 200px; }
+
+    .room {
+        padding: 0 12px;
+        gap: 0;
+    }
+    .room .card img { height: 190px; }
+    .room .card .desc h3 { font-size: 23px; }
+    .room .card .price button { width: 100%; }
+
+    .instruct h3 { font-size: 24px; }
+    .instruct p { font-size: 15px; }
+
+    .modal .sd {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+html {
+    scrollbar-gutter: stable;
+}
