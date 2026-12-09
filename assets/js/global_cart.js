@@ -1,41 +1,15 @@
-// Default cart items
-var defaultCart = [
-  {
-    id: 1,
-    title: "Silent Reading Room (Hourly)",
-    note: "Quiet Zone • Desk #12 • Today 2:00 PM",
-    unitText: "$2.00 / hr",
-    price: 2.00,
-    qty: 2,
-    img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=300&q=80"
-  },
-  {
-    id: 2,
-    title: "Iced Brafé Latte",
-    note: "Less ice • Fresh milk",
-    unitText: "$2.75",
-    price: 2.75,
-    qty: 1,
-    img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=300&q=80"
-  },
-  {
-    id: 3,
-    title: "Butter Croissant",
-    note: "Warmed up • Served at table",
-    unitText: "$2.25",
-    price: 2.25,
-    qty: 1,
-    img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=300&q=80"
-  }
-];
+function getUser() {
+  var savedUser = localStorage.getItem("brafe_user");
+  return savedUser ? JSON.parse(savedUser) : null;
+}
 
 function getCart() {
-  var saved = localStorage.getItem("brafe_cart");
-  if (saved) {
-    return JSON.parse(saved);
+  // Guest (not logged in) always has an empty cart
+  if (!getUser()) {
+    return [];
   }
-  localStorage.setItem("brafe_cart", JSON.stringify(defaultCart));
-  return defaultCart;
+  var saved = localStorage.getItem("brafe_cart");
+  return saved ? JSON.parse(saved) : [];
 }
 
 function saveCart(cart) {
@@ -54,14 +28,76 @@ function updateBadgeCount(cart) {
   cartCountEl.textContent = totalQty;
 }
 
+function updateNavbarAuth() {
+  var user = getUser();
+  var navActions = document.querySelector(".nav-actions");
+  if (!navActions) return;
+
+  var profileDropdown = navActions.querySelector(".dropdown");
+  var joinBtn = navActions.querySelector("a.profile-btn");
+
+  if (!user) {
+    // Not logged in: show Sign In / Join button instead of Profile dropdown
+    if (profileDropdown) {
+      var btn = document.createElement("a");
+      btn.href = "register.html";
+      btn.className = "profile-btn text-decoration-none";
+      btn.innerHTML =
+        '<span class="profile-avatar"><i class="bi bi-person-plus-fill"></i></span>' +
+        '<span>Sign In</span>';
+      profileDropdown.replaceWith(btn);
+    }
+  } else {
+    // Logged in: attach Sign Out handler
+    var signOutLink = navActions.querySelector(".profile-menu .text-danger");
+    if (signOutLink) {
+      signOutLink.addEventListener("click", function (e) {
+        e.preventDefault();
+        localStorage.removeItem("brafe_user");
+        localStorage.removeItem("brafe_cart");
+        window.location.href = "index.html";
+      });
+    }
+
+    // If on register.html while already logged in, update Join Free button to Profile link
+    if (joinBtn) {
+      joinBtn.href = "profile.html";
+      joinBtn.innerHTML =
+        '<span class="profile-avatar"><i class="bi bi-person-fill"></i></span>' +
+        '<span>' + user.name + '</span>';
+    }
+  }
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   var cart = getCart();
   updateBadgeCount(cart);
+  updateNavbarAuth();
 
   // Add to cart buttons (used on menu.html)
   var addButtons = document.querySelectorAll(".add-cart-btn");
   addButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
+      if (!getUser()) {
+        if (typeof Swal !== "undefined") {
+          Swal.fire({
+            icon: "info",
+            title: "Please Sign In First",
+            text: "Create a free account or sign in to add items to your cart.",
+            confirmButtonText: "Go to Sign In",
+            confirmButtonColor: "#352820",
+            showCancelButton: true
+          }).then(function (result) {
+            if (result.isConfirmed) {
+              window.location.href = "register.html";
+            }
+          });
+        } else {
+          window.location.href = "register.html";
+        }
+        return;
+      }
+
       var title = btn.getAttribute("data-title");
       var price = parseFloat(btn.getAttribute("data-price")) || 0;
       var note = btn.getAttribute("data-note") || "Served at study desk";
@@ -141,11 +177,30 @@ document.addEventListener("DOMContentLoaded", function () {
     searchInput.addEventListener("input", filterMenu);
   }
 
-  // Profile form save (profile.html)
+  // Profile page (profile.html)
   var profileForm = document.getElementById("profile-form");
   if (profileForm) {
+    var currentUser = getUser();
+    if (!currentUser) {
+      window.location.href = "register.html";
+      return;
+    }
+
+    // Show registered user info on profile page
+    var nameHeading = document.querySelector(".profile-name");
+    var nameInput = profileForm.querySelector('input[type="text"]');
+    var emailInput = profileForm.querySelector('input[type="email"]');
+    if (nameHeading && currentUser.name) nameHeading.textContent = currentUser.name;
+    if (nameInput && currentUser.name) nameInput.value = currentUser.name;
+    if (emailInput && currentUser.email) emailInput.value = currentUser.email;
+
     profileForm.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (nameInput) currentUser.name = nameInput.value;
+      if (emailInput) currentUser.email = emailInput.value;
+      localStorage.setItem("brafe_user", JSON.stringify(currentUser));
+      if (nameHeading) nameHeading.textContent = currentUser.name;
+
       if (typeof Swal !== "undefined") {
         Swal.fire({
           icon: "success",
@@ -154,6 +209,105 @@ document.addEventListener("DOMContentLoaded", function () {
           confirmButtonColor: "#352820"
         });
       }
+    });
+  }
+
+  // Register and Sign In tabs & forms (register.html)
+  var tabRegister = document.getElementById("tab-register");
+  var tabLogin = document.getElementById("tab-login");
+  var registerPanel = document.getElementById("register-panel");
+  var loginPanel = document.getElementById("login-panel");
+  var goToLogin = document.getElementById("go-to-login");
+  var goToRegister = document.getElementById("go-to-register");
+  var registerForm = document.getElementById("register-form");
+  var loginForm = document.getElementById("login-form");
+
+  function showRegisterTab() {
+    if (!tabRegister || !tabLogin) return;
+    tabRegister.classList.add("active");
+    tabLogin.classList.remove("active");
+    registerPanel.style.display = "block";
+    loginPanel.style.display = "none";
+  }
+
+  function showLoginTab() {
+    if (!tabRegister || !tabLogin) return;
+    tabLogin.classList.add("active");
+    tabRegister.classList.remove("active");
+    loginPanel.style.display = "block";
+    registerPanel.style.display = "none";
+  }
+
+  if (tabRegister) tabRegister.addEventListener("click", showRegisterTab);
+  if (tabLogin) tabLogin.addEventListener("click", showLoginTab);
+
+  if (goToLogin) {
+    goToLogin.addEventListener("click", function (e) {
+      e.preventDefault();
+      showLoginTab();
+    });
+  }
+
+  if (goToRegister) {
+    goToRegister.addEventListener("click", function (e) {
+      e.preventDefault();
+      showRegisterTab();
+    });
+  }
+
+  if (registerForm) {
+    registerForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var pass = document.getElementById("reg-pass").value;
+      var confirm = document.getElementById("reg-confirm").value;
+      var name = document.getElementById("reg-name").value;
+      var email = document.getElementById("reg-email").value;
+
+      if (pass !== confirm) {
+        Swal.fire({
+          icon: "warning",
+          title: "Password Mismatch",
+          text: "Please make sure both passwords match.",
+          confirmButtonColor: "#788B70"
+        });
+        return;
+      }
+
+      localStorage.setItem("brafe_user", JSON.stringify({
+        name: name,
+        email: email
+      }));
+      localStorage.setItem("brafe_cart", JSON.stringify([]));
+
+      Swal.fire({
+        icon: "success",
+        title: "Welcome to Brafé, " + name + "!",
+        text: "Your student account has been created successfully.",
+        confirmButtonColor: "#352820"
+      }).then(function () {
+        window.location.href = "profile.html";
+      });
+    });
+  }
+
+  if (loginForm) {
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var loginInput = loginForm.querySelector('input[type="text"]').value;
+
+      localStorage.setItem("brafe_user", JSON.stringify({
+        name: "Sokha Chan",
+        email: loginInput
+      }));
+
+      Swal.fire({
+        icon: "success",
+        title: "Welcome Back!",
+        text: "You have signed in to your Brafé student account.",
+        confirmButtonColor: "#352820"
+      }).then(function () {
+        window.location.href = "profile.html";
+      });
     });
   }
 

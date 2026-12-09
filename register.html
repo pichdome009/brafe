@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — Brafé</title>
+  <link rel="icon" href="assets/images/logo/brafe-logo.jpg">
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/nav-footer.css">
+  <link rel="stylesheet" href="assets/css/register.css">
+</head>
+
+<body>
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div class="top-bar-left d-flex align-items-center gap-3">
+        <span><i class="bi bi-clock me-1"></i>Open Daily: 7:00 AM - 10:00 PM</span>
+        <span class="d-none d-md-inline"><i class="bi bi-geo-alt me-1"></i>Phnom Penh, Cambodia</span>
+      </div>
+      <div class="top-bar-right d-flex align-items-center gap-3">
+        <a href="tel:+855235550142"><i class="bi bi-telephone me-1"></i>+855 23 555 0142</a>
+        <div class="lang-switch">
+          <a href="#" class="active">EN</a>
+          <span>|</span>
+          <a href="#">KH</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top main-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="brand-logo-box">
+          <img src="assets/images/logo/brafe-logo.jpg" alt="Brafe Logo" class="brand-logo">
+        </span>
+        <div class="brand-name">
+          <span class="brand-title">Brafé</span>
+          <small class="brand-sub d-block">Study Café & Library</small>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto my-3 my-lg-0 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#spaces">Spaces</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#library">Library</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="menu.html">Menu</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#about">About us</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions d-flex align-items-center gap-2">
+          <a href="cart.html" class="cart-btn" title="View Cart">
+            <i class="bi bi-bag"></i>
+            <span class="cart-count" id="cart-count">0</span>
+          </a>
+
+          <a href="register.html" class="profile-btn text-decoration-none">
+            <span class="profile-avatar">
+              <i class="bi bi-person-plus-fill"></i>
+            </span>
+            <span>Join Free</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Register & Sign In Section -->
+  <section class="auth-section">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+
+        <!-- Left: Student Perks -->
+        <div class="col-lg-5">
+          <div class="benefits-card">
+            <span class="badge badge-sage mb-3">New Student Member</span>
+            <h2>Join the Brafé Study Community</h2>
+            <p>
+              Create a free student account in less than a minute to reserve quiet desks, borrow library books, and get student discounts on coffee.
+            </p>
+
+            <ul class="benefit-list">
+              <li class="benefit-item">
+                <div class="benefit-icon">
+                  <i class="bi bi-calendar2-check"></i>
+                </div>
+                <div>
+                  <div class="benefit-title">Instant Seat & Pod Booking</div>
+                  <p class="benefit-desc">Save your favorite quiet desk or group room before you arrive.</p>
+                </div>
+              </li>
+
+              <li class="benefit-item">
+                <div class="benefit-icon">
+                  <i class="bi bi-book"></i>
+                </div>
+                <div>
+                  <div class="benefit-title">Free Library Access</div>
+                  <p class="benefit-desc">Read over 2,500 curated books in-house or track your saved reading list.</p>
+                </div>
+              </li>
+
+              <li class="benefit-item">
+                <div class="benefit-icon">
+                  <i class="bi bi-cup-hot"></i>
+                </div>
+                <div>
+                  <div class="benefit-title">10% Student Café Discount</div>
+                  <p class="benefit-desc">Enjoy special student pricing on espresso, matcha, and bakery items.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="benefit-note">
+              <i class="bi bi-mortarboard-fill me-2"></i>
+              <strong>Tip for Students:</strong> Use your university email or show your student ID card at the counter to activate your membership badge.
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Register / Sign In Forms -->
+        <div class="col-lg-7">
+          <div class="auth-box">
+
+            <!-- Switch Tabs -->
+            <div class="auth-tabs">
+              <button type="button" class="auth-tab-btn active" id="tab-register">
+                <i class="bi bi-person-plus me-1"></i>Create New Account
+              </button>
+              <button type="button" class="auth-tab-btn" id="tab-login">
+                <i class="bi bi-box-arrow-in-right me-1"></i>Sign In
+              </button>
+            </div>
+
+            <!-- 1. Create Account Form (For New Users) -->
+            <div id="register-panel">
+              <h3 class="auth-title">Create Your Student Account</h3>
+              <p class="auth-subtitle">New to Brafé? Fill in your details below to get started.</p>
+
+              <form id="register-form">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label small text-secondary">Full Name</label>
+                    <input type="text" class="form-control" id="reg-name" placeholder="e.g. Pich Udom" required>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label small text-secondary">Phone Number</label>
+                    <input type="tel" class="form-control" id="reg-phone" placeholder="e.g. 012 345 678" required>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label small text-secondary">Email Address</label>
+                    <input type="email" class="form-control" id="reg-email" placeholder="e.g. student@rupp.edu.kh" required>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label small text-secondary">University / School</label>
+                    <input type="text" class="form-control" id="reg-school" placeholder="e.g. RUPP" required>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label small text-secondary">Password</label>
+                    <input type="password" class="form-control" id="reg-pass" placeholder="At least 6 characters" required>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label small text-secondary">Confirm Password</label>
+                    <input type="password" class="form-control" id="reg-confirm" placeholder="Re-enter password" required>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                      <label class="form-check-label small text-secondary" for="agreeTerms">
+                        I agree to follow Brafé's Quiet Zone Etiquette & Library Rules.
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="col-12 mt-3">
+                    <button type="submit" class="btn btn-primary w-100">
+                      Create Free Account
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <p class="auth-switch-text">
+                Already have an account?
+                <a href="#" class="auth-switch-link" id="go-to-login">Sign In here</a>
+              </p>
+            </div>
+
+            <!-- 2. Sign In Form (For Returning Users) -->
+            <div id="login-panel" style="display: none;">
+              <h3 class="auth-title">Welcome Back to Brafé</h3>
+              <p class="auth-subtitle">Sign in with your email or phone number to view your bookings.</p>
+
+              <form id="login-form">
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label small text-secondary">Email or Phone Number</label>
+                    <input type="text" class="form-control" placeholder="e.g. student@rupp.edu.kh" required>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label small text-secondary">Password</label>
+                    <input type="password" class="form-control" placeholder="Enter your password" required>
+                  </div>
+
+                  <div class="col-12 d-flex justify-content-between align-items-center">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="rememberMe">
+                      <label class="form-check-label small text-secondary" for="rememberMe">
+                        Remember me
+                      </label>
+                    </div>
+                    <a href="#" class="small text-sage">Forgot password?</a>
+                  </div>
+
+                  <div class="col-12 mt-3">
+                    <button type="submit" class="btn btn-primary w-100">
+                      Sign In
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <p class="auth-switch-text">
+                Don't have an account yet?
+                <a href="#" class="auth-switch-link" id="go-to-register">Create a new account</a>
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 pb-4">
+
+        <div class="col-lg-4 col-md-6">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="footer-logo-box">
+              <img src="assets/images/logo/brafe-logo.jpg" alt="Brafe Logo" class="footer-logo">
+            </div>
+            <div>
+              <h4 class="footer-brand mb-0">Brafé</h4>
+              <span class="footer-tagline">STUDY CAFÉ + LIBRARY</span>
+            </div>
+          </div>
+          <p class="footer-desc">
+            A calm study café and library space in Phnom Penh made for focused reading, group projects, and warm coffee.
+          </p>
+          <div class="social-links d-flex gap-2 mt-3">
+            <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" title="Telegram"><i class="bi bi-telegram"></i></a>
+            <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" title="TikTok"><i class="bi bi-tiktok"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="footer-title">Study Spaces</h5>
+          <ul class="footer-links">
+            <li><a href="index.html#spaces">All Spaces</a></li>
+            <li><a href="index.html#spaces">Quiet Zones</a></li>
+            <li><a href="#">Book a Room</a></li>
+            <li><a href="#">Live Availability</a></li>
+            <li><a href="index.html#pricing">Pricing Plans</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-6">
+          <h5 class="footer-title">Library & Café</h5>
+          <ul class="footer-links">
+            <li><a href="index.html#library">Book Catalog</a></li>
+            <li><a href="profile.html">Membership Card</a></li>
+            <li><a href="menu.html">Café Menu</a></li>
+            <li><a href="#">Student Reviews</a></li>
+            <li><a href="#">Rules & FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Visit Us</h5>
+          <ul class="footer-contact">
+            <li>
+              <i class="bi bi-geo-alt"></i>
+              <span>Street 310, BKK1, Phnom Penh, Cambodia</span>
+            </li>
+            <li>
+              <i class="bi bi-clock"></i>
+              <span>Mon - Sun: 7:00 AM - 10:00 PM</span>
+            </li>
+            <li>
+              <i class="bi bi-envelope"></i>
+              <span>hello@brafe.edu.kh</span>
+            </li>
+            <li>
+              <i class="bi bi-telephone"></i>
+              <span>+855 23 555 0142</span>
+            </li>
+          </ul>
+          <a href="index.html#spaces" class="footer-cta mt-2">
+            Book a Seat <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 pt-3">
+        <p class="mb-0">&copy; 2026 Brafé — Study Café & Library. All rights reserved.</p>
+        <div class="footer-bottom-links d-flex gap-3">
+          <a href="index.html#about">About Brafé</a>
+          <a href="#">Quiet Etiquette</a>
+          <a href="#">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="assets/js/global_cart.js"></script>
+</body>
+
+</html>

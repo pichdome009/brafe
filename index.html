@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Brafé — Study Café & Library</title>
-  <link rel="icon" href="assets/images/logo/Brafe-02-bg.png">
+  <link rel="icon" href="assets/images/logo/brafe-logo.jpg">
   <!-- Bootstrap CSS -->
   <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
   <!-- Bootstrap Icons -->
@@ -18,88 +18,57 @@
 
 <body>
 
-  <!-- Top bar -->
-  <div class="top-bar">
-    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <div class="top-bar-left d-flex align-items-center gap-3">
-        <span><i class="bi bi-clock me-1"></i>Open Daily: 7:00 AM - 10:00 PM</span>
-        <span class="d-none d-md-inline"><i class="bi bi-geo-alt me-1"></i>Phnom Penh, Cambodia</span>
-      </div>
-      <div class="top-bar-right d-flex align-items-center gap-3">
-        <a href="tel:+855235550142"><i class="bi bi-telephone me-1"></i>+855 23 555 0142</a>
-        <div class="lang-switch">
-          <a href="#" class="active">EN</a>
-          <span>|</span>
-          <a href="#">KH</a>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- Main navbar -->
-  <nav class="navbar navbar-expand-lg sticky-top main-navbar">
+  <section class="hero-section">
     <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-        <span class="brand-logo-box">
-          <img src="assets/images/logo/Brafe-02-bg.png" alt="Brafe Logo" class="brand-logo">
-        </span>
-        <div class="brand-name">
-          <span class="brand-title">Brafé</span>
-          <small class="brand-sub d-block">Study Café & Library</small>
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="badge badge-cream mb-3">Phnom Penh • Study Café & Library</span>
+          <h1 class="hero-title">A Calm Space to Study, Read & Sip Coffee</h1>
+          <p class="hero-text">
+            Welcome to Brafé - a cozy student sanctuary combining quiet library shelves, comfortable study desks, fast Wi-Fi, and freshly brewed coffee.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#spaces" class="btn btn-primary">Book a Study Seat</a>
+            <a href="#menu" class="btn btn-secondary">Explore Café Menu</a>
+          </div>
+
+          <div class="hero-stats row g-3">
+            <div class="col-4">
+              <div class="stat-number">120+</div>
+              <div class="stat-label">Study Seats</div>
+            </div>
+            <div class="col-4">
+              <div class="stat-number">2,500+</div>
+              <div class="stat-label">Library Books</div>
+            </div>
+            <div class="col-4">
+              <div class="stat-number">100 Mbps</div>
+              <div class="stat-label">Free Wi-Fi</div>
+            </div>
+          </div>
         </div>
-      </a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav mx-auto my-3 my-lg-0 gap-lg-1">
-          <li class="nav-item">
-            <a class="nav-link active" href="index.html">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#spaces">Spaces</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#library">Library</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="menu.html">Menu</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#about">About us</a>
-          </li>
-        </ul>
-
-        <div class="nav-actions d-flex align-items-center gap-2">
-          <a href="cart.html" class="cart-btn" title="View Cart">
-            <i class="bi bi-bag"></i>
-            <span class="cart-count" id="cart-count">4</span>
-          </a>
-
-          <div class="dropdown">
-            <button class="profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown">
-              <span class="profile-avatar">
-                <i class="bi bi-person-fill"></i>
-              </span>
-              <span>Profile</span>
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end profile-menu">
-              <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i>My Account</a></li>
-              <li><a class="dropdown-item" href="profile.html#bookings"><i class="bi bi-calendar-check me-2"></i>My Bookings</a></li>
-              <li><a class="dropdown-item" href="profile.html#books"><i class="bi bi-bookmark me-2"></i>Saved Books</a></li>
-              <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</a></li>
-            </ul>
+        <div class="col-lg-6">
+          <div class="hero-image-box">
+            <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1000&q=80" alt="Brafe Study Cafe Interior" class="hero-img">
+            <div class="hero-info-card">
+              <div class="hero-info-icon">
+                <i class="bi bi-book-half"></i>
+              </div>
+              <div>
+                <strong class="d-block text-espresso">Quiet Zone Open Now</strong>
+                <small class="text-secondary">18 seats available today</small>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </nav>
+  </section>
 
   <!-- Hero Section -->
-  <section class="hero-section">
+  <section class="hero-sectio">
     <div class="container">
       <div class="row align-items-center g-5">
         <div class="col-lg-6">
@@ -481,7 +450,7 @@
         <div class="col-lg-4 col-md-6">
           <div class="d-flex align-items-center gap-3 mb-3">
             <div class="footer-logo-box">
-              <img src="assets/images/logo/Brafe-02-bg.png" alt="Brafe Logo" class="footer-logo">
+              <img src="assets/images/logo/brafe-logo.jpg" alt="Brafe Logo" class="footer-logo">
             </div>
             <div>
               <h4 class="footer-brand mb-0">Brafé</h4>
