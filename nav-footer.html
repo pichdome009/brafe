@@ -4,198 +4,245 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Brafé - Navbar & Footer</title>
-  <link rel="icon" href="assets/images/logo/Brafe-02-bg.png">
-  <!-- Bootstrap CSS -->
+  <title>Nav-Footer — Brafé</title>
+  <link rel="icon" href="assets/images/logo/brafe-logo.jpg">
+  <!-- link bootstrap -->
   <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
-  <!-- Bootstrap Icons -->
+  <!-- link bootstrap-icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-  <!-- Main & Navbar-Footer CSS -->
+  <!-- link css -->
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/nav-footer.css">
 </head>
 
 <body>
 
-  <!-- Top bar -->
-  <div class="top-bar">
-    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <div class="top-bar-left d-flex align-items-center gap-3">
-        <span><i class="bi bi-clock me-1"></i>Open Daily: 7:00 AM - 10:00 PM</span>
-        <span class="d-none d-md-inline"><i class="bi bi-geo-alt me-1"></i>Phnom Penh, Cambodia</span>
-      </div>
-      <div class="top-bar-right d-flex align-items-center gap-3">
-        <a href="tel:+855235550142"><i class="bi bi-telephone me-1"></i>+855 23 555 0142</a>
-        <div class="lang-switch">
-          <a href="#" class="active">EN</a>
-          <span>|</span>
-          <a href="#">KH</a>
+  <!-- navbar no-login -->
+  <section class="sec-navbar">
+    <nav class="navbar navbar-expand-lg py-3" data-bs-theme="dark">
+      <div class="container">
+        <a class="navbar-brand text-white fs-2 fw-bold d-flex align-items-center gap-2" href="index.html">
+          <span class="brand-logo-box">
+            <img src="assets/images/logo/brafe-logo.jpg" alt="Brafe Logo" class="brand-logo">
+          </span>
+          Brafé
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNoLogin"
+          aria-controls="navbarNoLogin" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNoLogin">
+          <ul class="navbar-nav m-auto mb-2 mb-lg-0 fs-5 fw-medium gap-lg-4">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#about">About Us</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Services
+              </a>
+              <ul class="dropdown-menu shadow border-0 rounded-4 p-3 fs-6">
+                <li><a class="dropdown-item rounded-3 py-2 text-white" href="index.html#spaces"><i
+                      class="bi bi-lamp-fill me-2"></i>Study Spaces</a></li>
+                <li><a class="dropdown-item rounded-3 py-2 text-white" href="index.html#spaces"><i
+                      class="bi bi-people-fill me-2"></i>Group Study Pods</a></li>
+                <li><a class="dropdown-item rounded-3 py-2 text-white" href="index.html#library"><i
+                      class="bi bi-book-half me-2"></i>Library Catalog</a></li>
+                <li><a class="dropdown-item rounded-3 py-2 text-white" href="menu.html"><i
+                      class="bi bi-cup-hot-fill me-2"></i>Café Menu</a></li>
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item rounded-3 py-2 text-white" href="index.html#pricing"><i
+                      class="bi bi-postcard-heart-fill me-2"></i>Student Passes</a></li>
+                <li><a class="dropdown-item rounded-3 py-2 text-white" href="cart.html"><i
+                      class="bi bi-bag-check-fill me-2"></i>My Booking Cart</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="menu.html">Menu</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+          <form class="btn-login d-flex" role="login">
+            <a href="register.html" class="btn fs-6 text-white rounded-pill py-2 px-4 fw-semibold">
+              <i class="bi bi-person-circle align-middle me-1"></i> Sign In
+            </a>
+          </form>
         </div>
       </div>
-    </div>
-  </div>
+    </nav>
+  </section>
+  <!-- end navbar no-login -->
 
-  <!-- Main navbar -->
-  <nav class="navbar navbar-expand-lg sticky-top main-navbar">
-    <div class="container">
-      <!-- Brand logo -->
-      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-        <span class="brand-logo-box">
-          <img src="assets/images/logo/Brafe-02-bg.png" alt="Brafe Logo" class="brand-logo">
-        </span>
-        <div class="brand-name">
-          <span class="brand-title">Brafé</span>
-          <small class="brand-sub d-block">Study Café & Library</small>
+  <!-- navbar login -->
+  <section class="sec-navbar mt-5">
+    <nav class="navbar navbar-expand-lg py-3" data-bs-theme="dark">
+      <div class="container">
+        <a class="navbar-brand text-white fs-2 fw-bold d-flex align-items-center gap-2" href="index.html">
+          <span class="brand-logo-box">
+            <img src="assets/images/logo/brafe-logo.jpg" alt="Brafe Logo" class="brand-logo">
+          </span>
+          Brafé
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarLogin"
+          aria-controls="navbarLogin" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarLogin">
+          <ul class="navbar-nav m-auto mb-2 mb-lg-0 fs-5 fw-medium gap-lg-4">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#about">About Us</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Services
+              </a>
+              <ul class="dropdown-menu shadow border-0 rounded-4 p-3 fs-6">
+                <li><a class="dropdown-item rounded-3 py-2 text-white" href="index.html#spaces"><i
+                      class="bi bi-lamp-fill me-2"></i>Study Spaces</a></li>
+                <li><a class="dropdown-item rounded-3 py-2 text-white" href="index.html#spaces"><i
+                      class="bi bi-people-fill me-2"></i>Group Study Pods</a></li>
+                <li><a class="dropdown-item rounded-3 py-2 text-white" href="index.html#library"><i
+                      class="bi bi-book-half me-2"></i>Library Catalog</a></li>
+                <li><a class="dropdown-item rounded-3 py-2 text-white" href="menu.html"><i
+                      class="bi bi-cup-hot-fill me-2"></i>Café Menu</a></li>
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item rounded-3 py-2 text-white" href="index.html#pricing"><i
+                      class="bi bi-postcard-heart-fill me-2"></i>Student Passes</a></li>
+                <li><a class="dropdown-item rounded-3 py-2 text-white" href="cart.html"><i
+                      class="bi bi-bag-check-fill me-2"></i>My Booking Cart</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="menu.html">Menu</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-3">
+            <!-- Cart button -->
+            <a href="cart.html" class="cart-btn" title="View Cart">
+              <i class="bi bi-bag-fill"></i>
+              <span class="cart-count" id="cart-count">0</span>
+            </a>
+
+            <!-- Profile dropdown -->
+            <div class="profile-dropdown dropdown">
+              <button class="nav-profile-btn btn text-white dropdown-toggle d-flex align-items-center gap-2 rounded-pill px-3 py-2"
+                type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-person-circle fs-5"></i>
+                <span class="fw-semibold">Sombath Maly</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass rounded-4 p-2 mt-2">
+                <li><a class="dropdown-item dropdown-item-custom rounded-3 py-2 text-white" href="profile.html"><i
+                      class="bi bi-person me-2"></i>My Account</a></li>
+                <li><a class="dropdown-item dropdown-item-custom rounded-3 py-2 text-white mt-1" href="profile.html#bookings"><i
+                      class="bi bi-calendar-check me-2"></i>My Bookings</a></li>
+                <li><a class="dropdown-item dropdown-item-custom rounded-3 py-2 text-white mt-1" href="profile.html#books"><i
+                      class="bi bi-bookmark me-2"></i>Saved Books</a></li>
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item dropdown-item-custom rounded-3 py-2 text-danger" href="register.html"><i
+                      class="bi bi-box-arrow-right me-2"></i>Sign Out</a></li>
+              </ul>
+            </div>
+          </div>
         </div>
-      </a>
+      </div>
+    </nav>
+  </section>
+  <!-- end navbar login -->
 
-      <!-- Mobile menu button -->
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <!-- Menu links -->
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav mx-auto my-3 my-lg-0 gap-lg-1">
-          <li class="nav-item">
-            <a class="nav-link active" href="index.html">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">Spaces</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">Library</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="menu.html">Menu</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">About us</a>
-          </li>
-        </ul>
-
-        <!-- Right buttons -->
-        <div class="nav-actions d-flex align-items-center gap-2">
-          <a href="cart.html" class="cart-btn" title="View Cart">
-            <i class="bi bi-bag"></i>
-            <span class="cart-count" id="cart-count">4</span>
-          </a>
-
-          <div class="dropdown">
-            <button class="profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown">
-              <span class="profile-avatar">
-                <i class="bi bi-person-fill"></i>
+  <!-- footer -->
+  <section class="sec-footer mt-5" id="contact">
+    <footer class="footer-brafe">
+      <div class="container">
+        <div class="row g-4 mb-5">
+          <div class="col-lg-4 col-md-6">
+            <a href="index.html" class="footer-logo d-inline-flex align-items-center gap-2">
+              <span class="footer-logo-box">
+                <img src="assets/images/logo/brafe-logo.jpg" alt="Brafe Logo" class="footer-logo-img">
               </span>
-              <span>Profile</span>
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end profile-menu">
-              <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i>My Account</a></li>
-              <li><a class="dropdown-item" href="profile.html#bookings"><i class="bi bi-calendar-check me-2"></i>My Bookings</a></li>
-              <li><a class="dropdown-item" href="profile.html#books"><i class="bi bi-bookmark me-2"></i>Saved Books</a></li>
-              <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</a></li>
+              Brafé <span>| Study Café</span>
+            </a>
+            <p class="mb-4">
+              A calm study café and library sanctuary in Phnom Penh built for focused reading, student projects, and freshly brewed coffee.
+            </p>
+            <div class="d-flex align-items-center">
+              <a href="javascript:void(0)" class="social-icon-btn"><i class="bi bi-facebook fs-5"></i></a>
+              <a href="javascript:void(0)" class="social-icon-btn"><i class="bi bi-instagram fs-5"></i></a>
+              <a href="javascript:void(0)" class="social-icon-btn"><i class="bi bi-telegram fs-5"></i></a>
+              <a href="javascript:void(0)" class="social-icon-btn"><i class="bi bi-youtube fs-5"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-2 col-md-6">
+            <h5 class="footer-heading">Quick Links</h5>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="index.html#about">About Us</a></li>
+              <li><a href="menu.html">Café Menu</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <h5 class="footer-heading">Popular Spaces</h5>
+            <ul class="footer-links">
+              <li><a href="index.html#spaces"><i class="bi bi-chevron-right text-sage fs-7 me-2"></i>Silent Reading Room</a></li>
+              <li><a href="index.html#spaces"><i class="bi bi-chevron-right text-sage fs-7 me-2"></i>Group Study Pods</a></li>
+              <li><a href="index.html#library"><i class="bi bi-chevron-right text-sage fs-7 me-2"></i>Library Book Catalog</a></li>
+              <li><a href="index.html#pricing"><i class="bi bi-chevron-right text-sage fs-7 me-2"></i>Student Monthly Pass</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <h5 class="footer-heading">Contact</h5>
+            <ul class="footer-links text-light">
+              <li class="d-flex align-items-start gap-3 mb-3">
+                <i class="bi bi-geo-alt-fill icon-pin mt-1 fs-5"></i>
+                <span>Street 310, BKK1, Phnom Penh, Cambodia</span>
+              </li>
+              <li class="d-flex align-items-center gap-3 mb-3">
+                <i class="bi bi-telephone-fill icon-phone fs-5"></i>
+                <span>+855 (0) 23 555 0142</span>
+              </li>
+              <li class="d-flex align-items-center gap-3">
+                <i class="bi bi-envelope-fill icon-mail fs-5"></i>
+                <span>hello@brafe.edu.kh</span>
+              </li>
             </ul>
           </div>
         </div>
-      </div>
-    </div>
-  </nav>
 
-  <!-- Page content area (remove when copying into real pages) -->
-  <main class="demo-content"></main>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="row g-4 pb-4">
-
-        <!-- Brand info -->
-        <div class="col-lg-4 col-md-6">
-          <div class="d-flex align-items-center gap-3 mb-3">
-            <div class="footer-logo-box">
-              <img src="assets/images/logo/Brafe-02-bg.png" alt="Brafe Logo" class="footer-logo">
-            </div>
-            <div>
-              <h4 class="footer-brand mb-0">Brafé</h4>
-              <span class="footer-tagline">STUDY CAFÉ + LIBRARY</span>
-            </div>
-          </div>
-          <p class="footer-desc">
-            A calm study café and library space in Phnom Penh made for focused reading, group projects, and warm coffee.
+        <hr class="border-secondary opacity-25">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center py-3">
+          <p class="mb-0 small">
+            &copy; 2026 Brafé (Study Café & Library). All rights reserved. Designed with
+            <i class="bi bi-heart text-danger"></i> for students in Cambodia.
           </p>
-          <div class="social-links d-flex gap-2 mt-3">
-            <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
-            <a href="#" title="Telegram"><i class="bi bi-telegram"></i></a>
-            <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
-            <a href="#" title="TikTok"><i class="bi bi-tiktok"></i></a>
-          </div>
-        </div>
-
-        <!-- Study Spaces -->
-        <div class="col-lg-2 col-md-6 col-6">
-          <h5 class="footer-title">Study Spaces</h5>
-          <ul class="footer-links">
-            <li><a href="#">All Spaces</a></li>
-            <li><a href="#">Quiet Zones</a></li>
-            <li><a href="#">Book a Room</a></li>
-            <li><a href="#">Live Availability</a></li>
-            <li><a href="#">Pricing Plans</a></li>
-          </ul>
-        </div>
-
-        <!-- Library & Cafe -->
-        <div class="col-lg-3 col-md-6 col-6">
-          <h5 class="footer-title">Library & Café</h5>
-          <ul class="footer-links">
-            <li><a href="#">Book Catalog</a></li>
-            <li><a href="#">Membership Card</a></li>
-            <li><a href="#">Café Menu</a></li>
-            <li><a href="#">Student Reviews</a></li>
-            <li><a href="#">Rules & FAQ</a></li>
-          </ul>
-        </div>
-
-        <!-- Contact & Hours -->
-        <div class="col-lg-3 col-md-6">
-          <h5 class="footer-title">Visit Us</h5>
-          <ul class="footer-contact">
-            <li>
-              <i class="bi bi-geo-alt"></i>
-              <span>Street 310, BKK1, Phnom Penh, Cambodia</span>
-            </li>
-            <li>
-              <i class="bi bi-clock"></i>
-              <span>Mon - Sun: 7:00 AM - 10:00 PM</span>
-            </li>
-            <li>
-              <i class="bi bi-envelope"></i>
-              <span>hello@brafe.edu.kh</span>
-            </li>
-            <li>
-              <i class="bi bi-telephone"></i>
-              <span>+855 23 555 0142</span>
-            </li>
-          </ul>
-          <a href="#" class="footer-cta mt-2">
-            Book a Seat <i class="bi bi-arrow-right ms-1"></i>
-          </a>
-        </div>
-
-      </div>
-
-      <!-- Bottom bar -->
-      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 pt-3">
-        <p class="mb-0">&copy; 2026 Brafé — Study Café & Library. All rights reserved.</p>
-        <div class="footer-bottom-links d-flex gap-3">
-          <a href="#">About Brafé</a>
-          <a href="#">Quiet Etiquette</a>
-          <a href="#">Contact Us</a>
         </div>
       </div>
-    </div>
-  </footer>
+    </footer>
+  </section>
+  <!-- end footer -->
 
-  <!-- Scripts -->
+  <!-- link js -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="assets/js/global_cart.js"></script>
