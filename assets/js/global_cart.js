@@ -345,25 +345,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
       html +=
         '<div class="cart-item" data-index="' + i + '">' +
-          '<div class="cart-item-info">' +
-            '<img src="' + item.img + '" alt="' + item.title + '" class="cart-item-img">' +
-            '<div>' +
-              '<h5 class="cart-item-title">' + item.title + '</h5>' +
-              '<p class="cart-item-note">' + item.note + '</p>' +
-              '<span class="cart-item-unit">' + item.unitText + '</span>' +
-            '</div>' +
-          '</div>' +
-          '<div class="cart-item-actions d-flex align-items-center gap-3">' +
-            '<div class="qty-box">' +
-              '<button type="button" class="qty-btn qty-minus"><i class="bi bi-dash"></i></button>' +
-              '<span class="qty-number">' + item.qty + '</span>' +
-              '<button type="button" class="qty-btn qty-plus"><i class="bi bi-plus"></i></button>' +
-            '</div>' +
-            '<div class="cart-item-price">$' + lineTotal.toFixed(2) + '</div>' +
-            '<button type="button" class="remove-btn" title="Remove item">' +
-              '<i class="bi bi-trash"></i>' +
-            '</button>' +
-          '</div>' +
+        '<div class="cart-item-info">' +
+        '<img src="' + item.img + '" alt="' + item.title + '" class="cart-item-img">' +
+        '<div>' +
+        '<h5 class="cart-item-title">' + item.title + '</h5>' +
+        '<p class="cart-item-note">' + item.note + '</p>' +
+        '<span class="cart-item-unit">' + item.unitText + '</span>' +
+        '</div>' +
+        '</div>' +
+        '<div class="cart-item-actions d-flex align-items-center gap-3">' +
+        '<div class="qty-box">' +
+        '<button type="button" class="qty-btn qty-minus"><i class="bi bi-dash"></i></button>' +
+        '<span class="qty-number">' + item.qty + '</span>' +
+        '<button type="button" class="qty-btn qty-plus"><i class="bi bi-plus"></i></button>' +
+        '</div>' +
+        '<div class="cart-item-price">$' + lineTotal.toFixed(2) + '</div>' +
+        '<button type="button" class="remove-btn" title="Remove item">' +
+        '<i class="bi bi-trash"></i>' +
+        '</button>' +
+        '</div>' +
         '</div>';
     }
 
@@ -426,4 +426,24 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
   }
+});
+
+// ===============================
+
+// page: contact
+// BRAFE FAQ ACCORDION
+
+const faqItems = document.querySelectorAll(".faq-item");
+faqItems.forEach((item) => {
+  const question = item.querySelector(".faq-question");
+  question.addEventListener("click", () => {
+    // Close other FAQ items
+    faqItems.forEach((otherItem) => {
+      if (otherItem !== item) {
+        otherItem.classList.remove("active");
+      }
+    });
+    // Toggle current FAQ
+    item.classList.toggle("active");
+  });
 });
