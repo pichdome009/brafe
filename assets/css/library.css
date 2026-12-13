@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,400..700;1,400..700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
 :root {
   --ivory: #F8F6F1;
   --espresso: #352820;
@@ -23,24 +25,32 @@ body {
   margin: 0;
   background-color: var(--ivory);
   color: var(--espresso);
-  font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   line-height: 1.55;
 }
 
 .container {
-  max-width: 1120px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 52px 24px 80px;
 }
 
+/* (EN) Main title -> Playfair Display */
 .page-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display', 'Kantumruy Pro', serif;
   font-weight: 700;
   font-size: clamp(2.1rem, 4vw, 2.85rem);
   margin: 0 0 8px;
   color: var(--espresso);
   letter-spacing: -0.015em;
   text-align: center;
+}
+
+/* (KH) Main title -> Kantumruy Pro (Bold) */
+.page-title:lang(km),
+.kh-main-title {
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-weight: 700;
 }
 
 .first {
@@ -78,23 +88,13 @@ body {
   transform: translateY(-1px);
 }
 
-.second a.nav-borrow-btn {
-  background-color: var(--sage);
-  color: var(--ivory);
-  border-color: var(--sage);
-}
-
-.second a.nav-borrow-btn:hover {
-  background-color: var(--espresso);
-  border-color: var(--espresso);
-}
-
 .case1 {
-  margin-top: 44px;
+  margin-top: 26px;
 }
 
+/* (EN) Title -> Poppins */
 .section-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Poppins', 'Kantumruy Pro', sans-serif;
   font-weight: 700;
   font-size: 1.55rem;
   margin: 0 0 18px;
@@ -103,14 +103,25 @@ body {
   color: var(--espresso);
 }
 
+/* (KH) Title -> Kantumruy Pro */
+.section-title:lang(km),
+.book-title:lang(km),
+.kh-title {
+  font-family: 'Kantumruy Pro', sans-serif;
+}
+
 .small {
   margin: 0;
 }
 
 .book {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
+}
+
+.book:not(.expanded) .extra-book {
+  display: none;
 }
 
 .book-card {
@@ -152,8 +163,9 @@ body {
   display: block;
 }
 
+/* (EN) Title -> Poppins */
 .book-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Poppins', 'Kantumruy Pro', sans-serif;
   font-size: 1.04rem;
   font-weight: 700;
   color: var(--espresso);
@@ -161,10 +173,11 @@ body {
 }
 
 .book-author {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   color: var(--text-muted);
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   flex-grow: 1;
+  font-family: 'Kantumruy Pro', sans-serif;
 }
 
 .card-actions {
@@ -192,154 +205,40 @@ body {
   color: var(--espresso);
 }
 
-.borrow-pill-btn {
+.section-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.see-more-btn {
   background-color: var(--card-bg);
   color: var(--espresso);
-  border: 1px solid rgba(53, 40, 32, 0.35);
+  border: 1px solid var(--border-light);
   border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 0.72rem;
+  padding: 6px 14px;
+  font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', sans-serif;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.borrow-pill-btn:hover {
-  background-color: var(--espresso);
-  border-color: var(--espresso);
+.see-more-btn:hover {
+  background-color: var(--sage);
   color: var(--ivory);
-}
-
-/* ===== Lowest Section: Book Borrowing Request Form ===== */
-.borrow-section {
-  margin-top: 64px;
-}
-
-.borrow-card {
-  max-width: 780px;
-  margin: 0 auto;
-  background-color: var(--card-bg);
-  border: 1px solid var(--border-light);
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: 0 8px 24px rgba(53, 40, 32, 0.06);
-}
-
-.borrow-heading {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.9rem;
-  font-weight: 700;
-  margin: 0 0 6px;
-  color: var(--espresso);
-}
-
-.borrow-subtext {
-  font-size: 0.94rem;
-  color: var(--text-muted);
-  margin: 0 0 22px;
-}
-
-.borrow-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.field-card {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.field-card label {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--espresso);
-}
-
-.field-card input {
-  width: 100%;
-  padding: 10px 14px;
-  font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  font-size: 0.92rem;
-  color: var(--espresso);
-  background-color: #FFFFFF;
-  border: 1px solid rgba(53, 40, 32, 0.24);
-  border-radius: 8px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.field-card input:focus {
-  outline: none;
   border-color: var(--sage);
-  box-shadow: 0 0 0 3px rgba(120, 139, 112, 0.2);
 }
 
-.terms-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.88rem;
-  color: var(--espresso);
-  margin: 10px 0 20px;
-  cursor: pointer;
-}
-
-.terms-row input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--espresso);
-  cursor: pointer;
-}
-
-.confirm-borrow-btn {
-  width: 100%;
-  padding: 13px 20px;
-  background-color: var(--espresso);
-  color: var(--ivory);
-  border: none;
-  border-radius: 8px;
-  font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.15s ease;
-}
-
-.confirm-borrow-btn:hover {
-  background-color: #49382d;
-  transform: translateY(-1px);
-}
-
-.borrow-summary {
-  display: none;
-  align-items: flex-start;
-  gap: 12px;
-  margin-top: 18px;
-  padding: 14px 16px;
-  background-color: var(--sage-soft);
-  border: 1px solid rgba(120, 139, 112, 0.55);
-  border-radius: 10px;
-  color: var(--espresso);
-  font-size: 0.88rem;
-  line-height: 1.5;
-}
-
-.borrow-summary i {
-  color: var(--sage);
-  font-size: 1.15rem;
-  margin-top: 2px;
-}
-
-@media (max-width: 640px) {
-  .borrow-card {
-    padding: 20px;
+@media (max-width: 900px) {
+  .book {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .borrow-grid-2 {
+@media (max-width: 520px) {
+  .book {
     grid-template-columns: 1fr;
-    gap: 14px;
-    margin-bottom: 14px;
   }
 }
