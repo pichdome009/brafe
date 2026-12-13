@@ -76,17 +76,6 @@
                         <span class="badge badge-out">On loan</span>
                     </div>
                 </div>
-
-                <div class="book-card extra-book">
-                    <div class="book-cover">
-                        <img src="https://m.media-amazon.com/images/I/51zrznunIWL._AC_UF1000,1000_QL80_.jpg" alt="The Pol Pot Regime">
-                    </div>
-                    <h3 class="book-title">The Pol Pot Regime</h3>
-                    <p class="book-author">បិន ឃៀនិន (Ben Kiernan)</p>
-                    <div class="card-actions">
-                        <span class="badge badge-in">Available</span>
-                    </div>
-                </div>
             </div>
 
             <div class="section-footer">
@@ -246,7 +235,7 @@
                     <div class="book-cover">
                         <img src="https://images.openai.com/static-rsc-4/DNXEzy55UxWCGtDVnFvBO_RNFWCQ5GQWjgkyAMhWbeueDsgAKwCo0hzEXjrddGAoauw0WF0-nGAqmvzfzKvtAEHju0oegcHHJ1BLgnkWUUdcEPmF4aPmSVxyw-TER9bZcB4F57f5cVIuYfSU2I9YQDBzgVaJeJUg3_z5XbAV6hx2sWglRVoH-02mC90QCl7G?purpose=fullsize" alt="Conceptual Physics">
                     </div>
-                    <h3 class="book-title" lang="km">Conceptual Physics</h3>
+                    <h3 class="book-title">Conceptual Physics</h3>
                     <p class="book-author">Paul G. Hewitt</p>
                     <div class="card-actions">
                         <span class="badge badge-in">Available</span>
@@ -376,10 +365,11 @@
             btn.addEventListener('click', () => {
                 const section = btn.closest('.case1');
                 const bookGrid = section.querySelector('.book');
-                bookGrid.classList.add('expanded');
-                btn.parentElement.remove();
+                const isExpanded = bookGrid.classList.toggle('expanded');
+
+                btn.textContent = isExpanded ? 'Show less (បង្រួម)' : 'See more (ច្រើនទៀត)';
             });
         });
     </script>
 </body>
-</html>cd
+</html>
