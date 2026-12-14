@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,400..700;1,400..700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --ivory: #F8F6F1;
+  --espresso: #352820;
+  --sage: #788B70;
+  --sage-soft: rgba(120, 139, 112, 0.16);
+  --loan-soft: #efe3cf;
+  --card-bg: #FCFBF8;
+  --text-muted: #6C5A4F;
+  --border-light: rgba(53, 40, 32, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--ivory);
+  color: var(--espresso);
+  font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.55;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 52px 24px 80px;
+}
+
+/* (EN) Main title -> Playfair Display */
+.page-title {
+  font-family: 'Playfair Display', 'Kantumruy Pro', serif;
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4vw, 2.85rem);
+  margin: 0 0 8px;
+  color: var(--espresso);
+  letter-spacing: -0.015em;
+  text-align: center;
+}
+
+/* (KH) Main title -> Kantumruy Pro (Bold) */
+.page-title:lang(km),
+.kh-main-title {
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-weight: 700;
+}
+
+.first {
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin: 0 0 26px;
+  text-align: center;
+}
+
+.second {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.second a {
+  background-color: var(--card-bg);
+  color: var(--espresso);
+  border: 1px solid var(--border-light);
+  border-radius: 999px;
+  padding: 9px 18px;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.second a:hover {
+  background-color: var(--espresso);
+  color: var(--ivory);
+  border-color: var(--espresso);
+  transform: translateY(-1px);
+}
+
+.case1 {
+  margin-top: 26px;
+}
+
+/* (EN) Title -> Poppins */
+.section-title {
+  font-family: 'Poppins', 'Kantumruy Pro', sans-serif;
+  font-weight: 700;
+  font-size: 1.55rem;
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid rgba(120, 139, 112, 0.4);
+  color: var(--espresso);
+}
+
+/* (KH) Title -> Kantumruy Pro */
+.section-title:lang(km),
+.book-title:lang(km),
+.kh-title {
+  font-family: 'Kantumruy Pro', sans-serif;
+}
+
+.small {
+  margin: 0;
+}
+
+.book {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.book:not(.expanded) .extra-book {
+  display: none;
+}
+
+.book-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 2px 10px rgba(53, 40, 32, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(53, 40, 32, 0.08);
+  border-color: rgba(120, 139, 112, 0.65);
+}
+
+.book-cover {
+  width: 100%;
+  background-color: var(--ivory);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  aspect-ratio: 2 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* (EN) Title -> Poppins */
+.book-title {
+  font-family: 'Poppins', 'Kantumruy Pro', sans-serif;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--espresso);
+  margin: 0 0 5px;
+}
+
+.book-author {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+  flex-grow: 1;
+  font-family: 'Kantumruy Pro', sans-serif;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.badge {
+  display: inline-block;
+  background-color: var(--sage-soft);
+  color: var(--espresso);
+  border: 1px solid rgba(120, 139, 112, 0.45);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.badge-out {
+  background-color: var(--loan-soft);
+  border-color: rgba(53, 40, 32, 0.16);
+  color: var(--espresso);
+}
+
+.section-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.see-more-btn {
+  background-color: var(--card-bg);
+  color: var(--espresso);
+  border: 1px solid var(--border-light);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.see-more-btn:hover {
+  background-color: var(--sage);
+  color: var(--ivory);
+  border-color: var(--sage);
+}
+
+@media (max-width: 900px) {
+  .book {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .book {
+    grid-template-columns: 1fr;
+  }
+}
