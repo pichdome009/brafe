@@ -18,6 +18,86 @@
 
 <body>
 
+  <!-- Top bar -->
+  <div class="top-bar">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div class="top-bar-left d-flex align-items-center gap-3">
+        <span><i class="bi bi-clock me-1"></i>Open Daily: 7:00 AM - 10:00 PM</span>
+        <span class="d-none d-md-inline"><i class="bi bi-geo-alt me-1"></i>Phnom Penh, Cambodia</span>
+      </div>
+      <div class="top-bar-right d-flex align-items-center gap-3">
+        <a href="tel:+855235550142"><i class="bi bi-telephone me-1"></i>+855 23 555 0142</a>
+        <div class="lang-switch">
+          <a href="#" class="active">EN</a>
+          <span>|</span>
+          <a href="#">KH</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top main-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="brand-logo-box">
+          <img src="assets/images/logo/Brafe-02-bg.png" alt="Brafe Logo" class="brand-logo">
+        </span>
+        <div class="brand-name">
+          <span class="brand-title">Brafé</span>
+          <small class="brand-sub d-block">Study Café & Library</small>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto my-3 my-lg-0 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="space.html">Spaces</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#library">Library</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="menu.html">Menu</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About us</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions d-flex align-items-center gap-2">
+          <a href="cart.html" class="cart-btn" title="View Cart">
+            <i class="bi bi-bag"></i>
+            <span class="cart-count" id="cart-count">4</span>
+          </a>
+
+          <div class="dropdown">
+            <button class="profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown">
+              <span class="profile-avatar">
+                <i class="bi bi-person-fill"></i>
+              </span>
+              <span>Profile</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end profile-menu">
+              <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i>My Account</a></li>
+              <li><a class="dropdown-item" href="profile.html#bookings"><i class="bi bi-calendar-check me-2"></i>My Bookings</a></li>
+              <li><a class="dropdown-item" href="profile.html#books"><i class="bi bi-bookmark me-2"></i>Saved Books</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
   <!-- Hero Section -->
   <section class="hero-section">
     <div class="container">
@@ -127,7 +207,7 @@
           <span class="badge badge-cream mb-2">Study Spaces</span>
           <h2 class="section-title mb-0">Choose Your Ideal Spot</h2>
         </div>
-        <a href="#" class="btn btn-secondary">View All Spaces</a>
+        <a href="space.html" class="btn btn-secondary">View All Spaces</a>
       </div>
 
       <div class="row g-4">
@@ -137,14 +217,13 @@
             <div class="card-body">
               <div class="d-flex justify-content-between align-items-center mb-2">
                 <span class="badge badge-cream">Quiet Zone</span>
-                <span class="space-price">$2.00 / hr</span>
               </div>
               <h4 class="card-title">Silent Reading Room</h4>
               <div class="space-meta">
-                <span><i class="bi bi-person me-1"></i>1 Seat</span>
+                <span><i class="bi bi-person me-1"></i>4 Seat</span>
                 <span><i class="bi bi-plug me-1"></i>Power Outlet</span>
               </div>
-              <p class="card-text">Single study desks with dividers and warm lighting for deep individual focus.</p>
+              <p class="card-text">Equipped with the latest technology for a productive work environment.</p>
               <a href="#" class="btn btn-sage w-100 mt-2">Reserve Desk</a>
             </div>
           </div>
@@ -156,15 +235,14 @@
             <div class="card-body">
               <div class="d-flex justify-content-between align-items-center mb-2">
                 <span class="badge badge-cream">Team Room</span>
-                <span class="space-price">$6.00 / hr</span>
               </div>
               <h4 class="card-title">Group Study Pod</h4>
               <div class="space-meta">
-                <span><i class="bi bi-people me-1"></i>4 - 6 People</span>
+                <span><i class="bi bi-people me-1"></i>6 - 8 People</span>
                 <span><i class="bi bi-easel me-1"></i>Whiteboard</span>
               </div>
               <p class="card-text">Private glass room equipped with a whiteboard and TV screen for group assignments.</p>
-              <a href="#" class="btn btn-sage w-100 mt-2">Book Room</a>
+              <a href="#" class="btn btn-sage w-100 mt-2">Find Seats</a>
             </div>
           </div>
         </div>
@@ -175,7 +253,6 @@
             <div class="card-body">
               <div class="d-flex justify-content-between align-items-center mb-2">
                 <span class="badge badge-cream">Café Lounge</span>
-                <span class="space-price">Free with Drink</span>
               </div>
               <h4 class="card-title">Window Coffee Corner</h4>
               <div class="space-meta">
