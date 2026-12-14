@@ -177,6 +177,7 @@ body {
     font-family: var(--Text-font);
     line-height: 1.6;
     list-style-type: disc;
+    color: #766B60;
 }
 
 .cafeReason {
