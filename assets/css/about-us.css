@@ -21,11 +21,21 @@ body {
     min-height: 100vh;
 }
 
+.about-header {
+    background-color: var(--color-cream);
+    padding: 40px 0;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: -60px;
+}
+
 .container {
-    max-width: 1585px;
-    width: 100%;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 0 80px;
+}
+
+.container section {
+    margin-bottom: 0px;
 }
 
 .aboutUsSection {
@@ -73,17 +83,29 @@ body {
     line-height: 1.8;
 }
 
+.aboutUsSection {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+}
+
 .aboutUsSection .aboutUsImg {
     width: 48%;
+    position: relative;
 }
 
 .aboutUsImg img {
+    position: absolute;
+    inset: 0;
     width: 100%;
+    height: 100%;
+    object-fit: cover;          /* crops instead of squishing */
+    object-position: center;
     border-radius: 8px;
     display: block;
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
-
 .aboutUsDis .aboutUsFoot {
     margin-top: 30px;
     display: flex;
@@ -154,6 +176,7 @@ body {
     flex-direction: column;
     font-family: var(--Text-font);
     line-height: 1.6;
+    list-style-type: disc;
 }
 
 .cafeReason {
@@ -161,7 +184,6 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 60px 0;
 }
 
 .cafeReason .cafeReasonDis {
@@ -203,12 +225,19 @@ body {
     margin-bottom: 20px;
 }
 
+
 .cafeReason .cafeReasonImg {
     width: 48%;
+    position: relative;
 }
 
 .cafeReasonImg img {
+    position: absolute;
+    inset: 0;
     width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
     border-radius: 8px;
     display: block;
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
@@ -258,9 +287,8 @@ body {
 
 .footerWrap {
     width: calc(100% + 80px);
+    height: auto;
     background-color: #edeae2;
-    margin: 60px -40px;
-    padding: 20px 40px;
     border-radius: 30px;
     display: flex;
     justify-content: space-between;
@@ -315,12 +343,25 @@ body {
     margin-bottom: 20px;
 }
 
+.ourStory {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch; /* was: center */
+}
+
 .ourStory .ourStoryImg {
     width: 48%;
+    position: relative;
 }
 
 .ourStoryImg img {
+    position: absolute;
+    inset: 0;
     width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 80% center; /* keeps the sign visible */
     border-radius: 8px;
     display: block;
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
@@ -328,13 +369,13 @@ body {
 
 .adFooter {
     width: 100%;
-    margin: 10px 0 0 0;
+    margin: 50px 0 50px 0;
     color: var(--Font-color);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 30px;
+    padding: 0px;
     gap: 20px;
     line-height: 1.8;
     border-radius: 30px;
@@ -570,4 +611,155 @@ body {
     .adFooter hr:first-child {
         width: 100px;
     }
+
+    .cafeValue .Values ul {
+        padding-left: 15px;
+    }
+}
+/* Title on top (centered), text and image side by side below */
+.container .aboutUsSection,
+.container .cafeReason,
+.container .ourStory {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    align-items: stretch;
+    gap: 10px 48px;
+}
+
+.container .cafeReason {
+    grid-template-columns: 1.15fr 1fr; /* image is on the left here */
+}
+
+.container .aboutUsDis,
+.container .aboutUsImg,
+.container .cafeReasonDis,
+.container .cafeReasonImg,
+.container .ourStoryDis,
+.container .ourStoryImg {
+    width: 100%;
+}
+
+.container .sectionHead {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+.container .sectionHead h3 {
+    justify-content: center;
+}
+
+/* Image follows the height of the text */
+.container .aboutUsImg,
+.container .cafeReasonImg,
+.container .ourStoryImg {
+    position: relative;
+}
+
+.container .ourStoryImg img {
+    object-position: 80% center;
+}
+
+/* Tablet and phone: one column */
+@media (max-width: 992px) {
+    .container .aboutUsSection,
+    .container .cafeReason,
+    .container .ourStory {
+        grid-template-columns: 1fr;
+        row-gap: 24px;
+    }
+
+    .container .aboutUsImg img,
+    .container .cafeReasonImg img,
+    .container .ourStoryImg img {
+        position: static;
+        height: auto;
+        aspect-ratio: 16 / 10;
+    }
+}
+
+.footerWrap {
+    width: 100%;
+    margin: 60px 0;
+    padding: 40px;
+}
+
+@media (max-width: 768px) {
+    .footerWrap {
+        margin: 40px 0;
+        padding: 24px 20px;
+    }
+}
+
+/* Team section */
+.teamSection {
+    margin: 60px 0;
+}
+
+.teamGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 30px;
+}
+
+.teamCard {
+    text-align: center;
+}
+
+.teamCard img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+.teamCard h4 {
+    font-family: var(--Title-font);
+    font-size: 20px;
+    margin-top: 16px;
+}
+
+.teamCard p {
+    font-family: var(--Text-font);
+    font-size: 14px;
+    color: #5F7058;
+}
+
+@media (max-width: 992px) {
+    .teamGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .teamGrid {
+        gap: 16px;
+    }
+
+    .teamCard h4 {
+        font-size: 17px;
+    }
+}
+
+/* Remove extra section padding from the global stylesheet */
+
+.container .ourStory,
+.container .teamSection {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.container .cafeReason {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.container .footerWrap {
+    margin-top: 90px;
+}
+
+.container .teamSection {
+    margin-bottom: 50px;
 }

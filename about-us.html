@@ -3,38 +3,52 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Document</title>
+        <title>About Us</title>
         <link rel="stylesheet" href="assets/css/about-us.css">
+        <link rel="stylesheet" href="assets/css/about-us-layout.css">
         <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
             rel="stylesheet">
-        <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+        <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+        <link rel="stylesheet" href="assets/css/style.css">
+        <link rel="stylesheet" href="assets/css/nav-footer.css">
+        <link rel="stylesheet" href="assets/css/profile.css">
     </head>
     <body>
+        <!-- Page Header -->
+        <header class="about-header">
+            <div class="container">
+                <div class="profile-breadcrumb">
+                    <a href="index.html">Home</a> / <span>Student Profile</span>
+                </div>
+                <h1 class="section-title mb-1">About Us</h1>
+                <p class="section-description mb-0">
+                    More Than Just a Café and Library
+                </p>
+            </div>
+        </header>
 
         <div class="container">
             <section class="aboutUsSection">
+                
                 <div class="aboutUsDis">
-                    <h3>ABOUT US <hr></h3>
-                    <h1>More Than Just <br>a Café and Library</h1>
                     <p>Brafé is a study-friendly café and library thoughtfully
                         designed to be the ultimate productivity sanctuary for
                         students, freelancers, and lifelong learners. We provide
                         a quiet, distraction-free environment paired with
                         ergonomic seating, abundant power outlets, and
-                        high-speed Wi-Fi to keep your focus sharp.
-
-                        Whether you need a solitary spot for deep
-                        study sessions, a quiet corner to read, or a
-                        collaborative room for group projects, Brafé offers the
-                        perfect backdrop for your academic success.</p>
-                    <p class="aboutUsFoot">Study x Read x Recharge</p>
+                        high-speed Wi-Fi to keep your focus sharp. Whether you
+                        need a solitary spot for deep study sessions, a quiet
+                        corner to read, or a collaborative room for group
+                        projects, Brafé offers the perfect backdrop for your
+                        academic success.</p>
+                    <p class="aboutUsFoot">Study x Read x Coffee</p>
                 </div>
-
                 <div class="aboutUsImg" data-aos="fade-left">
                     <img src="assets/images/about-us-picture/brafe-space.jpg"
-                        alt>
+                        alt="Inside the Brafé study space">
                 </div>
             </section>
+
             <section class="cafeValue">
                 <div class="Mission">
                     <span><i class='bx bx-leaf'></i></span>
@@ -62,20 +76,23 @@
                     </ul>
                 </div>
             </section>
+
             <section class="cafeReason">
+                <div class="cafeReasonDis sectionHead">
+                    <h3>Why Brafé? <hr></h3>
+                    <h1>A Place Where Study Feels Better</h1>
+                </div>
                 <div class="cafeReasonImg" data-aos="fade-up"
                     data-aos-anchor-placement="center-bottom">
                     <img src="assets/images/about-us-picture/brafe-table.jpg"
-                        alt>
+                        alt="Iced coffee and books on a Brafé table">
                 </div>
                 <div class="cafeReasonDis">
-                    <h3>Why Brafé? <hr></h3>
-                    <h1>A Place Where <br>Study Feels Better</h1>
                     <p>We understand the challenges students face - finding a
                         quiet place, staying focused, and balancing study with
                         daily life. That's why we built Brafé: a place where you
                         can enjoy good coffee, access great books, and have the
-                        right environment to reach your goals. </p>
+                        right environment to reach your goals.</p>
                     <p>Brafé is more than just a café; it’s your study
                         sanctuary. Step in, grab a fresh pour-over, open your
                         laptop, and turn your focus into achievement. Your seat
@@ -87,16 +104,19 @@
                                 Books</span></label>
                         <label><i class='bx bxs-store-alt'></i><span>Comfortable
                                 Study Spaces</span></label>
-                        <label><i class='bx bx-wifi'></i><span>Free <br>
-                                Wi-Fi</span></label>
+                        <label><i class='bx bx-wifi'></i><span>Free
+                                <br>Wi-Fi</span></label>
                     </div>
                 </div>
             </section>
+
             <div class="footerWrap">
                 <section class="ourStory">
-                    <div class="ourStoryDis">
+                    <div class="ourStoryDis sectionHead">
                         <h3>Our Story <hr></h3>
-                        <h1>From a Simple Idea <br>to a Student's Haven</h1>
+                        <h1>From a Simple Idea to a Student's Haven</h1>
+                    </div>
+                    <div class="ourStoryDis">
                         <p>Brafé started with a simple idea - to create a place
                             where students can study, read, and enjoy a good cup
                             of coffee at the same time. What began as a small
@@ -105,13 +125,12 @@
                             same goals.</p>
                         <p>Today, Brafé is more than just a café or a library.
                             It's a place for your ideas, your dreams, and your
-                            next chapter. </p>
+                            next chapter.</p>
                     </div>
-
                     <div class="ourStoryImg" data-aos="fade-up"
                         data-aos-anchor-placement="center-bottom">
                         <img src="assets/images/about-us-picture/brafe.jpg"
-                            alt>
+                            alt="Brafé storefront and sign">
                     </div>
                 </section>
                 <section class="adFooter">
@@ -121,12 +140,58 @@
                     <hr>
                 </section>
             </div>
+
+            <section class="teamSection">
+                <div class="aboutUsDis sectionHead">
+                    <h3>Meet Our Team <hr></h3>
+                    <h1>The People Behind Brafé</h1>
+                    <p>Four friends, one idea: a better place to study.</p>
+                </div>
+
+                <div class="teamGrid">
+                    <figure class="teamCard">
+                        <img
+                            src="assets/images/about-us-picture/reaksmey.jpg"
+                            alt="Founder of Brafé">
+                        <figcaption>
+                            <h4>Reaksmey Vem</h4>
+                            <p>Founder &amp; CEO</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="teamCard">
+                        <img
+                            src="assets/images/about-us-picture/chettra.webp"
+                            alt="Head Barista">
+                        <figcaption>
+                            <h4>Chettra Born</h4>
+                            <p>Head Barista</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="teamCard">
+                        <img src="assets/images/about-us-picture/udom.webp"
+                            alt="Tech Lead">
+                        <figcaption>
+                            <h4>Udom Pich</h4>
+                            <p>Tech Lead</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="teamCard">
+                        <img src="assets/images/about-us-picture/maly.webp"
+                            alt="Operations Manager">
+                        <figcaption>
+                            <h4>Maly Sambath</h4>
+                            <p>Operations Manager</p>
+                        </figcaption>
+                    </figure>
+
+                </div>
+            </section>
         </div>
-        
+
+        <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+        <script>AOS.init();</script>
     </body>
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>
-        // Initialize AOS
-        AOS.init();
-    </script>
 </html>
