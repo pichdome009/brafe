@@ -6,9 +6,27 @@
 }
 
 .container {
-  max-width: 1200px;
+  width: 100%;
+  max-width: 1320px;
+  padding-left: 12px;
+  padding-right: 12px;
   margin: 0 auto;
-  /* padding: 52px 24px 80px; */
+}
+
+@media (max-width: 1399.98px) {
+  .container { max-width: 1140px; }
+}
+@media (max-width: 1199.98px) {
+  .container { max-width: 960px; }
+}
+@media (max-width: 991.98px) {
+  .container { max-width: 720px; }
+}
+@media (max-width: 767.98px) {
+  .container { max-width: 540px; }
+}
+@media (max-width: 575.98px) {
+  .container { max-width: 100%; }
 }
 
 body {
@@ -83,16 +101,13 @@ body {
 .table {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 500px));
-    justify-content: center;
-    gap: 40px;
-    padding: 20px;
-    margin-top: 10px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 0;
+    margin-top: 24px;
 }
 .table .card {
     width: 100%;
-    max-width: 500px;
-    justify-self: center;
     background: #FFFFFF;
     border-radius: 10px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -161,29 +176,30 @@ body {
     cursor: pointer;
 }
 
-/* ---------- Room cards (770 x 280) ---------- */
+/* ---------- Room cards (1 row - 2 columns) ---------- */
 .room {
     width: 100%;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 40px;
-    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    padding: 0;
+    margin-top: 24px;
 }
 .room .card {
-    display: flex;
+    display: grid;
+    grid-template-columns: 42% 1fr;
     position: relative;
-    margin-top: 30px;
-    width: 770px;
-    max-width: 100%;
-    height: 250px;
+    margin-top: 0;
+    width: 100%;
+    min-height: 280px;
     background-color: #FFFFFF;
     border-radius: 10px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     cursor: pointer;
+    overflow: hidden;
 }
 .room .card img {
-    width: 45%;
+    width: 100%;
     height: 100%;
     object-fit: cover;
     border-radius: 10px 0 0 10px;
@@ -201,30 +217,41 @@ body {
     left: 10px;
     border-radius: 15px;
     font-size: 14px;
+    z-index: 2;
 }
 .room .card .desc {
     display: flex;
     flex-direction: column;
     flex: 1;
     min-width: 0;
-    padding: 15px 20px;
-    gap: 10px;
+    padding: 18px 20px;
+    gap: 8px;
 }
 .room .card .desc h3 {
     font-family: "Playfair Display", serif;
-    font-size: 27px;
+    font-size: 24px;
 }
 .room .card .desc p {
     display: flex;
     align-items: center;
     gap: 7px;
-    font-size: 16px;
+    font-size: 15px;
     font-family: "Poppins", sans-serif;
-    line-height: 25px;
+    line-height: 22px;
+    margin-bottom: 0;
+}
+.room .desc .bubble {
+    gap: 8px;
+}
+.room .desc .bubble span {
+    font-size: 12px;
+    padding: 6px 11px;
+    margin-top: 6px;
 }
 .price {
     display: flex;
-    margin-top: 22px;
+    margin-top: auto;
+    padding-top: 14px;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
@@ -234,7 +261,7 @@ body {
 }
 .room .card .price button {
     display: block;
-    padding: 12px 34px;
+    padding: 10px 22px;
     background-color: #352820;
     border: 1px solid #352820;
     border-radius: 10px;
@@ -256,7 +283,7 @@ body {
     justify-content: center;
 }
 .sub-banner {
-    width: 98%;
+    width: 100%;
     min-height: 150px;
     padding: 20px 40px;
     background-color: #B7BEAA;
@@ -549,35 +576,17 @@ body.no-scroll {
 }
 
 /* ================= Responsive (keep at the end) ================= */
-/* Original card sizes on wide screens */
-@media (min-width: 1640px) {
-    .container { max-width: 1620px; }
-
+@media (max-width: 991.98px) {
     .table {
-        grid-template-columns: repeat(3, 500px);
-        justify-content: center;
-        gap: 40px;
+        grid-template-columns: repeat(2, 1fr);
     }
-
     .room {
-        grid-template-columns: repeat(2, 770px);
-        justify-content: center;
-        gap: 40px;
+        grid-template-columns: 1fr;
     }
-    .room .card {
-        flex-direction: row;
-        height: 280px;
-    }
-    .room .card img {
-        width: 45%;
-        height: 100%;
-        border-radius: 10px 0 0 10px;
-    }
-    .room .card .desc { padding: 15px 20px; }
 }
 @media (max-width: 1000px) {
     .sub-banner {
-        width: 90%;
+        width: 100%;
         flex-direction: column;
         gap: 20px;
         padding: 25px 20px;
@@ -597,27 +606,9 @@ body.no-scroll {
     }
 }
 
-/* Let room cards grow to fit their content */
-@media (min-width: 901px) {
-    .room .card {
-        height: auto;
-        min-height: 330px;
-    }
-    .room .card img {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 45%;
-        height: 100%;
-    }
-    .room .card .desc {
-        margin-left: 45%;
-    }
-}
-
 /* Line up section headings with the cards */
 .space {
-    padding: 0 20px;
+    padding: 0;
 }
 
 @media (max-width: 800px) {
@@ -638,7 +629,21 @@ body.no-scroll {
     .top p br,
     .space-text p br { display: none; }
     .sub-title { font-size: 24px; }
-    .table { gap: 24px; }
+    .table {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
+
+@media (max-width: 576px) {
+    .room .card {
+        grid-template-columns: 1fr;
+    }
+    .room .card img {
+        width: 100%;
+        height: 200px;
+        border-radius: 10px 10px 0 0;
+    }
 }
 
 @media (max-width: 480px) {
