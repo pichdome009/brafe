@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brafé - Study Café &amp; Library | Facebook</title>
+  <link rel="icon" href="assets/images/logo/brafe-logo.jpg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/facebook.css">
+</head>
+
+<body>
+
+  <!-- Facebook Top Navigation Bar -->
+  <header class="fb-navbar">
+    <div class="fb-nav-left">
+      <a href="facebook.html" class="fb-logo-circle" title="Facebook">
+        <i class="bi bi-facebook"></i>
+      </a>
+      <div class="fb-search-box">
+        <i class="bi bi-search"></i>
+        <input type="text" id="fbSearchInput" placeholder="Search Facebook">
+      </div>
+    </div>
+
+    <nav class="fb-nav-center" aria-label="Facebook main navigation">
+      <a href="facebook.html" class="fb-nav-tab active" title="Home"><i class="bi bi-house-door-fill"></i></a>
+      <a href="javascript:void(0)" class="fb-nav-tab" title="Watch" onclick="showFbToast('Viewing Brafé Videos & Reels')"><i class="bi bi-play-btn"></i></a>
+      <a href="menu.html" class="fb-nav-tab" title="Brafé Café Menu"><i class="bi bi-shop"></i></a>
+      <a href="space.html" class="fb-nav-tab" title="Study Groups & Spaces"><i class="bi bi-people"></i></a>
+      <a href="library.html" class="fb-nav-tab" title="Library Catalog"><i class="bi bi-book"></i></a>
+    </nav>
+
+    <div class="fb-nav-right">
+      <button class="fb-icon-circle" title="Messenger" onclick="toggleMessenger()">
+        <i class="bi bi-messenger"></i>
+        <span class="fb-notif-dot">1</span>
+      </button>
+      <button class="fb-icon-circle" title="Notifications" onclick="showFbToast('Brafé posted a new Exam Focus Combo promo!')">
+        <i class="bi bi-bell-fill"></i>
+        <span class="fb-notif-dot">3</span>
+      </button>
+      <a href="index.html" class="fb-back-brafe">
+        <i class="bi bi-arrow-left"></i> Brafé Website
+      </a>
+    </div>
+  </header>
+
+  <!-- Profile Header -->
+  <section class="fb-profile-header-wrap">
+    <div class="fb-header-container">
+      <!-- Cover Photo -->
+      <div class="fb-cover-wrap" onclick="openLightbox('assets/images/PICH-UDOM/brafe-hero-banner.jpg')">
+        <img src="assets/images/PICH-UDOM/brafe-hero-banner.jpg" alt="Brafé Study Café Cover" class="fb-cover-img">
+        <div class="fb-cover-overlay-badge">
+          <i class="bi bi-camera-fill"></i> View Cover Photo
+        </div>
+      </div>
+
+      <!-- Identity Row -->
+      <div class="fb-identity-row">
+        <div class="fb-identity-left">
+          <div class="fb-avatar-ring" onclick="openLightbox('assets/images/logo/brafe-logo.jpg')">
+            <img src="assets/images/logo/brafe-logo.jpg" alt="Brafé Logo" class="fb-avatar-img">
+            <span class="fb-online-badge" title="Active now"></span>
+          </div>
+          <div class="fb-page-title-group">
+            <h1 class="fb-page-name">
+              Brafé - Study Café &amp; Library
+              <i class="bi bi-patch-check-fill fb-verified-icon" title="Verified Official Page"></i>
+            </h1>
+            <div class="fb-stats-text">
+              <strong id="pageLikesCount">14.8K</strong> likes &bull; <strong id="pageFollowersCount">16.2K</strong> followers
+            </div>
+            <div class="fb-friends-stack">
+              <img src="assets/images/about-us-picture/reaksmey.jpg" alt="Reaksmey">
+              <img src="assets/images/about-us-picture/chettra.webp" alt="Chettra">
+              <img src="assets/images/about-us-picture/udom.webp" alt="Udom">
+              <img src="assets/images/about-us-picture/maly.webp" alt="Maly">
+              <img src="assets/images/PICH-UDOM/Mey_Yong.png" alt="Mey Yong">
+              <span class="fb-friends-note">Mey Yong and 24 friends follow this</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fb-identity-actions">
+          <button class="fb-btn fb-btn-primary" id="fbLikePageBtn" onclick="togglePageLike()">
+            <i class="bi bi-hand-thumbs-up-fill"></i> <span>Like</span>
+          </button>
+          <button class="fb-btn fb-btn-secondary" id="fbFollowPageBtn" onclick="togglePageFollow()">
+            <i class="bi bi-plus-lg"></i> <span>Follow</span>
+          </button>
+          <button class="fb-btn fb-btn-secondary" onclick="toggleMessenger()">
+            <i class="bi bi-messenger"></i> Message
+          </button>
+          <a href="space.html" class="fb-btn fb-btn-secondary">
+            <i class="bi bi-calendar-check"></i> Book Now
+          </a>
+        </div>
+      </div>
+
+      <!-- Sub-navigation Tabs -->
+      <div class="fb-subnav-wrap">
+        <div class="fb-subnav-tabs">
+          <button class="fb-subnav-btn active" onclick="switchFbTab('posts', this)">Posts</button>
+          <button class="fb-subnav-btn" onclick="switchFbTab('about', this)">About</button>
+          <button class="fb-subnav-btn" onclick="switchFbTab('photos', this)">Photos</button>
+          <button class="fb-subnav-btn" onclick="switchFbTab('reviews', this)">Reviews</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Body -->
+  <main class="fb-main-container">
+
+    <!-- TAB 1: POSTS -->
+    <div id="tab-posts" class="fb-tab-panel active">
+      <div class="fb-feed-grid">
+
+        <!-- Left Sidebar -->
+        <aside>
+          <!-- Intro Card -->
+          <div class="fb-card">
+            <div class="fb-card-title">Intro</div>
+            <p class="fb-intro-bio">
+              Study x Read x Coffee ☕📚<br>
+              A calm study café &amp; library sanctuary in Phnom Penh built for focused reading, student projects, and freshly brewed coffee.
+            </p>
+            <div class="fb-intro-list">
+              <div class="fb-intro-item">
+                <i class="bi bi-info-circle-fill"></i>
+                <div><strong>Page</strong> &middot; Coffee shop &amp; Study Library</div>
+              </div>
+              <div class="fb-intro-item">
+                <i class="bi bi-geo-alt-fill"></i>
+                <div>Street 275, BKK2, Phnom Penh, Cambodia</div>
+              </div>
+              <div class="fb-intro-item">
+                <i class="bi bi-telephone-fill"></i>
+                <div>+855 (0) 23 555 0142</div>
+              </div>
+              <div class="fb-intro-item">
+                <i class="bi bi-envelope-fill"></i>
+                <div>brafe.cafe.library@gmail.com</div>
+              </div>
+              <div class="fb-intro-item">
+                <i class="bi bi-globe2"></i>
+                <div><a href="index.html">www.brafe-studycafe.com</a></div>
+              </div>
+              <div class="fb-intro-item">
+                <i class="bi bi-clock-fill"></i>
+                <div><span class="fb-open-tag">Open now</span> &middot; Mon–Fri 7:00 AM – 10:00 PM</div>
+              </div>
+              <div class="fb-intro-item">
+                <i class="bi bi-star-fill" style="color: #F59E0B;"></i>
+                <div><strong>4.9</strong> (428 Reviews)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photos Preview Card -->
+          <div class="fb-card">
+            <div class="fb-card-title">
+              <span>Photos</span>
+              <span class="fb-card-link" onclick="switchFbTab('photos', document.querySelectorAll('.fb-subnav-btn')[2])">See all photos</span>
+            </div>
+            <div class="fb-mini-photo-grid">
+              <img src="assets/images/about-us-picture/brafe.jpg" alt="Brafé Storefront" onclick="openLightbox(this.src)">
+              <img src="assets/images/about-us-picture/brafe-space.jpg" alt="Study Space" onclick="openLightbox(this.src)">
+              <img src="assets/images/about-us-picture/brafe-table.jpg" alt="Coffee & Books" onclick="openLightbox(this.src)">
+              <img src="assets/images/PICH-UDOM/brafe-silent-reading-room.jpg" alt="Silent Reading Room" onclick="openLightbox(this.src)">
+              <img src="assets/images/PICH-UDOM/brafe-group-study-pod.jpg" alt="Group Study Pod" onclick="openLightbox(this.src)">
+              <img src="assets/images/PICH-UDOM/Iced_latte.jpg" alt="Iced Latte" onclick="openLightbox(this.src)">
+              <img src="assets/images/PICH-UDOM/matcha_oat_latte.jpg" alt="Matcha Oat Latte" onclick="openLightbox(this.src)">
+              <img src="assets/images/PICH-UDOM/11.exam_focus_combo_174575c3.jpg" alt="Exam Focus Combo" onclick="openLightbox(this.src)">
+              <img src="assets/images/PICH-UDOM/library_pass_card.jpg" alt="Library Pass" onclick="openLightbox(this.src)">
+            </div>
+          </div>
+
+          <!-- Other Social Channels -->
+          <div class="fb-card">
+            <div class="fb-card-title">Other Social Channels</div>
+            <div class="fb-other-socials">
+              <a href="instagram.html" class="fb-social-row">
+                <span class="fb-social-row-left">
+                  <i class="bi bi-instagram" style="color: #E1306C; font-size: 20px;"></i>
+                  Instagram (@brafe.studycafe)
+                </span>
+                <i class="bi bi-chevron-right text-muted"></i>
+              </a>
+              <a href="telegram.html" class="fb-social-row">
+                <span class="fb-social-row-left">
+                  <i class="bi bi-telegram" style="color: #229ED9; font-size: 20px;"></i>
+                  Telegram (@brafe_studycafe)
+                </span>
+                <i class="bi bi-chevron-right text-muted"></i>
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Feed Column -->
+        <section>
+
+          <!-- POST 1: Pinned Welcome & Space Tour -->
+          <article class="fb-post-card" data-post-id="1">
+            <div class="fb-pinned-banner">
+              <i class="bi bi-pin-angle-fill"></i> Pinned Post
+            </div>
+            <div class="fb-post-header">
+              <div class="fb-post-author">
+                <img src="assets/images/logo/brafe-logo.jpg" alt="Brafé" class="fb-post-avatar">
+                <div>
+                  <div class="fb-post-name">
+                    Brafé - Study Café &amp; Library
+                    <i class="bi bi-patch-check-fill" style="color:#0866FF; font-size:14px;"></i>
+                  </div>
+                  <div class="fb-post-meta">
+                    <span>2 hrs</span> &middot; <i class="bi bi-globe-americas"></i>
+                  </div>
+                </div>
+              </div>
+              <button class="fb-icon-circle" style="background:transparent;" onclick="showFbToast('Link copied to clipboard!')"><i class="bi bi-three-dots"></i></button>
+            </div>
+            <div class="fb-post-body">✨ Looking for the quietest spot in BKK2 to finish your thesis, coding assignment, or midterm prep?
+
+Step into Brafé — our ergonomic Silent Reading Room, private Group Study Pods, and sunlit Window Coffee Corner are ready for you with high-speed Wi-Fi, power outlets at every seat, and 1,500+ curated library books! 📚💻☕
+
+📍 Street 275, BKK2, Phnom Penh
+<span class="fb-hashtag">#BrafeStudyCafe #PhnomPenhCafe #RUPPStudents #StudySanctuary #BookCafe</span></div>
+            <div class="fb-post-media-collage">
+              <img src="assets/images/about-us-picture/brafe-space.jpg" alt="Brafé Interior" class="collage-big" onclick="openLightbox(this.src)">
+              <img src="assets/images/PICH-UDOM/brafe-silent-reading-room.jpg" alt="Silent Reading Room" onclick="openLightbox(this.src)">
+              <img src="assets/images/PICH-UDOM/brafe-group-study-pod.jpg" alt="Group Study Pod" onclick="openLightbox(this.src)">
+            </div>
+            <div class="fb-post-stats">
+              <div class="fb-reactions-left">
+                <span class="fb-reaction-icons">
+                  <span class="fb-react-badge fb-react-like"><i class="bi bi-hand-thumbs-up-fill"></i></span>
+                  <span class="fb-react-badge fb-react-love"><i class="bi bi-heart-fill"></i></span>
+                </span>
+                <span class="like-counter">486</span>
+              </div>
+              <div>
+                <span class="comment-counter">2</span> comments &middot; 64 shares
+              </div>
+            </div>
+            <div class="fb-post-actions">
+              <button class="fb-action-btn" onclick="togglePostLike(this)">
+                <i class="bi bi-hand-thumbs-up"></i> <span>Like</span>
+              </button>
+              <button class="fb-action-btn" onclick="focusCommentInput(this)">
+                <i class="bi bi-chat-left"></i> Comment
+              </button>
+              <button class="fb-action-btn" onclick="sharePost('Brafé Study Space Tour')">
+                <i class="bi bi-share"></i> Share
+              </button>
+            </div>
+            <div class="fb-comments-box">
+              <div class="comments-list">
+                <div class="fb-comment-item">
+                  <img src="assets/images/PICH-UDOM/Mey_Yong.png" alt="Mey Yong">
+                  <div>
+                    <div class="fb-comment-bubble">
+                      <div class="fb-comment-author">Mey Yong</div>
+                      <div class="fb-comment-text">My go-to spot every weekend! Super quiet and the iced latte is always 10/10 ☕✨</div>
+                    </div>
+                    <div class="fb-comment-time">1h &middot; Like &middot; Reply</div>
+                  </div>
+                </div>
+                <div class="fb-comment-item">
+                  <img src="assets/images/about-us-picture/udom.webp" alt="Udom Pich">
+                  <div>
+                    <div class="fb-comment-bubble">
+                      <div class="fb-comment-author">Udom Pich</div>
+                      <div class="fb-comment-text">Group Study Pod #2 is ready for team project bookings online now! 🚀</div>
+                    </div>
+                    <div class="fb-comment-time">42m &middot; Like &middot; Reply</div>
+                  </div>
+                </div>
+              </div>
+              <form class="fb-comment-form" onsubmit="addFbComment(event, this)">
+                <img src="assets/images/PICH-UDOM/Mey_Yong.png" alt="You">
+                <div class="fb-comment-input-wrap">
+                  <input type="text" placeholder="Write a comment..." required>
+                  <button type="submit" title="Send comment"><i class="bi bi-send-fill"></i></button>
+                </div>
+              </form>
+            </div>
+          </article>
+
+          <!-- POST 2: Exam Focus Combo & Coffee -->
+          <article class="fb-post-card" data-post-id="2">
+            <div class="fb-post-header">
+              <div class="fb-post-author">
+                <img src="assets/images/logo/brafe-logo.jpg" alt="Brafé" class="fb-post-avatar">
+                <div>
+                  <div class="fb-post-name">
+                    Brafé - Study Café &amp; Library
+                    <i class="bi bi-patch-check-fill" style="color:#0866FF; font-size:14px;"></i>
+                  </div>
+                  <div class="fb-post-meta">
+                    <span>Yesterday at 9:15 AM</span> &middot; <i class="bi bi-globe-americas"></i>
+                  </div>
+                </div>
+              </div>
+              <button class="fb-icon-circle" style="background:transparent;" onclick="showFbToast('Link copied to clipboard!')"><i class="bi bi-three-dots"></i></button>
+            </div>
+            <div class="fb-post-body">☕ Fuel your focus with our signature Student Study Combos!
+
+🥐 <strong>Exam Focus Combo</strong> — Cold Brew Study + Butter Croissant
+🍵 <strong>Matcha Oat Latte</strong> — Creamy Japanese ceremonial matcha
+🍯 <strong>Evening Thesis Set</strong> — Warm pastry &amp; handcrafted drink delivered right to your study desk!
+
+Order directly from our menu page or ask our Head Barista Chettra at the counter.
+<span class="fb-hashtag">#CoffeeTime #MatchaOatLatte #StudyFuel #BrafeMenu</span></div>
+            <div class="fb-post-media-2col">
+              <img src="assets/images/PICH-UDOM/11.exam_focus_combo_174575c3.jpg" alt="Exam Focus Combo" onclick="openLightbox(this.src)">
+              <img src="assets/images/PICH-UDOM/matcha_oat_latte.jpg" alt="Matcha Oat Latte" onclick="openLightbox(this.src)">
+              <img src="assets/images/PICH-UDOM/2.caramel_macchiato_ca8bdf13.jpg" alt="Caramel Macchiato" onclick="openLightbox(this.src)">
+              <img src="assets/images/PICH-UDOM/12evening_thesis_set_856f6824.jpg" alt="Evening Thesis Set" onclick="openLightbox(this.src)">
+            </div>
+            <div class="fb-post-stats">
+              <div class="fb-reactions-left">
+                <span class="fb-reaction-icons">
+                  <span class="fb-react-badge fb-react-love"><i class="bi bi-heart-fill"></i></span>
+                  <span class="fb-react-badge fb-react-like"><i class="bi bi-hand-thumbs-up-fill"></i></span>
+                </span>
+                <span class="like-counter">319</span>
+              </div>
+              <div>
+                <span class="comment-counter">1</span> comments &middot; 41 shares
+              </div>
+            </div>
+            <div class="fb-post-actions">
+              <button class="fb-action-btn" onclick="togglePostLike(this)">
+                <i class="bi bi-hand-thumbs-up"></i> <span>Like</span>
+              </button>
+              <button class="fb-action-btn" onclick="focusCommentInput(this)">
+                <i class="bi bi-chat-left"></i> Comment
+              </button>
+              <button class="fb-action-btn" onclick="sharePost('Brafé Study Combos')">
+                <i class="bi bi-share"></i> Share
+              </button>
+            </div>
+            <div class="fb-comments-box">
+              <div class="comments-list">
+                <div class="fb-comment-item">
+                  <img src="assets/images/about-us-picture/chettra.webp" alt="Chettra Born">
+                  <div>
+                    <div class="fb-comment-bubble">
+                      <div class="fb-comment-author">Chettra Born</div>
+                      <div class="fb-comment-text">Freshly roasted beans just arrived this morning! Come grab your Iced Latte &amp; Croissant 🥐☕</div>
+                    </div>
+                    <div class="fb-comment-time">18h &middot; Like &middot; Reply</div>
+                  </div>
+                </div>
+              </div>
+              <form class="fb-comment-form" onsubmit="addFbComment(event, this)">
+                <img src="assets/images/PICH-UDOM/Mey_Yong.png" alt="You">
+                <div class="fb-comment-input-wrap">
+                  <input type="text" placeholder="Write a comment..." required>
+                  <button type="submit" title="Send comment"><i class="bi bi-send-fill"></i></button>
+                </div>
+              </form>
+            </div>
+          </article>
+
+          <!-- POST 3: Library Member Pass -->
+          <article class="fb-post-card" data-post-id="3">
+            <div class="fb-post-header">
+              <div class="fb-post-author">
+                <img src="assets/images/logo/brafe-logo.jpg" alt="Brafé" class="fb-post-avatar">
+                <div>
+                  <div class="fb-post-name">
+                    Brafé - Study Café &amp; Library
+                    <i class="bi bi-patch-check-fill" style="color:#0866FF; font-size:14px;"></i>
+                  </div>
+                  <div class="fb-post-meta">
+                    <span>3 days ago</span> &middot; <i class="bi bi-globe-americas"></i>
+                  </div>
+                </div>
+              </div>
+              <button class="fb-icon-circle" style="background:transparent;" onclick="showFbToast('Link copied to clipboard!')"><i class="bi bi-three-dots"></i></button>
+            </div>
+            <div class="fb-post-body">🪪 Unlock unlimited quiet study hours &amp; free book borrowing with the <strong>Brafé Library Member Pass</strong>!
+
+✅ Priority Silent Room desk reservation
+✅ Borrow up to 3 books from our catalog
+✅ 15% OFF all coffee, tea &amp; pastries every visit
+
+Sign up online today at our Member Passes page!
+<span class="fb-hashtag">#LibraryPass #StudentLife #StudySmart #BrafeCambodia</span></div>
+            <div class="fb-post-media-single">
+              <img src="assets/images/PICH-UDOM/library_pass_card.jpg" alt="Brafé Library Pass Card" onclick="openLightbox(this.src)">
+            </div>
+            <div class="fb-post-stats">
+              <div class="fb-reactions-left">
+                <span class="fb-reaction-icons">
+                  <span class="fb-react-badge fb-react-like"><i class="bi bi-hand-thumbs-up-fill"></i></span>
+                  <span class="fb-react-badge fb-react-love"><i class="bi bi-heart-fill"></i></span>
+                </span>
+                <span class="like-counter">245</span>
+              </div>
+              <div>
+                <span class="comment-counter">0</span> comments &middot; 29 shares
+              </div>
+            </div>
+            <div class="fb-post-actions">
+              <button class="fb-action-btn" onclick="togglePostLike(this)">
+                <i class="bi bi-hand-thumbs-up"></i> <span>Like</span>
+              </button>
+              <button class="fb-action-btn" onclick="focusCommentInput(this)">
+                <i class="bi bi-chat-left"></i> Comment
+              </button>
+              <button class="fb-action-btn" onclick="sharePost('Brafé Library Member Pass')">
+                <i class="bi bi-share"></i> Share
+              </button>
+            </div>
+            <div class="fb-comments-box">
+              <div class="comments-list"></div>
+              <form class="fb-comment-form" onsubmit="addFbComment(event, this)">
+                <img src="assets/images/PICH-UDOM/Mey_Yong.png" alt="You">
+                <div class="fb-comment-input-wrap">
+                  <input type="text" placeholder="Write a comment..." required>
+                  <button type="submit" title="Send comment"><i class="bi bi-send-fill"></i></button>
+                </div>
+              </form>
+            </div>
+          </article>
+
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 2: ABOUT -->
+    <div id="tab-about" class="fb-tab-panel">
+      <div class="fb-card">
+        <div class="fb-card-title">About Brafé - Study Café &amp; Library</div>
+        <p style="margin-bottom:16px; color:#333;">
+          Brafé is a study-friendly café and library thoughtfully designed to be the ultimate productivity sanctuary for students, freelancers, and lifelong learners in Phnom Penh. We provide a quiet, distraction-free environment paired with ergonomic seating, abundant power outlets, and high-speed Wi-Fi.
+        </p>
+        <div class="fb-intro-list">
+          <div class="fb-intro-item"><i class="bi bi-geo-alt-fill"></i><div><strong>Address:</strong> Street 275, BKK2, Phnom Penh, Cambodia</div></div>
+          <div class="fb-intro-item"><i class="bi bi-telephone-fill"></i><div><strong>Phone:</strong> +855 (0) 23 555 0142 / +855 (0) 23 555 0143</div></div>
+          <div class="fb-intro-item"><i class="bi bi-envelope-fill"></i><div><strong>Email:</strong> brafe.cafe.library@gmail.com</div></div>
+          <div class="fb-intro-item"><i class="bi bi-clock-fill"></i><div><strong>Hours:</strong> Mon–Fri 7:00 AM – 10:00 PM | Sat–Sun 7:00 AM – 6:00 PM</div></div>
+          <div class="fb-intro-item"><i class="bi bi-people-fill"></i><div><strong>Founding Team:</strong> Reaksmey Vem (Founder &amp; CEO), Chettra Born (Head Barista), Udom Pich (Tech Lead), Maly Sambath (Operations Manager)</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: PHOTOS -->
+    <div id="tab-photos" class="fb-tab-panel">
+      <div class="fb-card">
+        <div class="fb-card-title">Brafé Photos (16)</div>
+        <div class="fb-gallery-grid">
+          <img src="assets/images/PICH-UDOM/brafe-hero-banner.jpg" alt="Hero Banner" onclick="openLightbox(this.src)">
+          <img src="assets/images/about-us-picture/brafe.jpg" alt="Storefront" onclick="openLightbox(this.src)">
+          <img src="assets/images/about-us-picture/brafe-space.jpg" alt="Study Space" onclick="openLightbox(this.src)">
+          <img src="assets/images/about-us-picture/brafe-table.jpg" alt="Coffee & Books" onclick="openLightbox(this.src)">
+          <img src="assets/images/PICH-UDOM/brafe-silent-reading-room.jpg" alt="Silent Room" onclick="openLightbox(this.src)">
+          <img src="assets/images/PICH-UDOM/brafe-group-study-pod.jpg" alt="Group Pod" onclick="openLightbox(this.src)">
+          <img src="assets/images/PICH-UDOM/brafe-window-coffee-corner.jpg" alt="Window Corner" onclick="openLightbox(this.src)">
+          <img src="assets/images/PICH-UDOM/Iced_latte.jpg" alt="Iced Latte" onclick="openLightbox(this.src)">
+          <img src="assets/images/PICH-UDOM/matcha_oat_latte.jpg" alt="Matcha Oat Latte" onclick="openLightbox(this.src)">
+          <img src="assets/images/PICH-UDOM/2.caramel_macchiato_ca8bdf13.jpg" alt="Caramel Macchiato" onclick="openLightbox(this.src)">
+          <img src="assets/images/PICH-UDOM/3.cold_brew_study_0e97c26e.jpg" alt="Cold Brew" onclick="openLightbox(this.src)">
+          <img src="assets/images/PICH-UDOM/6.peach_jasmine_tea_235066c8.jpg" alt="Peach Jasmine Tea" onclick="openLightbox(this.src)">
+          <img src="assets/images/PICH-UDOM/Butter_croissant.jpg" alt="Butter Croissant" onclick="openLightbox(this.src)">
+          <img src="assets/images/PICH-UDOM/10.grilled_cheese_toast_0a794699.jpg" alt="Grilled Cheese Toast" onclick="openLightbox(this.src)">
+          <img src="assets/images/PICH-UDOM/11.exam_focus_combo_174575c3.jpg" alt="Exam Focus Combo" onclick="openLightbox(this.src)">
+          <img src="assets/images/PICH-UDOM/library_pass_card.jpg" alt="Library Pass" onclick="openLightbox(this.src)">
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: REVIEWS -->
+    <div id="tab-reviews" class="fb-tab-panel">
+      <div class="fb-card">
+        <div class="fb-card-title">Reviews &middot; 4.9 out of 5 (428 people)</div>
+        <div class="fb-review-item">
+          <div class="fb-post-author" style="margin-bottom:8px;">
+            <img src="assets/images/PICH-UDOM/Mey_Yong.png" alt="Sokha Chan" class="fb-post-avatar">
+            <div>
+              <div class="fb-post-name">Sokha Chan <span style="font-weight:400; color:#65676B; font-size:13.5px;">recommends Brafé - Study Café &amp; Library</span></div>
+              <div class="fb-post-meta">Computer Science Student &middot; ⭐⭐⭐⭐⭐</div>
+            </div>
+          </div>
+          <p>"My favorite place near RUPP to finish coding assignments. It is peaceful, the chairs are comfortable, and the iced latte is great."</p>
+        </div>
+        <div class="fb-review-item">
+          <div class="fb-post-author" style="margin-bottom:8px;">
+            <img src="assets/images/about-us-picture/udom.webp" alt="Dara Pich" class="fb-post-avatar">
+            <div>
+              <div class="fb-post-name">Dara Pich <span style="font-weight:400; color:#65676B; font-size:13.5px;">recommends Brafé - Study Café &amp; Library</span></div>
+              <div class="fb-post-meta">Business Management &middot; ⭐⭐⭐⭐⭐</div>
+            </div>
+          </div>
+          <p>"The group study pod helped our team prepare our presentation without any distraction. Booking online is super easy too."</p>
+        </div>
+        <div class="fb-review-item">
+          <div class="fb-post-author" style="margin-bottom:8px;">
+            <img src="assets/images/about-us-picture/maly.webp" alt="Maly Meas" class="fb-post-avatar">
+            <div>
+              <div class="fb-post-name">Maly Meas <span style="font-weight:400; color:#65676B; font-size:13.5px;">recommends Brafé - Study Café &amp; Library</span></div>
+              <div class="fb-post-meta">Architecture Student &middot; ⭐⭐⭐⭐⭐</div>
+            </div>
+          </div>
+          <p>"I love that I can borrow design books from the library shelf while enjoying a warm matcha in the afternoon."</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Mini Messenger Popup -->
+  <div class="fb-messenger-popup" id="fbMessenger">
+    <div class="fb-msg-header">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <img src="assets/images/logo/brafe-logo.jpg" alt="Brafé" style="width:34px; height:34px; border-radius:50%; object-fit:cover;">
+        <div>
+          <div style="font-size:14px; font-weight:700;">Brafé - Study Café</div>
+          <div style="font-size:11.5px; color:#31A24C;">Typically replies instantly</div>
+        </div>
+      </div>
+      <button onclick="toggleMessenger()" style="border:none; background:transparent; font-size:20px; color:#65676B; cursor:pointer;">&times;</button>
+    </div>
+    <div class="fb-msg-body" id="fbMsgBody">
+      <div class="fb-bubble-in">សួស្តី! 👋 ស្វាគមន៍មកកាន់ Brafé Study Café &amp; Library។ តើអ្នកចង់កក់តុសិក្សា ឬសួរព័ត៌មានអំពីម៉ឺនុយកាហ្វេដែរឬទេ?</div>
+    </div>
+    <form class="fb-msg-footer" onsubmit="sendFbMessage(event)">
+      <input type="text" id="fbMsgInput" placeholder="Aa" autocomplete="off">
+      <button type="submit"><i class="bi bi-send-fill"></i></button>
+    </form>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="fb-lightbox" id="fbLightbox" onclick="closeLightbox()">
+    <button class="fb-lightbox-close" onclick="closeLightbox()">&times;</button>
+    <img id="fbLightboxImg" src="" alt="Preview" onclick="event.stopPropagation()">
+  </div>
+
+  <!-- Toast -->
+  <div class="fb-toast" id="fbToast"></div>
+
+  <script>
+    let pageLiked = false;
+    let pageFollowed = false;
+
+    function showFbToast(msg) {
+      const toast = document.getElementById('fbToast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window._fbToastTimer);
+      window._fbToastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function togglePageLike() {
+      pageLiked = !pageLiked;
+      const btn = document.getElementById('fbLikePageBtn');
+      const count = document.getElementById('pageLikesCount');
+      btn.classList.toggle('is-active', pageLiked);
+      btn.innerHTML = pageLiked
+        ? '<i class="bi bi-hand-thumbs-up-fill"></i> <span>Liked</span>'
+        : '<i class="bi bi-hand-thumbs-up-fill"></i> <span>Like</span>';
+      count.textContent = pageLiked ? '14.8K (+1)' : '14.8K';
+      showFbToast(pageLiked ? 'You liked Brafé - Study Café & Library' : 'Removed like');
+    }
+
+    function togglePageFollow() {
+      pageFollowed = !pageFollowed;
+      const btn = document.getElementById('fbFollowPageBtn');
+      const count = document.getElementById('pageFollowersCount');
+      btn.classList.toggle('is-active', pageFollowed);
+      btn.innerHTML = pageFollowed
+        ? '<i class="bi bi-check2-circle"></i> <span>Following</span>'
+        : '<i class="bi bi-plus-lg"></i> <span>Follow</span>';
+      count.textContent = pageFollowed ? '16.2K (+1)' : '16.2K';
+      showFbToast(pageFollowed ? 'You are now following Brafé!' : 'Unfollowed Brafé');
+    }
+
+    function switchFbTab(tabId, btnEl) {
+      document.querySelectorAll('.fb-tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.fb-subnav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      if (btnEl) btnEl.classList.add('active');
+      window.scrollTo({ top: 380, behavior: 'smooth' });
+    }
+
+    function togglePostLike(btn) {
+      const card = btn.closest('.fb-post-card');
+      const counterEl = card.querySelector('.like-counter');
+      let num = parseInt(counterEl.textContent, 10);
+      const isLiked = btn.classList.toggle('liked');
+      if (isLiked) {
+        num += 1;
+        btn.innerHTML = '<i class="bi bi-hand-thumbs-up-fill"></i> <span>Liked</span>';
+      } else {
+        num -= 1;
+        btn.innerHTML = '<i class="bi bi-hand-thumbs-up"></i> <span>Like</span>';
+      }
+      counterEl.textContent = num;
+    }
+
+    function focusCommentInput(btn) {
+      const card = btn.closest('.fb-post-card');
+      card.querySelector('.fb-comment-input-wrap input').focus();
+    }
+
+    function addFbComment(e, form) {
+      e.preventDefault();
+      const input = form.querySelector('input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const card = form.closest('.fb-post-card');
+      const list = card.querySelector('.comments-list');
+      const counter = card.querySelector('.comment-counter');
+
+      const item = document.createElement('div');
+      item.className = 'fb-comment-item';
+      item.innerHTML = `
+        <img src="assets/images/PICH-UDOM/Mey_Yong.png" alt="You">
+        <div>
+          <div class="fb-comment-bubble">
+            <div class="fb-comment-author">You</div>
+            <div class="fb-comment-text"></div>
+          </div>
+          <div class="fb-comment-time">Just now &middot; Like &middot; Reply</div>
+        </div>
+      `;
+      item.querySelector('.fb-comment-text').textContent = text;
+      list.appendChild(item);
+      counter.textContent = parseInt(counter.textContent, 10) + 1;
+      input.value = '';
+    }
+
+    function sharePost(title) {
+      showFbToast('Shared "' + title + '" to your feed!');
+    }
+
+    function toggleMessenger() {
+      const box = document.getElementById('fbMessenger');
+      box.classList.toggle('open');
+      if (box.classList.contains('open')) {
+        document.getElementById('fbMsgInput').focus();
+      }
+    }
+
+    function sendFbMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('fbMsgInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const body = document.getElementById('fbMsgBody');
+      const userMsg = document.createElement('div');
+      userMsg.className = 'fb-bubble-out';
+      userMsg.textContent = text;
+      body.appendChild(userMsg);
+      input.value = '';
+      body.scrollTop = body.scrollHeight;
+
+      setTimeout(() => {
+        const reply = document.createElement('div');
+        reply.className = 'fb-bubble-in';
+        reply.textContent = 'អរគុណសម្រាប់សារ! ☕ ក្រុមការងារ Brafé នៅ Street 275, BKK2 រីករាយជួយអ្នកជានិច្ច។ អ្នកអាចកក់តុផ្ទាល់តាមគេហទំព័រ ឬទូរស័ព្ទ +855 (0) 23 555 0142!';
+        body.appendChild(reply);
+        body.scrollTop = body.scrollHeight;
+      }, 650);
+    }
+
+    function openLightbox(src) {
+      document.getElementById('fbLightboxImg').src = src;
+      document.getElementById('fbLightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('fbLightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+
+</html>

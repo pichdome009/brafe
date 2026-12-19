@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brafé Study Café (@brafe.studycafe) &bull; Instagram photos and videos</title>
+  <link rel="icon" href="assets/images/logo/brafe-logo.jpg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/instagram.css">
+</head>
+
+<body>
+
+  <!-- Mobile Top Header -->
+  <header class="ig-mobile-top">
+    <a href="index.html" style="font-size:20px; color:#000;"><i class="bi bi-arrow-left"></i></a>
+    <div class="ig-mobile-top-handle">
+      brafe.studycafe <i class="bi bi-patch-check-fill ig-verified" style="font-size:15px;"></i>
+    </div>
+    <button onclick="openDmModal()" style="border:none; background:transparent; font-size:20px; color:#000;"><i class="bi bi-send"></i></button>
+  </header>
+
+  <!-- Instagram Left Sidebar -->
+  <aside class="ig-sidebar">
+    <div>
+      <a href="instagram.html" class="ig-wordmark">Instagram</a>
+      <nav class="ig-nav-list">
+        <a href="instagram.html" class="ig-nav-item"><i class="bi bi-house-door"></i><span>Home</span></a>
+        <button class="ig-nav-item" onclick="showIgToast('Search @brafe.studycafe posts')"><i class="bi bi-search"></i><span>Search</span></button>
+        <a href="space.html" class="ig-nav-item"><i class="bi bi-compass"></i><span>Explore Spaces</span></a>
+        <button class="ig-nav-item" onclick="switchIgTab('reels', document.querySelectorAll('.ig-tab-btn')[1])"><i class="bi bi-film"></i><span>Reels</span></button>
+        <button class="ig-nav-item" onclick="openDmModal()"><i class="bi bi-chat-dots"></i><span>Messages</span></button>
+        <button class="ig-nav-item" onclick="showIgToast('No new notifications')"><i class="bi bi-heart"></i><span>Notifications</span></button>
+        <a href="instagram.html" class="ig-nav-item active">
+          <img src="assets/images/logo/brafe-logo.jpg" alt="Brafé" class="ig-nav-avatar">
+          <span>brafe.studycafe</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="ig-sidebar-bottom">
+      <a href="facebook.html" class="ig-nav-item"><i class="bi bi-facebook" style="color:#0866FF;"></i><span>Facebook</span></a>
+      <a href="telegram.html" class="ig-nav-item"><i class="bi bi-telegram" style="color:#229ED9;"></i><span>Telegram</span></a>
+      <a href="index.html" class="ig-back-btn">
+        <i class="bi bi-arrow-left"></i><span>Back to Brafé</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="ig-main">
+    <div class="ig-container">
+
+      <!-- Profile Header -->
+      <section class="ig-profile-header">
+        <div class="ig-avatar-col">
+          <div class="ig-story-ring" onclick="openStoryGroup('main')" title="Watch Brafé Story">
+            <div class="ig-story-ring-inner">
+              <img src="assets/images/logo/brafe-logo.jpg" alt="Brafé Profile" class="ig-profile-pic">
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="ig-info-top">
+            <h1 class="ig-username">
+              brafe.studycafe
+              <i class="bi bi-patch-check-fill ig-verified" title="Verified"></i>
+            </h1>
+            <button class="ig-btn ig-btn-follow" id="igFollowBtn" onclick="toggleIgFollow()">Follow</button>
+            <button class="ig-btn ig-btn-gray" onclick="openDmModal()">Message</button>
+            <a href="space.html" class="ig-btn ig-btn-gray">Reserve</a>
+          </div>
+
+          <div class="ig-stats-row">
+            <span><strong>128</strong> posts</span>
+            <span><strong id="igFollowerCount">18.4K</strong> followers</span>
+            <span><strong>64</strong> following</span>
+          </div>
+
+          <div class="ig-bio-name">Brafé &bull; Study Café &amp; Library ☕📚</div>
+          <div class="ig-bio-category">Coffee Shop &bull; Study Space &bull; Library</div>
+          <div class="ig-bio-text">Study x Read x Coffee in the heart of Phnom Penh ✨
+🤫 Silent Reading Room &amp; Private Group Pods
+📖 1,500+ Curated Books &bull; Fast Wi-Fi &bull; Power Outlets
+📍 Street 275, BKK2, Phnom Penh
+🕒 Mon–Fri 7:00AM–10:00PM | Sat–Sun 7:00AM–6:00PM</div>
+          <a href="index.html" class="ig-bio-link">
+            <i class="bi bi-link-45deg"></i> brafe-studycafe.com/book-now
+          </a>
+        </div>
+      </section>
+
+      <!-- Story Highlights -->
+      <section class="ig-highlights-row" aria-label="Story Highlights">
+        <div class="ig-highlight-item" onclick="openStoryGroup('spaces')">
+          <div class="ig-highlight-ring">
+            <img src="assets/images/about-us-picture/brafe-space.jpg" alt="Spaces">
+          </div>
+          <span class="ig-highlight-label">Spaces</span>
+        </div>
+        <div class="ig-highlight-item" onclick="openStoryGroup('coffee')">
+          <div class="ig-highlight-ring">
+            <img src="assets/images/PICH-UDOM/Iced_latte.jpg" alt="Coffee">
+          </div>
+          <span class="ig-highlight-label">Coffee</span>
+        </div>
+        <div class="ig-highlight-item" onclick="openStoryGroup('combos')">
+          <div class="ig-highlight-ring">
+            <img src="assets/images/PICH-UDOM/11.exam_focus_combo_174575c3.jpg" alt="Combos">
+          </div>
+          <span class="ig-highlight-label">Combos</span>
+        </div>
+        <div class="ig-highlight-item" onclick="openStoryGroup('library')">
+          <div class="ig-highlight-ring">
+            <img src="assets/images/PICH-UDOM/library_pass_card.jpg" alt="Library">
+          </div>
+          <span class="ig-highlight-label">Library</span>
+        </div>
+        <div class="ig-highlight-item" onclick="openStoryGroup('team')">
+          <div class="ig-highlight-ring">
+            <img src="assets/images/about-us-picture/reaksmey.jpg" alt="Team">
+          </div>
+          <span class="ig-highlight-label">Our Team</span>
+        </div>
+      </section>
+
+      <!-- Tabs Bar -->
+      <div class="ig-tabs-bar">
+        <button class="ig-tab-btn active" onclick="switchIgTab('posts', this)"><i class="bi bi-grid-3x3"></i> Posts</button>
+        <button class="ig-tab-btn" onclick="switchIgTab('reels', this)"><i class="bi bi-film"></i> Reels</button>
+        <button class="ig-tab-btn" onclick="switchIgTab('tagged', this)"><i class="bi bi-person-square"></i> Tagged</button>
+      </div>
+
+      <!-- TAB 1: POSTS GRID -->
+      <section id="ig-tab-posts" class="ig-panel active">
+        <div class="ig-posts-grid" id="igPostsGrid"></div>
+      </section>
+
+      <!-- TAB 2: REELS GRID -->
+      <section id="ig-tab-reels" class="ig-panel">
+        <div class="ig-reels-grid">
+          <div class="ig-reel-tile" onclick="openPostModal(0)">
+            <img src="assets/images/PICH-UDOM/brafe-hero-banner.jpg" alt="Reel 1">
+            <div class="ig-reel-views"><i class="bi bi-play-fill"></i> 42.1K</div>
+          </div>
+          <div class="ig-reel-tile" onclick="openPostModal(2)">
+            <img src="assets/images/PICH-UDOM/matcha_oat_latte.jpg" alt="Reel 2">
+            <div class="ig-reel-views"><i class="bi bi-play-fill"></i> 28.9K</div>
+          </div>
+          <div class="ig-reel-tile" onclick="openPostModal(4)">
+            <img src="assets/images/PICH-UDOM/brafe-silent-reading-room.jpg" alt="Reel 3">
+            <div class="ig-reel-views"><i class="bi bi-play-fill"></i> 35.4K</div>
+          </div>
+          <div class="ig-reel-tile" onclick="openPostModal(6)">
+            <img src="assets/images/PICH-UDOM/11.exam_focus_combo_174575c3.jpg" alt="Reel 4">
+            <div class="ig-reel-views"><i class="bi bi-play-fill"></i> 19.7K</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: TAGGED GRID -->
+      <section id="ig-tab-tagged" class="ig-panel">
+        <div class="ig-posts-grid">
+          <div class="ig-post-tile" onclick="openPostModal(1)">
+            <img src="assets/images/about-us-picture/brafe-table.jpg" alt="Tagged 1">
+            <div class="ig-tile-overlay"><span><i class="bi bi-heart-fill"></i> 812</span><span><i class="bi bi-chat-fill"></i> 19</span></div>
+          </div>
+          <div class="ig-post-tile" onclick="openPostModal(3)">
+            <img src="assets/images/PICH-UDOM/brafe-group-study-pod.jpg" alt="Tagged 2">
+            <div class="ig-tile-overlay"><span><i class="bi bi-heart-fill"></i> 645</span><span><i class="bi bi-chat-fill"></i> 14</span></div>
+          </div>
+          <div class="ig-post-tile" onclick="openPostModal(8)">
+            <img src="assets/images/rooms/table4.jpg" alt="Tagged 3">
+            <div class="ig-tile-overlay"><span><i class="bi bi-heart-fill"></i> 530</span><span><i class="bi bi-chat-fill"></i> 11</span></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Post Detail Modal -->
+  <div class="ig-modal-backdrop" id="igPostBackdrop" onclick="closePostModal()">
+    <button class="ig-modal-close" onclick="closePostModal()">&times;</button>
+    <div class="ig-post-modal" onclick="event.stopPropagation()">
+      <div class="ig-modal-photo-wrap" ondblclick="doubleClickLike()">
+        <img id="modalPostImg" src="" alt="Post photo">
+        <i class="bi bi-heart-fill ig-heart-pop" id="igHeartPop"></i>
+      </div>
+      <div class="ig-modal-right">
+        <div class="ig-modal-header">
+          <div class="ig-modal-author">
+            <img src="assets/images/logo/brafe-logo.jpg" alt="Brafé">
+            <span>brafe.studycafe <i class="bi bi-patch-check-fill ig-verified" style="font-size:13px;"></i></span>
+          </div>
+          <i class="bi bi-three-dots" style="cursor:pointer;" onclick="showIgToast('Post link copied!')"></i>
+        </div>
+        <div class="ig-modal-comments" id="modalCommentsList"></div>
+        <div class="ig-modal-actions">
+          <div class="ig-action-icons">
+            <div class="ig-action-icons-left">
+              <button class="ig-icon-btn" id="modalLikeBtn" onclick="toggleModalLike()"><i class="bi bi-heart"></i></button>
+              <button class="ig-icon-btn" onclick="document.getElementById('modalCommentInput').focus()"><i class="bi bi-chat"></i></button>
+              <button class="ig-icon-btn" onclick="showIgToast('Shared to your story!')"><i class="bi bi-send"></i></button>
+            </div>
+            <button class="ig-icon-btn" id="modalSaveBtn" onclick="toggleModalSave()"><i class="bi bi-bookmark"></i></button>
+          </div>
+          <div class="ig-modal-likes"><span id="modalLikesCount">0</span> likes</div>
+          <div class="ig-modal-time" id="modalPostTime">2 HOURS AGO</div>
+        </div>
+        <form class="ig-modal-comment-form" onsubmit="submitModalComment(event)">
+          <input type="text" id="modalCommentInput" placeholder="Add a comment..." autocomplete="off">
+          <button type="submit">Post</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Story Viewer Modal -->
+  <div class="ig-story-viewer" id="igStoryViewer" onclick="closeStory()">
+    <button class="ig-modal-close" onclick="closeStory()">&times;</button>
+    <div class="ig-story-card" onclick="event.stopPropagation()">
+      <div class="ig-story-top">
+        <div class="ig-story-bars" id="igStoryBars"></div>
+        <div class="ig-story-meta">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <img src="assets/images/logo/brafe-logo.jpg" alt="Brafé" style="width:32px; height:32px; border-radius:50%; object-fit:cover;">
+            <strong style="font-size:13.5px;">brafe.studycafe</strong>
+            <span style="font-size:12px; opacity:0.8;" id="igStoryLabel">3h</span>
+          </div>
+          <button onclick="closeStory()" style="border:none; background:transparent; color:#fff; font-size:22px; cursor:pointer;">&times;</button>
+        </div>
+      </div>
+      <img id="igStoryImg" src="" alt="Story">
+      <button class="ig-story-nav-btn ig-story-prev" onclick="stepStory(-1)"><i class="bi bi-chevron-left"></i></button>
+      <button class="ig-story-nav-btn ig-story-next" onclick="stepStory(1)"><i class="bi bi-chevron-right"></i></button>
+      <div class="ig-story-caption" id="igStoryCaption"></div>
+    </div>
+  </div>
+
+  <!-- DM Quick Message Modal -->
+  <div class="ig-modal-backdrop" id="igDmBackdrop" onclick="closeDmModal()">
+    <div class="ig-dm-modal" onclick="event.stopPropagation()">
+      <div class="ig-modal-header">
+        <div class="ig-modal-author">
+          <img src="assets/images/logo/brafe-logo.jpg" alt="Brafé">
+          <div>
+            <div>brafe.studycafe</div>
+            <div style="font-size:11.5px; color:#737373; font-weight:400;">Active now</div>
+          </div>
+        </div>
+        <button onclick="closeDmModal()" style="border:none; background:transparent; font-size:22px; cursor:pointer;">&times;</button>
+      </div>
+      <div id="igDmBody" style="height:260px; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:8px; background:#FAFAFA;">
+        <div style="align-self:flex-start; background:#EFEFEF; padding:9px 13px; border-radius:18px; font-size:13.5px; max-width:82%;">
+          Hey there! ☕📚 Welcome to Brafé Instagram DM. Need help reserving a Silent Room or Group Pod?
+        </div>
+      </div>
+      <form class="ig-modal-comment-form" onsubmit="sendIgDm(event)">
+        <input type="text" id="igDmInput" placeholder="Message..." autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="ig-toast" id="igToast"></div>
+
+  <script>
+    const igPosts = [
+      {
+        img: 'assets/images/about-us-picture/brafe.jpg',
+        likes: 1248,
+        liked: false,
+        saved: false,
+        time: '2 HOURS AGO',
+        caption: 'Your peaceful study sanctuary in BKK2 ✨ Step in, grab a fresh pour-over, and turn your focus into achievement. #BrafeStudyCafe #PhnomPenh',
+        comments: [
+          { user: 'mey.yong', avatar: 'assets/images/PICH-UDOM/Mey_Yong.png', text: 'Love the cozy aesthetic here! 😍☕' },
+          { user: 'reaksmey.vem', avatar: 'assets/images/about-us-picture/reaksmey.jpg', text: 'Doors open at 7:00 AM every day!' }
+        ]
+      },
+      {
+        img: 'assets/images/about-us-picture/brafe-table.jpg',
+        likes: 984,
+        liked: false,
+        saved: false,
+        time: '6 HOURS AGO',
+        caption: 'Iced coffee + good books + soft afternoon sunlight = pure study bliss 📖🧊 #StudyVibes #CoffeeAndBooks',
+        comments: [
+          { user: 'maly.sambath', avatar: 'assets/images/about-us-picture/maly.webp', text: 'Best corner desk in town ✨' }
+        ]
+      },
+      {
+        img: 'assets/images/PICH-UDOM/matcha_oat_latte.jpg',
+        likes: 1120,
+        liked: false,
+        saved: false,
+        time: '1 DAY AGO',
+        caption: 'Silky ceremonial Matcha Oat Latte — crafted fresh for long study afternoons 🍵💚 #MatchaOatLatte #BrafeMenu',
+        comments: [
+          { user: 'chettra.barista', avatar: 'assets/images/about-us-picture/chettra.webp', text: 'Whisked to order! Come try it today 🍵' }
+        ]
+      },
+      {
+        img: 'assets/images/PICH-UDOM/brafe-group-study-pod.jpg',
+        likes: 876,
+        liked: false,
+        saved: false,
+        time: '2 DAYS AGO',
+        caption: 'Brainstorming your team presentation? Book our sound-insulated Group Study Pod with whiteboard & fast Wi-Fi 💻🙌 #GroupStudy #RUPP',
+        comments: [
+          { user: 'udom.dev', avatar: 'assets/images/about-us-picture/udom.webp', text: 'We finished our whole web frontend project right here! 🔥' }
+        ]
+      },
+      {
+        img: 'assets/images/PICH-UDOM/brafe-silent-reading-room.jpg',
+        likes: 1410,
+        liked: false,
+        saved: false,
+        time: '3 DAYS AGO',
+        caption: 'Deep work mode ON 🤫 Ergonomic chairs, warm desk lamps, and zero distractions in our Silent Reading Room. #DeepWork #SilentLibrary',
+        comments: []
+      },
+      {
+        img: 'assets/images/PICH-UDOM/Iced_latte.jpg',
+        likes: 932,
+        liked: false,
+        saved: false,
+        time: '4 DAYS AGO',
+        caption: 'First sip of Brafé Signature Iced Latte before tackling those coding labs ☕⚡ #IcedLatte #CoffeeLoversKH',
+        comments: []
+      },
+      {
+        img: 'assets/images/PICH-UDOM/11.exam_focus_combo_174575c3.jpg',
+        likes: 1085,
+        liked: false,
+        saved: false,
+        time: '5 DAYS AGO',
+        caption: 'Midterms are here! Power through with our Exam Focus Combo — Cold Brew + Warm Flaky Pastry 🥐☕ #ExamSeason #StudyCombo',
+        comments: []
+      },
+      {
+        img: 'assets/images/PICH-UDOM/brafe-window-coffee-corner.jpg',
+        likes: 764,
+        liked: false,
+        saved: false,
+        time: '6 DAYS AGO',
+        caption: 'Window Coffee Corner — perfect for solo reading, journaling, or people-watching on Street 275 🌿☀️ #WindowSeat',
+        comments: []
+      },
+      {
+        img: 'assets/images/PICH-UDOM/2.caramel_macchiato_ca8bdf13.jpg',
+        likes: 842,
+        liked: false,
+        saved: false,
+        time: '1 WEEK AGO',
+        caption: 'Sweet layers of espresso, velvety milk & golden caramel drizzle 🍮☕ #CaramelMacchiato #BrafeCafe',
+        comments: []
+      },
+      {
+        img: 'assets/images/PICH-UDOM/Butter_croissant.jpg',
+        likes: 715,
+        liked: false,
+        saved: false,
+        time: '1 WEEK AGO',
+        caption: 'Baked fresh every morning — crisp golden layers, warm buttery aroma 🥐✨ #FreshPastry',
+        comments: []
+      },
+      {
+        img: 'assets/images/PICH-UDOM/library_pass_card.jpg',
+        likes: 1190,
+        liked: false,
+        saved: false,
+        time: '2 WEEKS AGO',
+        caption: 'Get your Brafé Member Pass Card for unlimited study sessions, book borrowing & 15% off all drinks! 🪪📚 #MemberPass',
+        comments: []
+      },
+      {
+        img: 'assets/images/PICH-UDOM/12evening_thesis_set_856f6824.jpg',
+        likes: 958,
+        liked: false,
+        saved: false,
+        time: '2 WEEKS AGO',
+        caption: 'Late-evening thesis sprint? We stay open until 10:00 PM on weekdays with warm Evening Thesis Sets ready for you 🌙💻 #ThesisLife',
+        comments: []
+      }
+    ];
+
+    const storyGroups = {
+      main: [
+        { img: 'assets/images/PICH-UDOM/brafe-hero-banner.jpg', label: '2h', caption: 'Good morning Phnom Penh! ☕ Brafé Study Café is open 7:00 AM – 10:00 PM' },
+        { img: 'assets/images/PICH-UDOM/Iced_latte.jpg', label: '1h', caption: 'Freshly pulled espresso for your morning focus ⚡' },
+        { img: 'assets/images/PICH-UDOM/brafe-silent-reading-room.jpg', label: '30m', caption: 'Silent Reading Room seats available now — reserve online!' }
+      ],
+      spaces: [
+        { img: 'assets/images/about-us-picture/brafe-space.jpg', label: 'Spaces', caption: 'Ergonomic desks with power outlets at every single seat 💻' },
+        { img: 'assets/images/PICH-UDOM/brafe-silent-reading-room.jpg', label: 'Spaces', caption: 'Silent Reading Room — 100% quiet zone 🤫' },
+        { img: 'assets/images/PICH-UDOM/brafe-group-study-pod.jpg', label: 'Spaces', caption: 'Private Group Study Pods for 4–6 students' }
+      ],
+      coffee: [
+        { img: 'assets/images/PICH-UDOM/Iced_latte.jpg', label: 'Coffee', caption: 'Signature Brafé Iced Latte' },
+        { img: 'assets/images/PICH-UDOM/matcha_oat_latte.jpg', label: 'Coffee', caption: 'Ceremonial Matcha Oat Latte 🍵' },
+        { img: 'assets/images/PICH-UDOM/3.cold_brew_study_0e97c26e.jpg', label: 'Coffee', caption: '16-hour Slow Steeped Cold Brew Study' }
+      ],
+      combos: [
+        { img: 'assets/images/PICH-UDOM/11.exam_focus_combo_174575c3.jpg', label: 'Combos', caption: 'Exam Focus Combo — Student Favorite!' },
+        { img: 'assets/images/PICH-UDOM/12evening_thesis_set_856f6824.jpg', label: 'Combos', caption: 'Evening Thesis Set — served right to your desk' }
+      ],
+      library: [
+        { img: 'assets/images/PICH-UDOM/library_pass_card.jpg', label: 'Library', caption: 'Member Pass: Unlimited books + 15% off drinks 🪪' },
+        { img: 'assets/images/about-us-picture/brafe-table.jpg', label: 'Library', caption: '1,500+ curated IT, Design, Business & Literature titles' }
+      ],
+      team: [
+        { img: 'assets/images/about-us-picture/reaksmey.jpg', label: 'Team', caption: 'Reaksmey Vem — Founder & CEO' },
+        { img: 'assets/images/about-us-picture/chettra.webp', label: 'Team', caption: 'Chettra Born — Head Barista ☕' },
+        { img: 'assets/images/about-us-picture/udom.webp', label: 'Team', caption: 'Udom Pich — Tech Lead 💻' },
+        { img: 'assets/images/about-us-picture/maly.webp', label: 'Team', caption: 'Maly Sambath — Operations Manager' }
+      ]
+    };
+
+    let activePostIndex = 0;
+    let igFollowing = false;
+    let activeStories = [];
+    let activeStoryIdx = 0;
+    let storyTimer = null;
+
+    function renderGrid() {
+      const grid = document.getElementById('igPostsGrid');
+      grid.innerHTML = igPosts.map((p, idx) => `
+        <div class="ig-post-tile" onclick="openPostModal(${idx})">
+          <img src="${p.img}" alt="Brafé Post ${idx + 1}">
+          ${idx % 3 === 0 ? '<i class="bi bi-layers-fill ig-tile-badge"></i>' : ''}
+          <div class="ig-tile-overlay">
+            <span><i class="bi bi-heart-fill"></i> ${p.likes}</span>
+            <span><i class="bi bi-chat-fill"></i> ${p.comments.length}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleIgFollow() {
+      igFollowing = !igFollowing;
+      const btn = document.getElementById('igFollowBtn');
+      const count = document.getElementById('igFollowerCount');
+      btn.classList.toggle('following', igFollowing);
+      btn.textContent = igFollowing ? 'Following' : 'Follow';
+      count.textContent = igFollowing ? '18.4K (+1)' : '18.4K';
+      showIgToast(igFollowing ? 'Following @brafe.studycafe' : 'Unfollowed @brafe.studycafe');
+    }
+
+    function switchIgTab(tabId, btn) {
+      document.querySelectorAll('.ig-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.ig-tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('ig-tab-' + tabId).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function openPostModal(idx) {
+      activePostIndex = idx;
+      const p = igPosts[idx];
+      document.getElementById('modalPostImg').src = p.img;
+      document.getElementById('modalPostTime').textContent = p.time;
+      syncModalState();
+      document.getElementById('igPostBackdrop').classList.add('open');
+    }
+
+    function syncModalState() {
+      const p = igPosts[activePostIndex];
+      document.getElementById('modalLikesCount').textContent = p.likes.toLocaleString();
+      const likeBtn = document.getElementById('modalLikeBtn');
+      likeBtn.classList.toggle('liked', p.liked);
+      likeBtn.innerHTML = p.liked ? '<i class="bi bi-heart-fill"></i>' : '<i class="bi bi-heart"></i>';
+
+      const saveBtn = document.getElementById('modalSaveBtn');
+      saveBtn.innerHTML = p.saved ? '<i class="bi bi-bookmark-fill"></i>' : '<i class="bi bi-bookmark"></i>';
+
+      const list = document.getElementById('modalCommentsList');
+      let html = `
+        <div class="ig-comment-row">
+          <img src="assets/images/logo/brafe-logo.jpg" alt="brafe">
+          <div><strong>brafe.studycafe</strong> ${p.caption}</div>
+        </div>
+      `;
+      p.comments.forEach(c => {
+        html += `
+          <div class="ig-comment-row">
+            <img src="${c.avatar}" alt="${c.user}">
+            <div><strong>${c.user}</strong> ${c.text}</div>
+          </div>
+        `;
+      });
+      list.innerHTML = html;
+      renderGrid();
+    }
+
+    function toggleModalLike() {
+      const p = igPosts[activePostIndex];
+      p.liked = !p.liked;
+      p.likes += p.liked ? 1 : -1;
+      syncModalState();
+    }
+
+    function doubleClickLike() {
+      const p = igPosts[activePostIndex];
+      if (!p.liked) {
+        p.liked = true;
+        p.likes += 1;
+        syncModalState();
+      }
+      const pop = document.getElementById('igHeartPop');
+      pop.classList.add('show');
+      setTimeout(() => pop.classList.remove('show'), 650);
+    }
+
+    function toggleModalSave() {
+      const p = igPosts[activePostIndex];
+      p.saved = !p.saved;
+      syncModalState();
+      showIgToast(p.saved ? 'Saved to your collection' : 'Removed from saved');
+    }
+
+    function submitModalComment(e) {
+      e.preventDefault();
+      const input = document.getElementById('modalCommentInput');
+      const text = input.value.trim();
+      if (!text) return;
+      igPosts[activePostIndex].comments.push({
+        user: 'you',
+        avatar: 'assets/images/PICH-UDOM/Mey_Yong.png',
+        text: text
+      });
+      input.value = '';
+      syncModalState();
+    }
+
+    function closePostModal() {
+      document.getElementById('igPostBackdrop').classList.remove('open');
+    }
+
+    /* Story Viewer */
+    function openStoryGroup(groupKey) {
+      activeStories = storyGroups[groupKey] || storyGroups.main;
+      activeStoryIdx = 0;
+      document.getElementById('igStoryViewer').classList.add('open');
+      renderStory();
+    }
+
+    function renderStory() {
+      clearTimeout(storyTimer);
+      const s = activeStories[activeStoryIdx];
+      document.getElementById('igStoryImg').src = s.img;
+      document.getElementById('igStoryLabel').textContent = s.label;
+      document.getElementById('igStoryCaption').textContent = s.caption;
+
+      const bars = document.getElementById('igStoryBars');
+      bars.innerHTML = activeStories.map((_, i) => `
+        <div class="ig-story-bar">
+          <div class="ig-story-bar-fill" style="width:${i < activeStoryIdx ? '100%' : '0%'}; transition:${i === activeStoryIdx ? 'width 4.5s linear' : 'none'}"></div>
+        </div>
+      `).join('');
+
+      requestAnimationFrame(() => {
+        const fills = bars.querySelectorAll('.ig-story-bar-fill');
+        if (fills[activeStoryIdx]) fills[activeStoryIdx].style.width = '100%';
+      });
+
+      storyTimer = setTimeout(() => stepStory(1), 4600);
+    }
+
+    function stepStory(delta) {
+      activeStoryIdx += delta;
+      if (activeStoryIdx < 0) activeStoryIdx = 0;
+      if (activeStoryIdx >= activeStories.length) {
+        closeStory();
+        return;
+      }
+      renderStory();
+    }
+
+    function closeStory() {
+      clearTimeout(storyTimer);
+      document.getElementById('igStoryViewer').classList.remove('open');
+    }
+
+    /* DM Modal */
+    function openDmModal() {
+      document.getElementById('igDmBackdrop').classList.add('open');
+      document.getElementById('igDmInput').focus();
+    }
+
+    function closeDmModal() {
+      document.getElementById('igDmBackdrop').classList.remove('open');
+    }
+
+    function sendIgDm(e) {
+      e.preventDefault();
+      const input = document.getElementById('igDmInput');
+      const text = input.value.trim();
+      if (!text) return;
+      const body = document.getElementById('igDmBody');
+
+      const out = document.createElement('div');
+      out.style.cssText = 'align-self:flex-end; background:#3797F0; color:#fff; padding:9px 13px; border-radius:18px; font-size:13.5px; max-width:82%;';
+      out.textContent = text;
+      body.appendChild(out);
+      input.value = '';
+      body.scrollTop = body.scrollHeight;
+
+      setTimeout(() => {
+        const reply = document.createElement('div');
+        reply.style.cssText = 'align-self:flex-start; background:#EFEFEF; color:#000; padding:9px 13px; border-radius:18px; font-size:13.5px; max-width:82%;';
+        reply.textContent = 'Thanks for DMing @brafe.studycafe! ☕ We are open at Street 275, BKK2. Tap "Reserve" on our profile to book your desk anytime!';
+        body.appendChild(reply);
+        body.scrollTop = body.scrollHeight;
+      }, 650);
+    }
+
+    function showIgToast(msg) {
+      const t = document.getElementById('igToast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._igToast);
+      window._igToast = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePostModal();
+        closeStory();
+        closeDmModal();
+      }
+    });
+
+    renderGrid();
+  </script>
+</body>
+
+</html>
