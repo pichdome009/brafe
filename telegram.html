@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telegram: Contact @brafe_studycafe</title>
+  <link rel="icon" href="assets/images/logo/brafe-logo.jpg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/telegram.css">
+</head>
+
+<body>
+
+  <div class="tg-app">
+
+    <!-- LEFT SIDEBAR: CHATS & CHANNELS -->
+    <aside class="tg-sidebar" id="tgSidebar">
+      <div class="tg-sidebar-header">
+        <button class="tg-menu-btn" title="Telegram Menu" onclick="showTgToast('Telegram Web • Brafé Official')">
+          <i class="bi bi-list"></i>
+        </button>
+        <div class="tg-search-wrap">
+          <i class="bi bi-search"></i>
+          <input type="text" id="tgSearchInput" placeholder="Search" oninput="filterChats(this.value)">
+        </div>
+      </div>
+
+      <div class="tg-chat-list" id="tgChatList">
+        <div class="tg-chat-item active" data-chat="channel" onclick="selectChat('channel', this)">
+          <div class="tg-chat-avatar-wrap">
+            <img src="assets/images/logo/brafe-logo.jpg" alt="Brafé Channel" class="tg-chat-avatar">
+          </div>
+          <div class="tg-chat-meta">
+            <div class="tg-chat-top">
+              <div class="tg-chat-title">
+                <i class="bi bi-megaphone-fill" style="font-size:13px;"></i>
+                Brafé Official Channel
+                <i class="bi bi-patch-check-fill" style="font-size:13px;"></i>
+              </div>
+              <span class="tg-chat-time">10:42</span>
+            </div>
+            <div class="tg-chat-bottom">
+              <span class="tg-chat-preview">☕ Exam Focus Combo + Silent Room open!</span>
+              <span class="tg-unread-badge">4</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tg-chat-item" data-chat="bot" onclick="selectChat('bot', this)">
+          <div class="tg-chat-avatar-wrap">
+            <img src="assets/images/PICH-UDOM/library_pass_card.jpg" alt="Booking Bot" class="tg-chat-avatar">
+            <span class="tg-online-dot"></span>
+          </div>
+          <div class="tg-chat-meta">
+            <div class="tg-chat-top">
+              <div class="tg-chat-title">
+                <i class="bi bi-robot" style="font-size:13px;"></i>
+                Brafé Booking Bot
+              </div>
+              <span class="tg-chat-time">09:15</span>
+            </div>
+            <div class="tg-chat-bottom">
+              <span class="tg-chat-preview">Tap /book or /menu to reserve instantly</span>
+              <span class="tg-unread-badge blue">1</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tg-chat-item" data-chat="community" onclick="selectChat('community', this)">
+          <div class="tg-chat-avatar-wrap">
+            <img src="assets/images/about-us-picture/brafe-space.jpg" alt="Study Group" class="tg-chat-avatar">
+          </div>
+          <div class="tg-chat-meta">
+            <div class="tg-chat-top">
+              <div class="tg-chat-title">
+                <i class="bi bi-people-fill" style="font-size:13px;"></i>
+                Brafé Study Community
+              </div>
+              <span class="tg-chat-time">Yesterday</span>
+            </div>
+            <div class="tg-chat-bottom">
+              <span class="tg-chat-preview">Udom: Anyone studying at Pod #2 tonight?</span>
+              <span class="tg-unread-badge">12</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tg-chat-item" data-chat="barista" onclick="selectChat('barista', this)">
+          <div class="tg-chat-avatar-wrap">
+            <img src="assets/images/about-us-picture/chettra.webp" alt="Chettra Barista" class="tg-chat-avatar">
+            <span class="tg-online-dot"></span>
+          </div>
+          <div class="tg-chat-meta">
+            <div class="tg-chat-top">
+              <div class="tg-chat-title">Chettra (Head Barista)</div>
+              <span class="tg-chat-time">Mon</span>
+            </div>
+            <div class="tg-chat-bottom">
+              <span class="tg-chat-preview">Matcha Oat Latte is ready at desk A4 🍵</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tg-sidebar-footer">
+        <a href="facebook.html" class="tg-menu-btn" title="Brafé Facebook"><i class="bi bi-facebook" style="color:#0866FF;"></i></a>
+        <a href="instagram.html" class="tg-menu-btn" title="Brafé Instagram"><i class="bi bi-instagram" style="color:#E1306C;"></i></a>
+        <a href="index.html" class="tg-back-brafe">
+          <i class="bi bi-arrow-left"></i> Back to Brafé
+        </a>
+      </div>
+    </aside>
+
+    <!-- CENTER: MAIN CHAT WINDOW -->
+    <main class="tg-main">
+      <!-- Top Chat Header -->
+      <header class="tg-chat-header">
+        <div class="tg-header-left" onclick="toggleInfoDrawer()">
+          <button class="tg-mobile-back" onclick="event.stopPropagation(); toggleMobileSidebar();">
+            <i class="bi bi-arrow-left"></i>
+          </button>
+          <img id="tgHeaderAvatar" src="assets/images/logo/brafe-logo.jpg" alt="Chat Avatar" class="tg-header-avatar">
+          <div>
+            <div class="tg-header-name" id="tgHeaderName">
+              Brafé Official Channel
+              <i class="bi bi-patch-check-fill" style="color:#3390EC; font-size:15px;"></i>
+            </div>
+            <div class="tg-header-sub" id="tgHeaderSub">6,420 subscribers</div>
+          </div>
+        </div>
+
+        <div class="tg-header-actions">
+          <a href="space.html" class="tg-menu-btn" title="Book Study Space"><i class="bi bi-calendar-check"></i></a>
+          <button class="tg-menu-btn" title="Channel Info" onclick="toggleInfoDrawer()"><i class="bi bi-layout-sidebar-reverse"></i></button>
+        </div>
+      </header>
+
+      <!-- Pinned Message Bar -->
+      <div class="tg-pinned-bar" onclick="scrollToTopMsg()">
+        <div class="tg-pinned-left">
+          <div>
+            <div style="color:#3390EC; font-weight:600; font-size:12.5px;">Pinned Message</div>
+            <div style="color:#4B5563; font-size:13px;">📍 Street 275, BKK2, Phnom Penh &bull; Mon–Fri 7:00 AM – 10:00 PM</div>
+          </div>
+        </div>
+        <i class="bi bi-pin-angle" style="color:#707579;"></i>
+      </div>
+
+      <!-- Messages Stream -->
+      <div class="tg-messages-scroll" id="tgMessagesScroll">
+        <div class="tg-messages-inner" id="tgMessagesInner"></div>
+      </div>
+
+      <!-- Bottom Input / Join Bar -->
+      <div class="tg-bottom-bar">
+        <div class="tg-bottom-inner" id="tgBottomArea"></div>
+      </div>
+    </main>
+
+    <!-- RIGHT INFO DRAWER -->
+    <aside class="tg-info-drawer" id="tgInfoDrawer">
+      <div class="tg-info-header">
+        <span>Channel Info</span>
+        <button class="tg-menu-btn" onclick="toggleInfoDrawer()"><i class="bi bi-x-lg" style="font-size:16px;"></i></button>
+      </div>
+
+      <div class="tg-info-hero">
+        <img src="assets/images/about-us-picture/brafe.jpg" alt="Brafé Storefront">
+        <div class="tg-info-hero-overlay">
+          <div style="font-size:18px; font-weight:700; display:flex; align-items:center; gap:6px;">
+            Brafé Official Channel <i class="bi bi-patch-check-fill" style="color:#58B4FF; font-size:16px;"></i>
+          </div>
+          <div style="font-size:13px; opacity:0.9;" id="drawerSubCount">6,420 subscribers</div>
+        </div>
+      </div>
+
+      <div class="tg-info-section">
+        <div class="tg-info-row">
+          <i class="bi bi-info-circle"></i>
+          <div>
+            <div>Study x Read x Coffee ☕📚 Official Telegram Channel of Brafé Study Café &amp; Library in Phnom Penh.</div>
+            <div class="tg-info-sub">Description</div>
+          </div>
+        </div>
+        <div class="tg-info-row">
+          <i class="bi bi-at"></i>
+          <div>
+            <div style="color:#3390EC; font-weight:600; cursor:pointer;" onclick="showTgToast('Copied @brafe_studycafe!')">t.me/brafe_studycafe</div>
+            <div class="tg-info-sub">Link</div>
+          </div>
+        </div>
+        <div class="tg-info-row">
+          <i class="bi bi-geo-alt"></i>
+          <div>
+            <div>Street 275, BKK2, Phnom Penh</div>
+            <div class="tg-info-sub">Location</div>
+          </div>
+        </div>
+        <div class="tg-info-row">
+          <i class="bi bi-telephone"></i>
+          <div>
+            <div>+855 (0) 23 555 0142</div>
+            <div class="tg-info-sub">Phone</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tg-info-section" style="border-bottom:none;">
+        <div style="font-size:13.5px; font-weight:700; color:#3390EC; margin-bottom:6px;">Shared Media</div>
+        <div class="tg-shared-media">
+          <img src="assets/images/PICH-UDOM/brafe-hero-banner.jpg" alt="Hero" onclick="openTgLightbox(this.src)">
+          <img src="assets/images/PICH-UDOM/brafe-silent-reading-room.jpg" alt="Silent Room" onclick="openTgLightbox(this.src)">
+          <img src="assets/images/PICH-UDOM/brafe-group-study-pod.jpg" alt="Group Pod" onclick="openTgLightbox(this.src)">
+          <img src="assets/images/PICH-UDOM/Iced_latte.jpg" alt="Iced Latte" onclick="openTgLightbox(this.src)">
+          <img src="assets/images/PICH-UDOM/matcha_oat_latte.jpg" alt="Matcha" onclick="openTgLightbox(this.src)">
+          <img src="assets/images/PICH-UDOM/11.exam_focus_combo_174575c3.jpg" alt="Combo" onclick="openTgLightbox(this.src)">
+          <img src="assets/images/PICH-UDOM/library_pass_card.jpg" alt="Pass" onclick="openTgLightbox(this.src)">
+          <img src="assets/images/about-us-picture/brafe-table.jpg" alt="Table" onclick="openTgLightbox(this.src)">
+          <img src="assets/images/PICH-UDOM/Butter_croissant.jpg" alt="Croissant" onclick="openTgLightbox(this.src)">
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Lightbox -->
+  <div class="tg-lightbox" id="tgLightbox" onclick="closeTgLightbox()">
+    <img id="tgLightboxImg" src="" alt="Preview" onclick="event.stopPropagation()">
+  </div>
+
+  <div class="tg-toast" id="tgToast"></div>
+
+  <script>
+    let activeChatId = 'channel';
+    let channelJoined = false;
+    let channelMuted = false;
+
+    const chatsData = {
+      channel: {
+        name: 'Brafé Official Channel',
+        verified: true,
+        sub: '6,420 subscribers',
+        avatar: 'assets/images/logo/brafe-logo.jpg',
+        isChannel: true,
+        messages: [
+          {
+            date: 'Yesterday',
+            sender: 'Brafé Official Channel',
+            img: 'assets/images/PICH-UDOM/brafe-hero-banner.jpg',
+            text: '✨ <strong>Welcome to Brafé Study Café & Library Official Channel!</strong>\n\nStay updated with daily desk availability, new library books, student study combos, and exam-week extended hours.\n\n📍 Street 275, BKK2, Phnom Penh\n🕒 Mon–Fri: 7:00 AM – 10:00 PM | Sat–Sun: 7:00 AM – 6:00 PM',
+            views: '2.4K',
+            time: '08:30',
+            reactions: [{ e: '🔥', c: 142, on: false }, { e: '❤️', c: 98, on: false }, { e: '☕', c: 67, on: false }],
+            buttons: [
+              { label: '📅 Reserve a Desk', href: 'space.html' },
+              { label: '📖 Library Catalog', href: 'library.html' }
+            ]
+          },
+          {
+            date: 'Today',
+            sender: 'Brafé Official Channel',
+            grid: [
+              'assets/images/PICH-UDOM/11.exam_focus_combo_174575c3.jpg',
+              'assets/images/PICH-UDOM/matcha_oat_latte.jpg'
+            ],
+            text: '🥐 <strong>EXAM WEEK SPECIAL — 15% OFF FOR STUDENTS!</strong>\n\nOrder our <em>Exam Focus Combo</em> or <em>Matcha Oat Latte</em> and get it served directly to your Silent Room desk or Group Study Pod.\n\nShow your Brafé Member Pass or RUPP Student ID at the bar!',
+            views: '1.8K',
+            time: '09:45',
+            reactions: [{ e: '☕', c: 115, on: false }, { e: '👍', c: 84, on: false }, { e: '😍', c: 53, on: false }],
+            buttons: [
+              { label: '☕ View Full Menu', href: 'menu.html' },
+              { label: '🪪 Get Member Pass', href: 'member-passes.html' }
+            ]
+          },
+          {
+            sender: 'Brafé Official Channel',
+            img: 'assets/images/PICH-UDOM/brafe-silent-reading-room.jpg',
+            text: '🤫 <strong>Live Desk Update (10:40 AM)</strong>\n\n• Silent Reading Room: 7 desks available\n• Group Study Pod (4–6 pax): 2 rooms open\n• Window Coffee Corner: 5 seats open\n\nTap below to lock your seat before the afternoon rush!',
+            views: '912',
+            time: '10:42',
+            reactions: [{ e: '🔥', c: 49, on: false }, { e: '📚', c: 38, on: false }]
+          }
+        ]
+      },
+      bot: {
+        name: 'Brafé Booking Bot',
+        verified: true,
+        sub: 'bot',
+        avatar: 'assets/images/PICH-UDOM/library_pass_card.jpg',
+        isChannel: false,
+        quickCmds: ['/book', '/menu', '/hours', '/location'],
+        messages: [
+          {
+            date: 'Today',
+            sender: 'Brafé Booking Bot',
+            text: '🤖 <strong>Hello! I am the Brafé Study Café Assistant Bot.</strong>\n\nChoose a quick command below or type your question:\n• <code>/book</code> — Reserve a Silent Desk or Study Pod\n• <code>/menu</code> — Today\'s popular drinks & study combos\n• <code>/hours</code> — Opening hours & Wi-Fi info\n• <code>/location</code> — Address & phone number',
+            time: '09:15'
+          }
+        ]
+      },
+      community: {
+        name: 'Brafé Study Community',
+        verified: false,
+        sub: '1,284 members, 86 online',
+        avatar: 'assets/images/about-us-picture/brafe-space.jpg',
+        isChannel: false,
+        messages: [
+          {
+            date: 'Today',
+            sender: 'Reaksmey Vem (Founder)',
+            avatar: 'assets/images/about-us-picture/reaksmey.jpg',
+            text: 'Good morning everyone! We just added 40 new Computer Science & UI/UX Design books to Shelf SD-08 📚✨',
+            time: '08:20',
+            reactions: [{ e: '🔥', c: 24, on: false }, { e: '🙌', c: 19, on: false }]
+          },
+          {
+            sender: 'Mey Yong',
+            avatar: 'assets/images/PICH-UDOM/Mey_Yong.png',
+            img: 'assets/images/about-us-picture/brafe-table.jpg',
+            text: 'Already grabbed my favorite window table with an Iced Latte! Best vibes for Web Frontend coding 💻☕',
+            time: '09:10',
+            reactions: [{ e: '❤️', c: 15, on: false }]
+          },
+          {
+            sender: 'Udom Pich',
+            avatar: 'assets/images/about-us-picture/udom.webp',
+            text: 'Anyone joining our React/Bootstrap study session at Group Pod #2 at 2:00 PM? Still 2 seats left!',
+            time: '10:05'
+          }
+        ]
+      },
+      barista: {
+        name: 'Chettra (Head Barista)',
+        verified: false,
+        sub: 'online',
+        avatar: 'assets/images/about-us-picture/chettra.webp',
+        isChannel: false,
+        messages: [
+          {
+            date: 'Today',
+            sender: 'Chettra Born',
+            avatar: 'assets/images/about-us-picture/chettra.webp',
+            img: 'assets/images/PICH-UDOM/Iced_latte.jpg',
+            text: 'សួស្តី! ☕ ខ្ញុំ Chettra (Head Barista នៅ Brafé)។ តើអ្នកចង់កម្ម៉ង់កាហ្វេដូចជា Iced Latte, Matcha Oat Latte ឬ Exam Focus Combo ដាក់លើតុសិក្សាមុនពេលមកដល់ដែរឬទេ?',
+            time: '09:50'
+          }
+        ]
+      }
+    };
+
+    function renderChat() {
+      const chat = chatsData[activeChatId];
+      document.getElementById('tgHeaderAvatar').src = chat.avatar;
+      document.getElementById('tgHeaderName').innerHTML = chat.name +
+        (chat.verified ? ' <i class="bi bi-patch-check-fill" style="color:#3390EC; font-size:15px;"></i>' : '');
+      document.getElementById('tgHeaderSub').textContent = chat.sub;
+
+      const container = document.getElementById('tgMessagesInner');
+      container.innerHTML = '';
+
+      chat.messages.forEach((m, msgIdx) => {
+        if (m.date) {
+          const pill = document.createElement('div');
+          pill.className = 'tg-date-pill';
+          pill.textContent = m.date;
+          container.appendChild(pill);
+        }
+
+        const row = document.createElement('div');
+        row.className = 'tg-msg-row' + (m.out ? ' out' : '');
+
+        let mediaHtml = '';
+        if (m.img) {
+          mediaHtml = `<img src="${m.img}" alt="Attachment" class="tg-bubble-img" onclick="openTgLightbox('${m.img}')">`;
+        } else if (m.grid) {
+          mediaHtml = `<div class="tg-bubble-grid2">${m.grid.map(src => `<img src="${src}" alt="Photo" onclick="openTgLightbox('${src}')">`).join('')}</div>`;
+        }
+
+        let reactionsHtml = '';
+        if (m.reactions && m.reactions.length) {
+          reactionsHtml = `<div class="tg-reactions">` +
+            m.reactions.map((r, rIdx) => `
+              <button class="tg-react-pill ${r.on ? 'active' : ''}" onclick="toggleReaction(${msgIdx}, ${rIdx})">
+                <span>${r.e}</span> <span>${r.c}</span>
+              </button>
+            `).join('') + `</div>`;
+        }
+
+        let inlineBtnsHtml = '';
+        if (m.buttons && m.buttons.length) {
+          inlineBtnsHtml = `<div class="tg-inline-btns">` +
+            m.buttons.map(b => `<a href="${b.href}" class="tg-inline-btn">${b.label}</a>`).join('') +
+            `</div>`;
+        }
+
+        const avatarHtml = (!m.out && m.avatar)
+          ? `<img src="${m.avatar}" alt="${m.sender}" class="tg-msg-mini-avatar">`
+          : '';
+
+        row.innerHTML = `
+          ${avatarHtml}
+          <div style="width:100%;">
+            <div class="tg-bubble">
+              ${mediaHtml}
+              <div class="tg-bubble-content">
+                ${!m.out && m.sender ? `<div class="tg-sender-label">${m.sender}</div>` : ''}
+                <div class="tg-msg-text">${m.text}</div>
+                <div class="tg-msg-footer">
+                  ${reactionsHtml}
+                  <div class="tg-msg-meta">
+                    ${m.views ? `<i class="bi bi-eye-fill"></i> ${m.views}` : ''}
+                    <span>${m.time}</span>
+                    ${m.out ? '<i class="bi bi-check2-all" style="color:#4FAE4E; font-size:14px;"></i>' : ''}
+                  </div>
+                </div>
+              </div>
+            </div>
+            ${inlineBtnsHtml}
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      renderBottomBar();
+      const scroller = document.getElementById('tgMessagesScroll');
+      scroller.scrollTop = scroller.scrollHeight;
+    }
+
+    function renderBottomBar() {
+      const chat = chatsData[activeChatId];
+      const area = document.getElementById('tgBottomArea');
+
+      if (chat.isChannel) {
+        area.innerHTML = `
+          <div class="tg-channel-join-bar">
+            <button class="tg-join-btn" onclick="toggleChannelJoin()">
+              ${channelJoined ? (channelMuted ? '🔔 Unmute Channel' : '🔕 Mute Channel') : '➕ Join Channel'}
+            </button>
+            <button class="tg-menu-btn" title="Switch to Booking Bot" onclick="selectChat('bot', document.querySelector('[data-chat=bot]'))">
+              <i class="bi bi-chat-dots-fill" style="color:#3390EC;"></i>
+            </button>
+          </div>
+        `;
+      } else {
+        let cmdsHtml = '';
+        if (chat.quickCmds) {
+          cmdsHtml = `<div class="tg-quick-cmds">` +
+            chat.quickCmds.map(c => `<button type="button" class="tg-cmd-chip" onclick="sendChatText('${c}')">${c}</button>`).join('') +
+            `</div>`;
+        }
+        area.innerHTML = `
+          ${cmdsHtml}
+          <form class="tg-composer" onsubmit="handleSendForm(event)">
+            <div class="tg-composer-input-box">
+              <i class="bi bi-emoji-smile" style="color:#707579; font-size:19px;"></i>
+              <input type="text" id="tgComposerInput" placeholder="Write a message..." autocomplete="off">
+            </div>
+            <button type="submit" class="tg-send-circle" title="Send"><i class="bi bi-send-fill"></i></button>
+          </form>
+        `;
+      }
+    }
+
+    function selectChat(id, el) {
+      activeChatId = id;
+      document.querySelectorAll('.tg-chat-item').forEach(i => i.classList.remove('active'));
+      if (el) el.classList.add('active');
+      document.getElementById('tgSidebar').classList.remove('mobile-open');
+      renderChat();
+    }
+
+    function toggleReaction(msgIdx, rIdx) {
+      const r = chatsData[activeChatId].messages[msgIdx].reactions[rIdx];
+      r.on = !r.on;
+      r.c += r.on ? 1 : -1;
+      renderChat();
+    }
+
+    function toggleChannelJoin() {
+      if (!channelJoined) {
+        channelJoined = true;
+        chatsData.channel.sub = '6,421 subscribers';
+        document.getElementById('drawerSubCount').textContent = '6,421 subscribers';
+        showTgToast('You joined Brafé Official Channel! 🎉');
+      } else {
+        channelMuted = !channelMuted;
+        showTgToast(channelMuted ? 'Channel notifications muted' : 'Channel notifications enabled');
+      }
+      renderChat();
+    }
+
+    function handleSendForm(e) {
+      e.preventDefault();
+      const input = document.getElementById('tgComposerInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      sendChatText(text);
+    }
+
+    function sendChatText(text) {
+      const chat = chatsData[activeChatId];
+      const now = new Date();
+      const timeStr = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+
+      chat.messages.push({ out: true, text: text, time: timeStr });
+      renderChat();
+
+      setTimeout(() => {
+        let replyObj = null;
+        const lower = text.toLowerCase();
+
+        if (activeChatId === 'bot') {
+          if (lower.includes('/book')) {
+            replyObj = {
+              sender: 'Brafé Booking Bot',
+              img: 'assets/images/PICH-UDOM/brafe-group-study-pod.jpg',
+              text: '📅 <strong>Available Spaces Right Now:</strong>\n• Silent Reading Desk — $1.50/hr\n• Group Study Pod (4–6 pax) — $6.00/hr\n• Window Coffee Corner — Free with any drink!',
+              time: timeStr,
+              buttons: [{ label: '✅ Book Online Now', href: 'space.html' }, { label: '🪪 Member Pass', href: 'member-passes.html' }]
+            };
+          } else if (lower.includes('/menu')) {
+            replyObj = {
+              sender: 'Brafé Booking Bot',
+              img: 'assets/images/PICH-UDOM/2.caramel_macchiato_ca8bdf13.jpg',
+              text: '☕ <strong>Best-Selling Study Drinks & Snacks:</strong>\n• Signature Iced Latte — $2.50\n• Matcha Oat Latte — $3.25\n• Cold Brew Study — $2.75\n• Exam Focus Combo — $4.50',
+              time: timeStr,
+              buttons: [{ label: '☕ Open Full Menu', href: 'menu.html' }, { label: '🛒 View Cart', href: 'cart.html' }]
+            };
+          } else if (lower.includes('/hours')) {
+            replyObj = {
+              sender: 'Brafé Booking Bot',
+              text: '🕒 <strong>Brafé Opening Hours:</strong>\n• Monday – Friday: 7:00 AM – 10:00 PM\n• Saturday – Sunday: 7:00 AM – 6:00 PM\n• Free High-Speed Fiber Wi-Fi & Power Outlets at every desk!',
+              time: timeStr
+            };
+          } else if (lower.includes('/location')) {
+            replyObj = {
+              sender: 'Brafé Booking Bot',
+              img: 'assets/images/about-us-picture/brafe.jpg',
+              text: '📍 <strong>Location:</strong> Street 275, BKK2, Phnom Penh, Cambodia\n📞 <strong>Phone:</strong> +855 (0) 23 555 0142\n📧 <strong>Email:</strong> brafe.cafe.library@gmail.com',
+              time: timeStr,
+              buttons: [{ label: '🗺 Contact Page', href: 'contact.html' }, { label: '🏠 Home Page', href: 'index.html' }]
+            };
+          } else {
+            replyObj = {
+              sender: 'Brafé Booking Bot',
+              text: 'Thanks for messaging Brafé Bot! Try tapping <code>/book</code>, <code>/menu</code>, <code>/hours</code>, or <code>/location</code> above ☕📚',
+              time: timeStr
+            };
+          }
+        } else if (activeChatId === 'barista') {
+          replyObj = {
+            sender: 'Chettra Born',
+            avatar: 'assets/images/about-us-picture/chettra.webp',
+            text: 'បាទ! ទទួលបានហើយ ☕ ក្រុមបារីស្តានឹងរៀបចំភេសជ្ជៈស្រស់ៗជូនភ្លាមៗពេលអ្នកមកដល់ Brafé!',
+            time: timeStr
+          };
+        } else if (activeChatId === 'community') {
+          replyObj = {
+            sender: 'Maly Sambath',
+            avatar: 'assets/images/about-us-picture/maly.webp',
+            text: 'See you at Brafé soon! Don\'t forget your laptop charger (we also have extra outlets at every table) ✨',
+            time: timeStr
+          };
+        }
+
+        if (replyObj) {
+          chat.messages.push(replyObj);
+          renderChat();
+        }
+      }, 550);
+    }
+
+    function filterChats(query) {
+      const q = query.toLowerCase();
+      document.querySelectorAll('.tg-chat-item').forEach(item => {
+        item.style.display = item.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+      });
+    }
+
+    function toggleInfoDrawer() {
+      document.getElementById('tgInfoDrawer').classList.toggle('hidden');
+    }
+
+    function toggleMobileSidebar() {
+      document.getElementById('tgSidebar').classList.toggle('mobile-open');
+    }
+
+    function scrollToTopMsg() {
+      document.getElementById('tgMessagesScroll').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openTgLightbox(src) {
+      document.getElementById('tgLightboxImg').src = src;
+      document.getElementById('tgLightbox').classList.add('open');
+    }
+
+    function closeTgLightbox() {
+      document.getElementById('tgLightbox').classList.remove('open');
+    }
+
+    function showTgToast(msg) {
+      const t = document.getElementById('tgToast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._tgToast);
+      window._tgToast = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeTgLightbox();
+    });
+
+    renderChat();
+  </script>
+</body>
+
+</html>
