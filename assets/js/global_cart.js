@@ -414,16 +414,32 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      Swal.fire({
-        icon: "success",
-        title: "Order Confirmed!",
-        text: "Thank you for booking with Brafé. Your order is being prepared.",
-        confirmButtonColor: "#352820"
-      }).then(function () {
-        cart = [];
-        saveCart(cart);
-        renderCartPage();
-      });
+      var subtotal = 0;
+      for (var i = 0; i < cart.length; i++) {
+        subtotal += cart[i].price * cart[i].qty;
+      }
+      var discount = subtotal * 0.1;
+      var finalTotal = subtotal - discount;
+
+      var tableNoteInput = document.getElementById("tableNote");
+      var promoInput = document.getElementById("promoCode");
+      var user = getUser();
+
+      var pendingOrder = {
+        orderNo: "BRF-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000),
+        createdAt: new Date().toISOString(),
+        customerName: user && user.name ? user.name : "Mey Yong",
+        customerEmail: user && user.email ? user.email : "mey.yong@rupp.edu.kh",
+        tableNote: tableNoteInput && tableNoteInput.value.trim() ? tableNoteInput.value.trim() : "Counter Pickup / Study Desk",
+        promoCode: promoInput && promoInput.value.trim() ? promoInput.value.trim() : "STUDENT10",
+        items: cart,
+        subtotal: subtotal,
+        discount: discount,
+        total: finalTotal
+      };
+
+      localStorage.setItem("brafe_pending_order", JSON.stringify(pendingOrder));
+      window.location.href = "show-qr-pay.html";
     });
   }
 });
