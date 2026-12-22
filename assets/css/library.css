@@ -352,3 +352,30 @@
   color: var(--text-white);
   transform: translateY(-3px);
 }
+
+.sec-navbar,
+.sec-footer {
+  padding: 0;
+}
+
+
+/* NAVBAR - TOP OF PAGE */
+.sec-navbar {
+  
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+}
+
+.sec-navbar .navbar {
+  width: 100%;
+  background: var(--espresso-dark);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Prevent content from hiding behind navbar */
+body {
+  padding-top: 80px;
+}
