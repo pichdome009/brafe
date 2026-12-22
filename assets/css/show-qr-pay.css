@@ -1,0 +1,894 @@
+/* =========================================
+   BRAFE - PAYMENT (KHQR & METHODS) + RECEIPT
+   ========================================= */
+
+.pay-section {
+  padding: 44px 0 80px;
+  background-color: var(--bg-primary);
+}
+
+.pay-card-box {
+  background-color: var(--color-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.pay-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--border-color);
+  flex-wrap: wrap;
+}
+
+.pay-section-title {
+  font-family: var(--font-english);
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--color-espresso);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pay-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: rgba(225, 35, 46, 0.1);
+  color: #C41E28;
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-family: 'Consolas', monospace;
+}
+
+/* =========================================
+   PAYMENT METHOD SELECTOR TABS (5 METHODS)
+   ========================================= */
+.pay-methods-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.pay-method-btn {
+  border: 1.5px solid var(--border-color);
+  background-color: var(--color-ivory);
+  border-radius: 14px;
+  padding: 11px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-align: center;
+  color: var(--color-espresso);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.pay-method-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  flex-shrink: 0;
+}
+
+.pay-method-dot {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.dot-card   { background: #EAE5DA; color: #352820; }
+.dot-cash   { background: #EAE5DA; color: #352820; }
+
+.pay-method-btn span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.pay-method-btn small {
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+
+.pay-method-btn:hover {
+  border-color: var(--color-sage);
+  background-color: var(--color-white);
+  transform: translateY(-1px);
+}
+
+.pay-method-btn.active {
+  border-color: var(--color-espresso);
+  background-color: var(--color-espresso);
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(53, 40, 32, 0.2);
+}
+
+.pay-method-btn.active .dot-card,
+.pay-method-btn.active .dot-cash {
+  background: rgba(255, 255, 255, 0.14);
+  color: #E3B868;
+}
+
+.pay-method-btn.active small {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.pay-method-panel {
+  display: none;
+}
+
+.pay-method-panel.active {
+  display: block;
+}
+
+/* =========================================
+   AUTHENTIC CAMBODIAN BANK KHQR POSTERS
+   (ACLEDA • ABA BANK • WING BANK)
+   ========================================= */
+.khqr-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.currency-switch {
+  display: inline-flex;
+  background: var(--color-ivory);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 4px;
+  margin-bottom: 18px;
+}
+
+.currency-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 20px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.currency-btn.active {
+  background: var(--color-espresso);
+  color: #FFFFFF;
+}
+
+/* Base Bank Poster Frame */
+.bank-khqr-poster {
+  width: 100%;
+  max-width: 356px;
+  border-radius: 26px;
+  padding: 22px 22px 18px;
+  position: relative;
+  overflow: hidden;
+  color: #FFFFFF;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* 1. ACLEDA BANK Theme (Matched seamlessly to Official ACLEDA Logo) */
+.bank-khqr-poster.theme-acleda {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(30, 82, 148, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 90% 85%, rgba(12, 42, 82, 0.5) 0%, transparent 50%),
+    linear-gradient(170deg, #143A6B 0%, #113462 46%, #0B2345 100%);
+  box-shadow: 0 22px 48px rgba(11, 35, 69, 0.34);
+}
+
+/* 2. ABA BANK Theme (Matched seamlessly to Official ABA Logo) */
+.bank-khqr-poster.theme-aba {
+  background:
+    radial-gradient(circle at 86% 16%, rgba(0, 128, 166, 0.3) 0%, transparent 46%),
+    radial-gradient(circle at 10% 88%, rgba(0, 62, 84, 0.45) 0%, transparent 50%),
+    linear-gradient(170deg, #005A78 0%, #004D68 48%, #003549 100%);
+  box-shadow: 0 22px 48px rgba(0, 53, 73, 0.34);
+}
+
+/* 3. WING BANK Theme (Matched seamlessly to Official Wing Gradient Logo) */
+.bank-khqr-poster.theme-wing {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(186, 232, 34, 0.3) 0%, transparent 44%),
+    linear-gradient(170deg, #8EC600 0%, #3E9D67 52%, #0077D8 100%);
+  box-shadow: 0 22px 48px rgba(0, 102, 184, 0.3);
+}
+
+/* Real Bank Logo Header Frames */
+.poster-logo-acleda {
+  width: 215px;
+  height: 54px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+  display: block;
+}
+
+.poster-logo-aba-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.poster-logo-aba {
+  width: 112px;
+  height: 46px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+  display: block;
+}
+
+.poster-logo-wing-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.poster-logo-wing {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  display: block;
+}
+
+.poster-wing-title {
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: 0.4px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+/* Subtle Geometric Rings Pattern on Poster */
+.poster-bg-rings {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.13;
+  background-image:
+    radial-gradient(circle at 8% 26%, transparent 38px, rgba(255, 255, 255, 0.7) 39px, transparent 54px),
+    radial-gradient(circle at 94% 66%, transparent 48px, rgba(255, 255, 255, 0.65) 49px, transparent 68px);
+}
+
+/* Bank Brand Header Area */
+.bank-poster-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.acleda-header-text {
+  text-align: right;
+  line-height: 1.05;
+}
+
+.acleda-kh-title {
+  font-family: var(--font-khmer);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.acleda-en-sub {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 2px;
+}
+
+.aba-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: 1.95rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #FFFFFF;
+  line-height: 1;
+}
+
+.aba-apostrophe {
+  color: #E1232E;
+  font-size: 2.1rem;
+  margin-left: 1px;
+  margin-right: 7px;
+}
+
+.aba-sub-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.wing-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.wing-pill-logo {
+  background: #005CA9;
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 1.2rem;
+  padding: 5px 14px;
+  border-radius: 999px;
+  letter-spacing: 0.4px;
+  box-shadow: 0 4px 12px rgba(0, 62, 118, 0.28);
+}
+
+.wing-bank-text {
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: #0E365C;
+  letter-spacing: 0.4px;
+}
+
+/* White Official KHQR Inner Card */
+.khqr-white-card {
+  background: #FFFFFF;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+  position: relative;
+  z-index: 2;
+  color: #111827;
+}
+
+.khqr-red-top {
+  background: #E1232E;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Iconic KHQR Diagonal Corner Cut */
+.khqr-red-top::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -24px;
+  width: 0;
+  height: 0;
+  border-top: 24px solid #E1232E;
+  border-left: 24px solid transparent;
+}
+
+.khqr-svg-wordmark {
+  height: 21px;
+  width: auto;
+  display: block;
+}
+
+.khqr-merchant-block {
+  padding: 16px 24px 13px;
+  text-align: left;
+  border-bottom: 1.8px dashed #D0D5DD;
+}
+
+.khqr-merchant-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #1F2937;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.khqr-amount-display {
+  font-size: 1.72rem;
+  font-weight: 800;
+  color: #0B1220;
+  line-height: 1.15;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.khqr-amount-currency {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #6B7280;
+}
+
+/* QR Code Body */
+.khqr-qr-wrap {
+  padding: 20px 22px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.khqr-qr-frame {
+  position: relative;
+  width: 222px;
+  height: 222px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.khqr-qr-frame canvas {
+  width: 222px;
+  height: 222px;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.khqr-center-badge {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  padding: 3.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.khqr-center-badge-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.khqr-center-badge-inner.badge-bakong {
+  background: #D92027;
+}
+
+.khqr-center-badge-inner.badge-aba {
+  background: #0B1220;
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.khqr-center-badge-inner.badge-wing {
+  background: #005CA9;
+  color: #A4D233;
+  font-weight: 800;
+  font-size: 1.12rem;
+}
+
+.poster-footer-note {
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.92);
+  margin-top: 15px;
+  line-height: 1.4;
+  position: relative;
+  z-index: 2;
+}
+
+.bank-khqr-poster.theme-wing .poster-footer-note {
+  color: #FFFFFF;
+  font-weight: 500;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+
+.bank-acct-pill {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--color-ivory);
+  border: 1px solid var(--border-color);
+  font-size: 0.8rem;
+  color: var(--color-espresso);
+}
+
+.bank-acct-pill code {
+  font-weight: 700;
+  color: var(--color-espresso);
+  font-size: 0.84rem;
+}
+
+.khqr-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 356px;
+  margin-top: 14px;
+}
+
+.btn-qr-save,
+.btn-qr-verify {
+  height: 46px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  padding: 0 18px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-qr-save {
+  background: var(--color-ivory);
+  border: 1.5px solid var(--border-color);
+  color: var(--color-espresso);
+  flex-shrink: 0;
+}
+
+.btn-qr-save:hover {
+  background: var(--color-white);
+  border-color: var(--color-espresso);
+}
+
+.btn-qr-verify {
+  flex: 1;
+  background: var(--color-espresso);
+  border: none;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(53, 40, 32, 0.18);
+}
+
+.btn-qr-verify:hover {
+  background: #4A382D;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(53, 40, 32, 0.24);
+}
+
+/* =========================================
+   OTHER PAYMENT METHOD PANELS
+   ========================================= */
+.alt-pay-card {
+  border: 1px solid var(--border-color);
+  background: var(--color-ivory);
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.bank-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.bank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--color-espresso);
+}
+
+.bank-pill-aba {
+  background: #005E7C;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.bank-pill-wing {
+  background: #A9CF38;
+  color: #1A3A1E;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.card-form-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-color);
+  background: #FFFFFF;
+  color: var(--color-espresso);
+  font-size: 0.94rem;
+  outline: none;
+}
+
+.card-form-input:focus {
+  border-color: var(--color-sage);
+  box-shadow: 0 0 0 3px rgba(120, 139, 112, 0.16);
+}
+
+/* Order Summary Right Panel */
+.checkout-mini-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.checkout-mini-item:last-child {
+  border-bottom: none;
+}
+
+.checkout-mini-img {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   PAYMENT SUCCESS RECEIPT VIEW
+   ========================================= */
+.receipt-view {
+  display: none;
+}
+
+.receipt-view.active {
+  display: block;
+  animation: fadeSlideUp 0.45s ease;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.receipt-wrapper {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.receipt-success-banner {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.receipt-check-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5F8D54, #788B70);
+  color: #FFFFFF;
+  font-size: 2.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  box-shadow: 0 12px 28px rgba(120, 139, 112, 0.35);
+}
+
+.receipt-paper {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 32px 30px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.receipt-paid-stamp {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  border: 2.5px solid #4D8B46;
+  color: #4D8B46;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  transform: rotate(8deg);
+  opacity: 0.85;
+}
+
+.receipt-shop-head {
+  text-align: center;
+  padding-bottom: 18px;
+  border-bottom: 2px dashed var(--border-color);
+  margin-bottom: 20px;
+}
+
+.receipt-shop-logo {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 8px;
+  border: 2px solid var(--color-espresso);
+}
+
+.receipt-shop-name {
+  font-family: var(--font-english);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--color-espresso);
+  margin-bottom: 2px;
+}
+
+.receipt-shop-meta {
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+.receipt-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 18px;
+  background: var(--color-ivory);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  font-size: 0.86rem;
+}
+
+.receipt-info-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+}
+
+.receipt-info-val {
+  font-weight: 600;
+  color: var(--color-espresso);
+}
+
+.receipt-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 18px;
+  font-size: 0.9rem;
+}
+
+.receipt-table th {
+  text-align: left;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--text-secondary);
+  padding: 8px 4px;
+  border-bottom: 1.5px solid var(--border-color);
+}
+
+.receipt-table td {
+  padding: 11px 4px;
+  border-bottom: 1px dashed var(--border-color);
+  color: var(--color-espresso);
+}
+
+.receipt-totals {
+  border-top: 2px dashed var(--border-color);
+  padding-top: 14px;
+}
+
+.receipt-total-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.receipt-grand-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1.5px solid var(--color-espresso);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-espresso);
+}
+
+.receipt-footer-thanks {
+  text-align: center;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border-color);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+/* =========================================
+   PRINT STYLES (CLEAN RECEIPT ONLY)
+   ========================================= */
+@media print {
+  .cart-header,
+  .receipt-success-banner,
+  .receipt-actions,
+  #paymentStage {
+    display: none !important;
+  }
+
+  body,
+  .pay-section {
+    background: #FFFFFF !important;
+    padding: 0 !important;
+  }
+
+  .receipt-paper {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 767px) {
+  .pay-methods-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .pay-card-box,
+  .receipt-paper {
+    padding: 20px 16px;
+  }
+
+  .receipt-info-grid {
+    grid-template-columns: 1fr;
+  }
+}

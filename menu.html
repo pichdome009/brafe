@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/nav-footer.css">
   <link rel="stylesheet" href="assets/css/menu.css">
+  <link rel="stylesheet" href="assets/css/profile.css">
 </head>
 
 <body>
@@ -21,6 +22,92 @@
   <!-- Top bar -->
 
   <!-- Main navbar -->
+  <section class="sec-navbar">
+    <nav class="navbar navbar-expand-lg py-3" data-bs-theme="dark">
+      <div class="container">
+        <a class="navbar-brand text-white fs-2 fw-bold d-flex align-items-center gap-2" href="index.html">
+          <span class="brand-logo-box">
+            <img src="assets/images/logo/brafe-logo.jpg" alt="Brafe Logo" class="brand-logo">
+          </span>
+          Brafé
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarLogin"
+          aria-controls="navbarLogin" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarLogin">
+          <ul class="navbar-nav m-auto mb-2 mb-lg-0 fs-5 fw-medium gap-lg-4">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about-us.html">About Us</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Services
+              </a>
+              <ul class="dropdown-menu shadow border-0 rounded-4 p-3 fs-6">
+                <li><a class="dropdown-item rounded-3 py-2 text-white" href="space.html"><i
+                      class="bi bi-lamp-fill me-2"></i>Spaces</a></li>
+                <!-- <li><a class="dropdown-item rounded-3 py-2 text-white" href="index.html#spaces"><i
+                      class="bi bi-people-fill me-2"></i>Group Study Pods</a></li> -->
+                <li><a class="dropdown-item rounded-3 py-2 text-white" href="library.html"><i
+                      class="bi bi-book-half me-2"></i>Library</a></li>
+                <!-- <li><a class="dropdown-item rounded-3 py-2 text-white" href="menu.html"><i
+                      class="bi bi-cup-hot-fill me-2"></i>Café Menu</a></li>
+                <li> -->
+                  <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item rounded-3 py-2 text-white" href="member-passes.html"><i
+                      class="bi bi-postcard-heart-fill me-2"></i>Member Passes</a></li>
+                <!-- <li><a class="dropdown-item rounded-3 py-2 text-white" href="cart.html"><i
+                      class="bi bi-bag-check-fill me-2"></i>My Booking Cart</a></li> -->
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="menu.html">Menu</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-3">
+            <!-- Cart button -->
+            <a href="cart.html" class="cart-btn" title="View Cart">
+              <i class="bi bi-bag-fill"></i>
+              <span class="cart-count" id="cart-count">0</span>
+            </a>
+
+            <!-- Profile dropdown -->
+            <div class="profile-dropdown dropdown">
+              <button class="nav-profile-btn btn text-white dropdown-toggle d-flex align-items-center gap-2 rounded-pill px-3 py-2"
+                type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <div class="profile-avatar-md"></div>
+                <!-- <i class="bi bi-person-circle fs-5"></i> -->
+                <span class="fw-semibold">Mey Yong</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass rounded-4 p-2 mt-2">
+                <li><a class="dropdown-item dropdown-item-custom rounded-3 py-2 text-white" href="profile.html"><i
+                      class="bi bi-person me-2"></i>My Account</a></li>
+                <li><a class="dropdown-item dropdown-item-custom rounded-3 py-2 text-white mt-1" href="profile.html#bookings"><i
+                      class="bi bi-calendar-check me-2"></i>My Bookings</a></li>
+                <li><a class="dropdown-item dropdown-item-custom rounded-3 py-2 text-white mt-1" href="profile.html#books"><i
+                      class="bi bi-bookmark me-2"></i>Saved Books</a></li>
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item dropdown-item-custom rounded-3 py-2 text-danger" href="register.html"><i
+                      class="bi bi-box-arrow-right me-2"></i>Sign Out</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </section>
 
   <!-- Page Header -->
   <header class="menu-header">
@@ -406,6 +493,77 @@
   </section>
 
   <!-- Footer -->
+  <section class="sec-footer" id="contact">
+    <footer class="footer-brafe">
+      <div class="container">
+        <div class="row g-4 mb-5">
+          <div class="col-lg-4 col-md-6">
+            <a href="index.html" class="footer-logo d-inline-flex align-items-center gap-2">
+              <span class="footer-logo-box">
+                <img src="assets/images/logo/brafe-logo.jpg" alt="Brafe Logo" class="footer-logo-img">
+              </span>
+              Brafé <span>| Study Café</span>
+            </a>
+            <p class="mb-4">
+              A calm study café and library sanctuary in Phnom Penh built for focused reading, student projects, and freshly brewed coffee.
+            </p>
+            <div class="d-flex align-items-center">
+              <a href="facebook.html" class="social-icon-btn" title="Facebook — Brafé Study Café" aria-label="Facebook"><i class="bi bi-facebook fs-5"></i></a>
+              <a href="instagram.html" class="social-icon-btn" title="Instagram — @brafe.studycafe" aria-label="Instagram"><i class="bi bi-instagram fs-5"></i></a>
+              <a href="telegram.html" class="social-icon-btn" title="Telegram — @brafe_studycafe" aria-label="Telegram"><i class="bi bi-telegram fs-5"></i></a>
+              <!-- <a href="javascript:void(0)" class="social-icon-btn"><i class="bi bi-youtube fs-5"></i></a> -->
+            </div>
+          </div>
+
+          <div class="col-lg-2 col-md-6">
+            <h5 class="footer-heading">Quick Links</h5>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about-us.html">About Us</a></li>
+              <li><a href="menu.html">Menu</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <h5 class="footer-heading">Popular Spaces</h5>
+            <ul class="footer-links">
+              <li><a href="space.html"><i class="bi bi-chevron-right text-sage fs-7 me-2"></i>Silent Reading Room</a></li>
+              <li><a href="space.html"><i class="bi bi-chevron-right text-sage fs-7 me-2"></i>Spaces</a></li>
+              <li><a href="library.html"><i class="bi bi-chevron-right text-sage fs-7 me-2"></i>Library Book Catalog</a></li>
+              <li><a href="member-passes.html"><i class="bi bi-chevron-right text-sage fs-7 me-2"></i>Member Monthly Pass</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <h5 class="footer-heading">Contact</h5>
+            <ul class="footer-links text-light">
+              <li class="d-flex align-items-start gap-3 mb-3">
+                <i class="bi bi-geo-alt-fill icon-pin mt-1 fs-5"></i>
+                <span>Street 275, BKK2, Phnom Penh, Cambodia</span>
+              </li>
+              <li class="d-flex align-items-center gap-3 mb-3">
+                <i class="bi bi-telephone-fill icon-phone fs-5"></i>
+                <span>+855 (0) 23 555 0142</span>
+              </li>
+              <li class="d-flex align-items-center gap-3">
+                <i class="bi bi-envelope-fill icon-mail fs-5"></i>
+                <span>brafe.cafe.library@gmail.com</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="border-secondary opacity-25">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center py-3">
+          <p class="mb-0 small">
+            &copy; 2026 Brafé (Study Café & Library). All rights reserved. Designed with
+            <i class="bi bi-heart text-danger"></i> for students in Cambodia.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </section>
 
 
   <!-- Scripts -->

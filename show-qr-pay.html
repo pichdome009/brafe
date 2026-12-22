@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout &amp; Payment — Brafé Café</title>
+  <link rel="icon" href="assets/images/logo/brafe-logo.jpg">
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/nav-footer.css">
+  <link rel="stylesheet" href="assets/css/cart.css">
+  <link rel="stylesheet" href="assets/css/show-qr-pay.css">
+  <link rel="stylesheet" href="assets/css/profile.css">
+</head>
+
+<body>
+
+  <!-- Top bar -->
+
+  <!-- Main navbar -->
+  <section class="sec-navbar">
+    <nav class="navbar navbar-expand-lg py-3" data-bs-theme="dark">
+      <div class="container">
+        <a class="navbar-brand text-white fs-2 fw-bold d-flex align-items-center gap-2" href="index.html">
+          <span class="brand-logo-box">
+            <img src="assets/images/logo/brafe-logo.jpg" alt="Brafe Logo" class="brand-logo">
+          </span>
+          Brafé
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarLogin"
+          aria-controls="navbarLogin" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarLogin">
+          <ul class="navbar-nav m-auto mb-2 mb-lg-0 fs-5 fw-medium gap-lg-4">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about-us.html">About Us</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Services
+              </a>
+              <ul class="dropdown-menu shadow border-0 rounded-4 p-3 fs-6">
+                <li><a class="dropdown-item rounded-3 py-2 text-white" href="space.html"><i
+                      class="bi bi-lamp-fill me-2"></i>Spaces</a></li>
+                <!-- <li><a class="dropdown-item rounded-3 py-2 text-white" href="index.html#spaces"><i
+                      class="bi bi-people-fill me-2"></i>Group Study Pods</a></li> -->
+                <li><a class="dropdown-item rounded-3 py-2 text-white" href="library.html"><i
+                      class="bi bi-book-half me-2"></i>Library</a></li>
+                <!-- <li><a class="dropdown-item rounded-3 py-2 text-white" href="menu.html"><i
+                      class="bi bi-cup-hot-fill me-2"></i>Café Menu</a></li>
+                <li> -->
+                  <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item rounded-3 py-2 text-white" href="member-passes.html"><i
+                      class="bi bi-postcard-heart-fill me-2"></i>Member Passes</a></li>
+                <!-- <li><a class="dropdown-item rounded-3 py-2 text-white" href="cart.html"><i
+                      class="bi bi-bag-check-fill me-2"></i>My Booking Cart</a></li> -->
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="menu.html">Menu</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-3">
+            <!-- Cart button -->
+            <a href="cart.html" class="cart-btn" title="View Cart">
+              <i class="bi bi-bag-fill"></i>
+              <span class="cart-count" id="cart-count">0</span>
+            </a>
+
+            <!-- Profile dropdown -->
+            <div class="profile-dropdown dropdown">
+              <button class="nav-profile-btn btn text-white dropdown-toggle d-flex align-items-center gap-2 rounded-pill px-3 py-2"
+                type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <div class="profile-avatar-md"></div>
+                <!-- <i class="bi bi-person-circle fs-5"></i> -->
+                <span class="fw-semibold">Mey Yong</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass rounded-4 p-2 mt-2">
+                <li><a class="dropdown-item dropdown-item-custom rounded-3 py-2 text-white" href="profile.html"><i
+                      class="bi bi-person me-2"></i>My Account</a></li>
+                <li><a class="dropdown-item dropdown-item-custom rounded-3 py-2 text-white mt-1" href="profile.html#bookings"><i
+                      class="bi bi-calendar-check me-2"></i>My Bookings</a></li>
+                <li><a class="dropdown-item dropdown-item-custom rounded-3 py-2 text-white mt-1" href="profile.html#books"><i
+                      class="bi bi-bookmark me-2"></i>Saved Books</a></li>
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item dropdown-item-custom rounded-3 py-2 text-danger" href="register.html"><i
+                      class="bi bi-box-arrow-right me-2"></i>Sign Out</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </section>
+
+  <!-- Page Header -->
+  <header class="cart-header">
+    <div class="container">
+      <div class="cart-breadcrumb">
+        <a href="index.html">Home</a> / <a href="cart.html">Your Cart</a> / <span>Payment</span>
+      </div>
+      <h1 class="section-title mb-1">Checkout &amp; Payment</h1>
+      <p class="section-description mb-0">
+        Complete your Brafé Café booking &amp; order using ACLEDA KHQR or your preferred payment method.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Payment & Receipt Section -->
+  <section class="pay-section">
+    <div class="container">
+
+      <!-- STAGE 1: PAYMENT SELECTION & QR -->
+      <div id="paymentStage">
+        <div class="row g-4 align-items-start">
+
+          <!-- Left Column: Payment Methods -->
+          <div class="col-lg-7">
+            <div class="pay-card-box">
+              <div class="pay-section-head">
+                <h2 class="pay-section-title">
+                  <i class="bi bi-wallet2 text-sage"></i> Select Payment Method
+                </h2>
+                <span class="pay-timer-pill" id="qrTimerPill" title="QR Code Session Timer">
+                  <i class="bi bi-clock-history"></i> <span id="qrCountdown">05:00</span>
+                </span>
+              </div>
+
+              <!-- 5 Payment Method Buttons -->
+              <div class="pay-methods-grid">
+                <button type="button" class="pay-method-btn active" data-method="acleda">
+                  <img src="assets/images/banks/acleda-logo.png" alt="ACLEDA Bank" class="pay-method-logo">
+                  <span>ACLEDA</span>
+                  <small>KHQR Scan</small>
+                </button>
+                <button type="button" class="pay-method-btn" data-method="aba">
+                  <img src="assets/images/banks/aba-logo.png" alt="ABA Bank" class="pay-method-logo">
+                  <span>ABA Bank</span>
+                  <small>ABA KHQR</small>
+                </button>
+                <button type="button" class="pay-method-btn" data-method="wing">
+                  <img src="assets/images/banks/wing-logo.png" alt="Wing Bank" class="pay-method-logo">
+                  <span>Wing Bank</span>
+                  <small>Wing KHQR</small>
+                </button>
+                <button type="button" class="pay-method-btn" data-method="card">
+                  <span class="pay-method-dot dot-card"><i class="bi bi-credit-card-2-front"></i></span>
+                  <span>Card</span>
+                  <small>Visa / Master</small>
+                </button>
+                <button type="button" class="pay-method-btn" data-method="cash">
+                  <span class="pay-method-dot dot-cash"><i class="bi bi-cash-coin"></i></span>
+                  <span>Cash</span>
+                  <small>At Counter</small>
+                </button>
+              </div>
+
+              <!-- UNIFIED BANK KHQR PANEL (ACLEDA / ABA BANK / WING BANK) -->
+              <div class="pay-method-panel active" id="panel-khqr">
+                <div class="khqr-stage">
+                  <!-- Currency Toggle -->
+                  <div class="currency-switch">
+                    <button type="button" class="currency-btn active" id="btnUsd" onclick="setCurrency('USD')">USD ($)</button>
+                    <button type="button" class="currency-btn" id="btnKhr" onclick="setCurrency('KHR')">KHR (៛)</button>
+                  </div>
+
+                  <!-- Authentic Bank KHQR Poster -->
+                  <div class="bank-khqr-poster theme-acleda" id="bankKhqrPoster">
+                    <div class="poster-bg-rings" aria-hidden="true"></div>
+
+                    <!-- Dynamic Bank Header (ACLEDA / ABA / WING) -->
+                    <div class="bank-poster-header" id="bankPosterHeader"></div>
+
+                    <!-- Official White KHQR Card -->
+                    <div class="khqr-white-card">
+                      <div class="khqr-red-top">
+                        <!-- Authentic Geometric KHQR Vector Wordmark -->
+                        <svg class="khqr-svg-wordmark" viewBox="0 0 118 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="KHQR">
+                          <!-- K -->
+                          <path d="M5 4H10.2V12.2L17.4 4H23.6L14.9 13.7L24.2 24H17.8L10.2 15.2V24H5V4Z" fill="#FFFFFF"/>
+                          <!-- H -->
+                          <path d="M29.5 4H34.7V11.6H43.3V4H48.5V24H43.3V16.2H34.7V24H29.5V4Z" fill="#FFFFFF"/>
+                          <!-- Stylized Square Q -->
+                          <path d="M59.5 4H73.5C76.5 4 78.8 6.3 78.8 9.3V18.7C78.8 21.7 76.5 24 73.5 24H61.5C58.5 24 56.2 21.7 56.2 18.7V9.3C56.2 6.3 58.5 4 61.5 4H59.5ZM61.5 8.8V19.2H73.5V8.8H61.5Z" fill="#FFFFFF"/>
+                          <rect x="65" y="11.5" width="5" height="5" rx="1" fill="#FFFFFF"/>
+                          <path d="M73 19.5L80.5 26.2L77.2 27.6L70.5 21.8L73 19.5Z" fill="#FFFFFF"/>
+                          <!-- R -->
+                          <path d="M86 4H99.2C104.2 4 107.4 6.8 107.4 11C107.4 14.3 105.4 16.7 102.2 17.6L108.5 24H102.2L96.6 18.1H91.2V24H86V4ZM91.2 8.5V13.8H98.6C100.8 13.8 102.1 12.7 102.1 11.1C102.1 9.5 100.8 8.5 98.6 8.5H91.2Z" fill="#FFFFFF"/>
+                        </svg>
+                      </div>
+
+                      <div class="khqr-merchant-block">
+                        <div class="khqr-merchant-name">Brafé Café</div>
+                        <div class="khqr-amount-display">
+                          <span id="khqrAmountNum">$8.10</span>
+                          <span class="khqr-amount-currency" id="khqrAmountUnit">USD</span>
+                        </div>
+                      </div>
+
+                      <div class="khqr-qr-wrap">
+                        <div class="khqr-qr-frame">
+                          <canvas id="khqrCanvas" width="444" height="444"></canvas>
+                          <div class="khqr-center-badge" title="KHQR Official">
+                            <div class="khqr-center-badge-inner badge-bakong" id="khqrCenterBadge"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="poster-footer-note" id="posterFooterNote">
+                      Scan to pay with any KHQR-supported<br>Mobile Apps.
+                    </div>
+                  </div>
+
+                  <!-- Bank Account Copy Pill -->
+                  <div class="bank-acct-pill">
+                    <span id="bankAcctLabel">ACLEDA Account:</span>
+                    <code id="bankAcctCode">0001-20-882945-16</code>
+                    <button type="button" class="btn btn-sm p-0 border-0 text-sage fw-bold" onclick="copyActiveAccount()" title="Copy Account Number">
+                      <i class="bi bi-clipboard"></i>
+                    </button>
+                  </div>
+
+                  <!-- KHQR Action Buttons -->
+                  <div class="khqr-actions-row">
+                    <button type="button" class="btn-qr-save" onclick="downloadKhqrPng()">
+                      <i class="bi bi-download"></i> Save QR
+                    </button>
+                    <button type="button" class="btn-qr-verify" id="verifyQrBtn" onclick="confirmActiveBankPayment()">
+                      <i class="bi bi-check2-circle"></i> Confirm Payment
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- METHOD 4: CREDIT / DEBIT CARD -->
+              <div class="pay-method-panel" id="panel-card">
+                <div class="alt-pay-card">
+                  <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h5 class="fw-bold mb-0" style="color:var(--color-espresso);">Credit / Debit Card</h5>
+                    <div class="d-flex gap-2 fs-5 text-secondary">
+                      <i class="bi bi-credit-card-fill"></i>
+                      <i class="bi bi-shield-lock-fill text-sage"></i>
+                    </div>
+                  </div>
+
+                  <form id="cardPayForm">
+                    <div class="mb-3">
+                      <label class="form-label small fw-semibold">Cardholder Name</label>
+                      <input type="text" id="cardHolderInput" class="card-form-input" placeholder="e.g. MEY YONG" required>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label small fw-semibold">Card Number</label>
+                      <input type="text" id="cardNumberInput" class="card-form-input" placeholder="4532 8810 2945 7712" maxlength="19" required>
+                    </div>
+                    <div class="row g-3 mb-4">
+                      <div class="col-6">
+                        <label class="form-label small fw-semibold">Expiry Date</label>
+                        <input type="text" id="cardExpiryInput" class="card-form-input" placeholder="MM/YY" maxlength="5" required>
+                      </div>
+                      <div class="col-6">
+                        <label class="form-label small fw-semibold">CVV</label>
+                        <input type="password" id="cardCvvInput" class="card-form-input" placeholder="123" maxlength="4" required>
+                      </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100" style="border-radius:12px;">
+                      <i class="bi bi-lock-fill me-1"></i> Pay <span id="cardPayBtnAmount">$8.10</span> Now
+                    </button>
+                  </form>
+                </div>
+              </div>
+
+              <!-- METHOD 5: CASH AT COUNTER -->
+              <div class="pay-method-panel" id="panel-cash">
+                <div class="alt-pay-card text-center py-4">
+                  <div class="mb-3" style="font-size:2.6rem; color:var(--color-sage);">
+                    <i class="bi bi-shop-window"></i>
+                  </div>
+                  <h5 class="fw-bold mb-2" style="color:var(--color-espresso);">Pay Cash at Brafé Counter</h5>
+                  <p class="text-secondary small mx-auto mb-4" style="max-width:420px;">
+                    Your study seat and café order will be reserved immediately. Simply show your receipt at our front counter on <strong>Street 275, BKK2, Phnom Penh</strong> and pay <strong id="cashPayAmount">$8.10</strong> upon arrival.
+                  </p>
+                  <button type="button" class="btn btn-primary px-4" style="border-radius:12px;" onclick="completePayment('Cash at Counter (Brafé Café)', true)">
+                    <i class="bi bi-receipt me-1"></i> Confirm Order &amp; Get Receipt
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="mt-3">
+              <a href="cart.html" class="text-sage fw-medium">
+                <i class="bi bi-arrow-left me-1"></i>Back to Cart
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Order Summary -->
+          <div class="col-lg-5">
+            <div class="pay-card-box">
+              <div class="pay-section-head mb-3">
+                <h3 class="pay-section-title" style="font-size:1.25rem;">
+                  <i class="bi bi-bag-check text-sage"></i> Order Summary
+                </h3>
+                <span class="badge bg-light text-dark border" id="summaryOrderNo">#BRF-2026</span>
+              </div>
+
+              <div id="checkoutItemsList" class="mb-3"></div>
+
+              <div class="p-3 rounded-3 mb-3" style="background:var(--color-ivory); font-size:0.85rem;">
+                <div class="d-flex justify-content-between mb-1">
+                  <span class="text-secondary">Customer</span>
+                  <strong id="summaryCustomer">Mey Yong</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-1">
+                  <span class="text-secondary">Note / Desk</span>
+                  <strong id="summaryNote">Counter Pickup</strong>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span class="text-secondary">Promo Code</span>
+                  <span class="text-sage fw-semibold" id="summaryPromo">STUDENT10</span>
+                </div>
+              </div>
+
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="paySubtotal">$0.00</span>
+              </div>
+              <div class="summary-row">
+                <span>Student Discount (10%)</span>
+                <span class="text-sage" id="payDiscount">-$0.00</span>
+              </div>
+              <div class="summary-total">
+                <span>Total to Pay</span>
+                <span id="payTotal">$0.00</span>
+              </div>
+              <div class="text-end small text-secondary mt-1" id="payTotalKhr">≈ 0 ៛ KHR</div>
+
+              <p class="small text-secondary text-center mt-4 mb-0">
+                <i class="bi bi-shield-check text-sage me-1"></i>Encrypted checkout &bull; Instant digital receipt
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- STAGE 2: PAYMENT SUCCESS & OFFICIAL RECEIPT -->
+      <div id="receiptStage" class="receipt-view">
+        <div class="receipt-wrapper">
+
+          <div class="receipt-success-banner">
+            <div class="receipt-check-circle">
+              <i class="bi bi-check-lg"></i>
+            </div>
+            <h2 class="section-title mb-1" id="receiptHeadline">Payment Successful!</h2>
+            <p class="text-secondary mb-0">
+              Thank you for ordering with <strong>Brafé Café</strong>. Here is your official digital receipt.
+            </p>
+          </div>
+
+          <div class="receipt-paper" id="receiptPaper">
+            <div class="receipt-paid-stamp" id="receiptStamp">PAID</div>
+
+            <div class="receipt-shop-head">
+              <img src="assets/images/logo/brafe-logo.jpg" alt="Brafé Logo" class="receipt-shop-logo">
+              <div class="receipt-shop-name">Brafé Café</div>
+              <div class="receipt-shop-meta">
+                Study Café &amp; Library &bull; Street 275, BKK2, Phnom Penh<br>
+                Tel: +855 (0) 23 555 0142 &bull; brafe.cafe.library@gmail.com
+              </div>
+            </div>
+
+            <div class="receipt-info-grid">
+              <div>
+                <div class="receipt-info-label">Receipt No</div>
+                <div class="receipt-info-val" id="recOrderNo">#BRF-2026-0000</div>
+              </div>
+              <div>
+                <div class="receipt-info-label">Date &amp; Time</div>
+                <div class="receipt-info-val" id="recDateTime">--</div>
+              </div>
+              <div>
+                <div class="receipt-info-label">Customer</div>
+                <div class="receipt-info-val" id="recCustomer">Mey Yong</div>
+              </div>
+              <div>
+                <div class="receipt-info-label">Table / Pickup Note</div>
+                <div class="receipt-info-val" id="recNote">Desk #12</div>
+              </div>
+              <div>
+                <div class="receipt-info-label">Payment Method</div>
+                <div class="receipt-info-val" id="recMethod">ACLEDA KHQR (Brafé Café)</div>
+              </div>
+              <div>
+                <div class="receipt-info-label">Transaction ID</div>
+                <div class="receipt-info-val" id="recTxnId" style="font-family:Consolas, monospace;">TXN-000000</div>
+              </div>
+            </div>
+
+            <table class="receipt-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th style="text-align:center;">Qty</th>
+                  <th style="text-align:right;">Price</th>
+                  <th style="text-align:right;">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="recItemsBody"></tbody>
+            </table>
+
+            <div class="receipt-totals">
+              <div class="receipt-total-row">
+                <span>Subtotal</span>
+                <span id="recSubtotal">$0.00</span>
+              </div>
+              <div class="receipt-total-row">
+                <span>Student Discount (10%)</span>
+                <span class="text-sage" id="recDiscount">-$0.00</span>
+              </div>
+              <div class="receipt-grand-total">
+                <span>Total Paid</span>
+                <div class="text-end">
+                  <div id="recTotalUsd">$0.00</div>
+                  <div style="font-size:0.82rem; font-weight:600; color:var(--text-secondary);" id="recTotalKhr">0 ៛ KHR</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="receipt-footer-thanks">
+              <strong>Thank you for studying &amp; sipping with Brafé Café! ☕📚</strong><br>
+              Please show this receipt to our barista or front desk if needed.
+            </div>
+          </div>
+
+          <!-- Receipt Actions -->
+          <div class="receipt-actions">
+            <button type="button" class="btn btn-outline-dark px-4" style="border-radius:12px;" onclick="window.print()">
+              <i class="bi bi-printer me-1"></i> Print Receipt
+            </button>
+            <button type="button" class="btn btn-sage px-4" style="border-radius:12px;" onclick="downloadReceiptPng()">
+              <i class="bi bi-download me-1"></i> Download Receipt PNG
+            </button>
+            <a href="index.html" class="btn btn-primary px-4" style="border-radius:12px;">
+              <i class="bi bi-house-door me-1"></i> Back to Home
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <section class="sec-footer mt-5" id="contact">
+    <footer class="footer-brafe">
+      <div class="container">
+        <div class="row g-4 mb-5">
+          <div class="col-lg-4 col-md-6">
+            <a href="index.html" class="footer-logo d-inline-flex align-items-center gap-2">
+              <span class="footer-logo-box">
+                <img src="assets/images/logo/brafe-logo.jpg" alt="Brafe Logo" class="footer-logo-img">
+              </span>
+              Brafé <span>| Study Café</span>
+            </a>
+            <p class="mb-4">
+              A calm study café and library sanctuary in Phnom Penh built for focused reading, student projects, and freshly brewed coffee.
+            </p>
+            <div class="d-flex align-items-center">
+              <a href="facebook.html" class="social-icon-btn" title="Facebook — Brafé Study Café" aria-label="Facebook"><i class="bi bi-facebook fs-5"></i></a>
+              <a href="instagram.html" class="social-icon-btn" title="Instagram — @brafe.studycafe" aria-label="Instagram"><i class="bi bi-instagram fs-5"></i></a>
+              <a href="telegram.html" class="social-icon-btn" title="Telegram — @brafe_studycafe" aria-label="Telegram"><i class="bi bi-telegram fs-5"></i></a>
+              <!-- <a href="javascript:void(0)" class="social-icon-btn"><i class="bi bi-youtube fs-5"></i></a> -->
+            </div>
+          </div>
+
+          <div class="col-lg-2 col-md-6">
+            <h5 class="footer-heading">Quick Links</h5>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about-us.html">About Us</a></li>
+              <li><a href="menu.html">Menu</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <h5 class="footer-heading">Popular Spaces</h5>
+            <ul class="footer-links">
+              <li><a href="space.html"><i class="bi bi-chevron-right text-sage fs-7 me-2"></i>Silent Reading Room</a></li>
+              <li><a href="space.html"><i class="bi bi-chevron-right text-sage fs-7 me-2"></i>Spaces</a></li>
+              <li><a href="library.html"><i class="bi bi-chevron-right text-sage fs-7 me-2"></i>Library Book Catalog</a></li>
+              <li><a href="member-passes.html"><i class="bi bi-chevron-right text-sage fs-7 me-2"></i>Member Monthly Pass</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <h5 class="footer-heading">Contact</h5>
+            <ul class="footer-links text-light">
+              <li class="d-flex align-items-start gap-3 mb-3">
+                <i class="bi bi-geo-alt-fill icon-pin mt-1 fs-5"></i>
+                <span>Street 275, BKK2, Phnom Penh, Cambodia</span>
+              </li>
+              <li class="d-flex align-items-center gap-3 mb-3">
+                <i class="bi bi-telephone-fill icon-phone fs-5"></i>
+                <span>+855 (0) 23 555 0142</span>
+              </li>
+              <li class="d-flex align-items-center gap-3">
+                <i class="bi bi-envelope-fill icon-mail fs-5"></i>
+                <span>brafe.cafe.library@gmail.com</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="border-secondary opacity-25">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center py-3">
+          <p class="mb-0 small">
+            &copy; 2026 Brafé (Study Café & Library). All rights reserved. Designed with
+            <i class="bi bi-heart text-danger"></i> for students in Cambodia.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- Scripts -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="assets/js/global_cart.js"></script>
+  <script>
+    (function () {
+      const KHR_RATE = 4100;
+      let currentCurrency = 'USD';
+      let activeBank = 'acleda';
+      let currentOrder = null;
+      let completedReceipt = null;
+      let timerSeconds = 300;
+
+      const BAKONG_STAR_SVG = `
+        <svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 4L21.5 10.5L28 7.8L25.5 14.5L32 18L25.5 21.5L28 28.2L21.5 25.5L18 32L14.5 25.5L8 28.2L10.5 21.5L4 18L10.5 14.5L8 7.8L14.5 10.5L18 4Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M14.5 14.5H21.5V21.5H14.5V14.5Z" stroke="#FFFFFF" stroke-width="1.8"/>
+          <circle cx="18" cy="18" r="2" fill="#FFFFFF"/>
+        </svg>
+      `;
+
+      const BANK_THEMES = {
+        acleda: {
+          name: 'ACLEDA Bank KHQR (Brafé Café)',
+          shortName: 'ACLEDA BANK',
+          logoSrc: 'assets/images/banks/acleda-logo.png',
+          themeClass: 'theme-acleda',
+          acctLabel: 'ACLEDA Account:',
+          acctDisplay: '0001-20-882945-16',
+          acctRaw: '00012088294516',
+          bgStops: ['#143A6B', '#0B2345'],
+          footerText: 'Scan to pay with any KHQR-supported<br>Mobile Apps.',
+          footerPlain: 'Scan to pay with any KHQR-supported Mobile Apps.',
+          footerColor: '#FFFFFF',
+          badgeClass: 'badge-bakong',
+          headerHtml: `
+            <img src="assets/images/banks/acleda-logo.png" alt="ACLEDA Bank" class="poster-logo-acleda">
+          `
+        },
+        aba: {
+          name: 'ABA Bank KHQR (Brafé Café)',
+          shortName: "ABA' BANK",
+          logoSrc: 'assets/images/banks/aba-logo.png',
+          themeClass: 'theme-aba',
+          acctLabel: 'ABA Account:',
+          acctDisplay: '001 882 945',
+          acctRaw: '001882945',
+          bgStops: ['#005A78', '#003549'],
+          footerText: 'Scan with ABA Mobile or any KHQR<br>supported Banking Apps.',
+          footerPlain: 'Scan with ABA Mobile or any KHQR-supported Banking Apps.',
+          footerColor: '#FFFFFF',
+          badgeClass: 'badge-aba',
+          headerHtml: `
+            <div class="poster-logo-aba-wrap">
+              <img src="assets/images/banks/aba-logo.png" alt="ABA Bank" class="poster-logo-aba">
+              <span class="aba-sub-label">BANK</span>
+            </div>
+          `
+        },
+        wing: {
+          name: 'Wing Bank KHQR (Brafé Café)',
+          shortName: 'WING BANK',
+          logoSrc: 'assets/images/banks/wing-logo.png',
+          themeClass: 'theme-wing',
+          acctLabel: 'Wing Account:',
+          acctDisplay: '012 555 142',
+          acctRaw: '012555142',
+          bgStops: ['#8EC600', '#0077D8'],
+          footerText: 'Scan with Wing Bank App or any KHQR<br>supported Mobile Apps.',
+          footerPlain: 'Scan with Wing Bank App or any KHQR-supported Mobile Apps.',
+          footerColor: '#FFFFFF',
+          badgeClass: 'badge-wing',
+          headerHtml: `
+            <div class="poster-logo-wing-wrap">
+              <img src="assets/images/banks/wing-logo.png" alt="Wing Bank" class="poster-logo-wing">
+              <span class="poster-wing-title">Wing Bank</span>
+            </div>
+          `
+        }
+      };
+
+      // Fallback demo order if opened directly without going through cart.html
+      function getFallbackOrder() {
+        const user = typeof getUser === 'function' ? getUser() : null;
+        const items = [
+          {
+            title: 'Silent Reading Room (Hourly)',
+            note: 'Quiet Zone • Desk #12 • Today 2:00 PM',
+            unitText: '$2.00 / hr',
+            price: 2.00,
+            qty: 2,
+            img: 'assets/images/PICH-UDOM/brafe-silent-reading-room.jpg'
+          },
+          {
+            title: 'Iced Brafé Latte',
+            note: 'Less ice • Fresh milk',
+            unitText: '$2.75',
+            price: 2.75,
+            qty: 1,
+            img: 'assets/images/PICH-UDOM/Iced_latte.jpg'
+          },
+          {
+            title: 'Butter Croissant',
+            note: 'Warmed up • Served at table',
+            unitText: '$2.25',
+            price: 2.25,
+            qty: 1,
+            img: 'assets/images/PICH-UDOM/Butter_croissant.jpg'
+          }
+        ];
+        const subtotal = 9.00;
+        const discount = 0.90;
+        return {
+          orderNo: 'BRF-2026-' + Math.floor(1000 + Math.random() * 9000),
+          createdAt: new Date().toISOString(),
+          customerName: user && user.name ? user.name : 'Mey Yong',
+          customerEmail: user && user.email ? user.email : 'mey.yong@rupp.edu.kh',
+          tableNote: 'Desk #12 • Quiet Zone',
+          promoCode: 'STUDENT10',
+          items: items,
+          subtotal: subtotal,
+          discount: discount,
+          total: subtotal - discount
+        };
+      }
+
+      function loadPendingOrder() {
+        try {
+          const saved = localStorage.getItem('brafe_pending_order');
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.items && parsed.items.length > 0) {
+              return parsed;
+            }
+          }
+        } catch (err) {}
+        return getFallbackOrder();
+      }
+
+      function formatKhr(usd) {
+        return Math.round(usd * KHR_RATE).toLocaleString('en-US');
+      }
+
+      function renderOrderSummary() {
+        document.getElementById('summaryOrderNo').textContent = '#' + currentOrder.orderNo;
+        document.getElementById('summaryCustomer').textContent = currentOrder.customerName;
+        document.getElementById('summaryNote').textContent = currentOrder.tableNote;
+        document.getElementById('summaryPromo').textContent = currentOrder.promoCode;
+
+        const listEl = document.getElementById('checkoutItemsList');
+        listEl.innerHTML = currentOrder.items.map(item => {
+          const lineTotal = (item.price * item.qty).toFixed(2);
+          return `
+            <div class="checkout-mini-item">
+              <div class="d-flex align-items-center gap-3">
+                <img src="${item.img || 'assets/images/logo/brafe-logo.jpg'}" alt="${escapeHtml(item.title)}" class="checkout-mini-img">
+                <div>
+                  <div class="fw-semibold" style="font-size:0.92rem; color:var(--color-espresso);">${escapeHtml(item.title)}</div>
+                  <div class="small text-secondary">${escapeHtml(item.note || '')} &times; ${item.qty}</div>
+                </div>
+              </div>
+              <div class="fw-bold" style="color:var(--color-espresso);">$${lineTotal}</div>
+            </div>
+          `;
+        }).join('');
+
+        const totalUsd = '$' + currentOrder.total.toFixed(2);
+        const totalKhr = formatKhr(currentOrder.total);
+
+        document.getElementById('paySubtotal').textContent = '$' + currentOrder.subtotal.toFixed(2);
+        document.getElementById('payDiscount').textContent = '-$' + currentOrder.discount.toFixed(2);
+        document.getElementById('payTotal').textContent = totalUsd;
+        document.getElementById('payTotalKhr').textContent = '≈ ' + totalKhr + ' ៛ KHR';
+
+        document.getElementById('cardPayBtnAmount').textContent = totalUsd;
+        document.getElementById('cashPayAmount').textContent = totalUsd;
+
+        renderBankPoster();
+      }
+
+      window.setCurrency = function (curr) {
+        currentCurrency = curr;
+        document.getElementById('btnUsd').classList.toggle('active', curr === 'USD');
+        document.getElementById('btnKhr').classList.toggle('active', curr === 'KHR');
+        renderBankPoster();
+      };
+
+      function renderBankPoster() {
+        const bank = BANK_THEMES[activeBank] || BANK_THEMES.acleda;
+        const poster = document.getElementById('bankKhqrPoster');
+        poster.classList.remove('theme-acleda', 'theme-aba', 'theme-wing');
+        poster.classList.add(bank.themeClass);
+
+        document.getElementById('bankPosterHeader').innerHTML = bank.headerHtml;
+        document.getElementById('posterFooterNote').innerHTML = bank.footerText;
+        document.getElementById('bankAcctLabel').textContent = bank.acctLabel;
+        document.getElementById('bankAcctCode').textContent = bank.acctDisplay;
+
+        // Currency amount formatting
+        const amtEl = document.getElementById('khqrAmountNum');
+        const unitEl = document.getElementById('khqrAmountUnit');
+        if (currentCurrency === 'USD') {
+          amtEl.textContent = '$' + currentOrder.total.toFixed(2);
+          unitEl.textContent = 'USD';
+        } else {
+          amtEl.textContent = formatKhr(currentOrder.total);
+          unitEl.textContent = '៛';
+        }
+
+        // Center badge (Bakong star for ACLEDA, currency emblem for ABA & Wing)
+        const badgeEl = document.getElementById('khqrCenterBadge');
+        badgeEl.className = 'khqr-center-badge-inner ' + bank.badgeClass;
+        if (activeBank === 'acleda') {
+          badgeEl.innerHTML = BAKONG_STAR_SVG;
+        } else {
+          badgeEl.textContent = currentCurrency === 'USD' ? '$' : '៛';
+        }
+
+        drawKhqrMatrix();
+      }
+
+      // Draw Ultra-Crisp High-Density 33x33 QR Matrix (2x Retina Resolution)
+      function drawKhqrMatrix() {
+        const canvas = document.getElementById('khqrCanvas');
+        const ctx = canvas.getContext('2d');
+        const size = 444;
+        const modules = 33;
+        const cell = Math.floor(size / modules);
+        const offset = Math.floor((size - cell * modules) / 2);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, size, size);
+
+        // Seed from bank + order + currency so each bank QR is authentic and distinct
+        const seedStr = activeBank.toUpperCase() + '|BRAFE-CAFE|' + currentOrder.orderNo + '|' + currentOrder.total.toFixed(2) + '|' + currentCurrency;
+        let seed = 0;
+        for (let i = 0; i < seedStr.length; i++) {
+          seed = ((seed << 5) - seed + seedStr.charCodeAt(i)) | 0;
+        }
+        function nextRand() {
+          seed = (seed * 1664525 + 1013904223) | 0;
+          return ((seed >>> 0) / 4294967295);
+        }
+
+        function drawFinder(r0, c0) {
+          for (let r = 0; r < 7; r++) {
+            for (let c = 0; c < 7; c++) {
+              const border = r === 0 || r === 6 || c === 0 || c === 6;
+              const inner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              ctx.fillStyle = (border || inner) ? '#0B0F17' : '#FFFFFF';
+              ctx.fillRect(offset + (c0 + c) * cell, offset + (r0 + r) * cell, cell, cell);
+            }
+          }
+        }
+
+        function isReserved(r, c) {
+          const tl = r < 8 && c < 8;
+          const tr = r < 8 && c >= modules - 8;
+          const bl = r >= modules - 8 && c < 8;
+          const center = r >= 13 && r <= 19 && c >= 13 && c <= 19;
+          const align = r >= modules - 9 && r <= modules - 5 && c >= modules - 9 && c <= modules - 5;
+          return tl || tr || bl || center || align;
+        }
+
+        ctx.fillStyle = '#0B0F17';
+        for (let r = 0; r < modules; r++) {
+          for (let c = 0; c < modules; c++) {
+            if (isReserved(r, c)) continue;
+            if (r === 6 || c === 6) {
+              if ((r + c) % 2 === 0) {
+                ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
+              }
+              continue;
+            }
+            if (nextRand() > 0.48) {
+              ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
+            }
+          }
+        }
+
+        // 3 Corner Finder Squares
+        drawFinder(0, 0);
+        drawFinder(0, modules - 7);
+        drawFinder(modules - 7, 0);
+
+        // Alignment Pattern
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 5; c++) {
+            const on = r === 0 || r === 4 || c === 0 || c === 4 || (r === 2 && c === 2);
+            ctx.fillStyle = on ? '#0B0F17' : '#FFFFFF';
+            ctx.fillRect(offset + (modules - 9 + c) * cell, offset + (modules - 9 + r) * cell, cell, cell);
+          }
+        }
+      }
+
+      // Payment Method Tabs Switching
+      document.querySelectorAll('.pay-method-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.pay-method-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.pay-method-panel').forEach(p => p.classList.remove('active'));
+          this.classList.add('active');
+
+          const method = this.getAttribute('data-method');
+          if (method === 'acleda' || method === 'aba' || method === 'wing') {
+            activeBank = method;
+            document.getElementById('panel-khqr').classList.add('active');
+            renderBankPoster();
+          } else {
+            document.getElementById('panel-' + method).classList.add('active');
+          }
+        });
+      });
+
+      window.copyActiveAccount = function () {
+        const bank = BANK_THEMES[activeBank] || BANK_THEMES.acleda;
+        copyText(bank.acctRaw, bank.shortName + ' Account');
+      };
+
+      window.confirmActiveBankPayment = function () {
+        const bank = BANK_THEMES[activeBank] || BANK_THEMES.acleda;
+        completePayment(bank.name, false);
+      };
+
+      // Format Card Inputs
+      const cardNumInput = document.getElementById('cardNumberInput');
+      if (cardNumInput) {
+        cardNumInput.addEventListener('input', function () {
+          let v = this.value.replace(/\D/g, '').substring(0, 16);
+          this.value = v.replace(/(\d{4})(?=\d)/g, '$1 ');
+        });
+      }
+      const cardExpInput = document.getElementById('cardExpiryInput');
+      if (cardExpInput) {
+        cardExpInput.addEventListener('input', function () {
+          let v = this.value.replace(/\D/g, '').substring(0, 4);
+          if (v.length >= 3) v = v.substring(0, 2) + '/' + v.substring(2);
+          this.value = v;
+        });
+      }
+
+      document.getElementById('cardPayForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const rawNum = cardNumInput.value.replace(/\s/g, '');
+        if (rawNum.length < 12) {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Invalid Card Number',
+            text: 'Please enter a valid card number.',
+            confirmButtonColor: '#352820'
+          });
+          return;
+        }
+        const last4 = rawNum.slice(-4);
+        completePayment('Card ending •••• ' + last4);
+      });
+
+      window.copyText = function (txt, label) {
+        if (navigator.clipboard) navigator.clipboard.writeText(txt);
+        Swal.fire({
+          toast: true,
+          position: 'top-end',
+          icon: 'success',
+          title: 'Copied ' + label,
+          showConfirmButton: false,
+          timer: 1600
+        });
+      };
+
+      // Download Active Bank KHQR Poster PNG (ACLEDA / ABA / WING)
+      window.downloadKhqrPng = function () {
+        const bank = BANK_THEMES[activeBank] || BANK_THEMES.acleda;
+        const c = document.createElement('canvas');
+        c.width = 720;
+        c.height = 1040;
+        const ctx = c.getContext('2d');
+
+        // Brand Poster Background
+        const grad = ctx.createLinearGradient(0, 0, 720, 1040);
+        grad.addColorStop(0, bank.bgStops[0]);
+        grad.addColorStop(1, bank.bgStops[1]);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 720, 1040);
+
+        // Bank Header Text
+        ctx.fillStyle = activeBank === 'wing' ? '#0E365C' : '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 44px sans-serif';
+        ctx.fillText(bank.shortName, 360, 96);
+
+        // White Card
+        roundRect(ctx, 70, 145, 580, 760, 32);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+
+        // Red KHQR Banner + Diagonal Cut
+        ctx.save();
+        roundRect(ctx, 70, 145, 580, 96, 32);
+        ctx.clip();
+        ctx.fillStyle = '#E1232E';
+        ctx.fillRect(70, 145, 580, 96);
+        ctx.restore();
+        ctx.fillStyle = '#E1232E';
+        ctx.fillRect(70, 200, 580, 42);
+        ctx.beginPath();
+        ctx.moveTo(650, 242);
+        ctx.lineTo(650, 282);
+        ctx.lineTo(610, 242);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 40px sans-serif';
+        ctx.fillText('KHQR', 360, 210);
+
+        // Merchant & Amount
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#1E242B';
+        ctx.font = '700 30px sans-serif';
+        ctx.fillText('BRAFÉ CAFÉ', 120, 305);
+
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 52px sans-serif';
+        const amtText = currentCurrency === 'USD'
+          ? '$' + currentOrder.total.toFixed(2) + ' USD'
+          : formatKhr(currentOrder.total) + ' ៛';
+        ctx.fillText(amtText, 120, 368);
+
+        // Dashed line
+        ctx.strokeStyle = '#D6D9DF';
+        ctx.setLineDash([10, 8]);
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(95, 405);
+        ctx.lineTo(625, 405);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Draw QR Canvas centered
+        const qrCanvas = document.getElementById('khqrCanvas');
+        ctx.drawImage(qrCanvas, 160, 445, 400, 400);
+
+        // Center Bank Badge
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(360, 645, 42, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = activeBank === 'acleda' ? '#D92027' : (activeBank === 'aba' ? '#0B1220' : '#005CA9');
+        ctx.beginPath();
+        ctx.arc(360, 645, 34, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = activeBank === 'wing' ? '#A4D233' : '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 34px sans-serif';
+        ctx.fillText(activeBank === 'acleda' ? '✦' : (currentCurrency === 'USD' ? '$' : '៛'), 360, 657);
+
+        // Bottom Caption
+        ctx.fillStyle = bank.footerColor;
+        ctx.font = '600 22px sans-serif';
+        ctx.fillText(bank.footerPlain, 360, 965);
+
+        const a = document.createElement('a');
+        a.download = 'Brafe-Cafe-' + activeBank.toUpperCase() + '-KHQR-' + currentOrder.orderNo + '.png';
+        a.href = c.toDataURL('image/png');
+        a.click();
+      };
+
+      // Complete Payment -> Show Official Receipt
+      window.completePayment = function (methodLabel, isCash) {
+        Swal.fire({
+          title: isCash ? 'Confirming Reservation...' : 'Verifying Payment...',
+          text: isCash ? 'Generating your Brafé Café counter receipt' : 'Connecting to Brafé Café payment gateway',
+          allowOutsideClick: false,
+          didOpen: () => {
+            Swal.showLoading();
+          }
+        });
+
+        setTimeout(() => {
+          Swal.close();
+
+          const now = new Date();
+          const txnId = 'TXN-' + now.getFullYear() + Math.floor(100000 + Math.random() * 900000);
+          completedReceipt = {
+            orderNo: currentOrder.orderNo,
+            dateTime: now.toLocaleString('en-US', {
+              year: 'numeric',
+              month: 'short',
+              day: '2-digit',
+              hour: '2-digit',
+              minute: '2-digit'
+            }),
+            customerName: currentOrder.customerName,
+            tableNote: currentOrder.tableNote,
+            method: methodLabel,
+            isCash: !!isCash,
+            txnId: txnId,
+            items: currentOrder.items,
+            subtotal: currentOrder.subtotal,
+            discount: currentOrder.discount,
+            total: currentOrder.total
+          };
+
+          // Save into order history & clear active cart
+          try {
+            const history = JSON.parse(localStorage.getItem('brafe_order_history') || '[]');
+            history.unshift(completedReceipt);
+            localStorage.setItem('brafe_order_history', JSON.stringify(history));
+            localStorage.removeItem('brafe_pending_order');
+            if (typeof saveCart === 'function') {
+              saveCart([]);
+            } else {
+              localStorage.setItem('brafe_cart', JSON.stringify([]));
+            }
+          } catch (err) {}
+
+          renderReceipt(completedReceipt);
+        }, 1050);
+      };
+
+      function renderReceipt(rec) {
+        document.getElementById('paymentStage').style.display = 'none';
+        const stage = document.getElementById('receiptStage');
+        stage.classList.add('active');
+
+        document.getElementById('receiptHeadline').textContent = rec.isCash
+          ? 'Order Reserved Successfully!'
+          : 'Payment Successful!';
+        document.getElementById('receiptStamp').textContent = rec.isCash ? 'PAY AT COUNTER' : 'PAID';
+
+        document.getElementById('recOrderNo').textContent = '#' + rec.orderNo;
+        document.getElementById('recDateTime').textContent = rec.dateTime;
+        document.getElementById('recCustomer').textContent = rec.customerName;
+        document.getElementById('recNote').textContent = rec.tableNote;
+        document.getElementById('recMethod').textContent = rec.method;
+        document.getElementById('recTxnId').textContent = rec.txnId;
+
+        const tbody = document.getElementById('recItemsBody');
+        tbody.innerHTML = rec.items.map(item => `
+          <tr>
+            <td>
+              <div class="fw-semibold">${escapeHtml(item.title)}</div>
+              <div style="font-size:0.76rem; color:var(--text-secondary);">${escapeHtml(item.note || '')}</div>
+            </td>
+            <td style="text-align:center;">${item.qty}</td>
+            <td style="text-align:right;">$${item.price.toFixed(2)}</td>
+            <td style="text-align:right; font-weight:600;">$${(item.price * item.qty).toFixed(2)}</td>
+          </tr>
+        `).join('');
+
+        document.getElementById('recSubtotal').textContent = '$' + rec.subtotal.toFixed(2);
+        document.getElementById('recDiscount').textContent = '-$' + rec.discount.toFixed(2);
+        document.getElementById('recTotalUsd').textContent = '$' + rec.total.toFixed(2);
+        document.getElementById('recTotalKhr').textContent = formatKhr(rec.total) + ' ៛ KHR';
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Download Receipt as PNG
+      window.downloadReceiptPng = function () {
+        if (!completedReceipt) return;
+        const r = completedReceipt;
+        const rowH = 44;
+        const canvasH = 560 + r.items.length * rowH;
+        const c = document.createElement('canvas');
+        c.width = 760;
+        c.height = canvasH;
+        const ctx = c.getContext('2d');
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        // Top Accent Bar
+        ctx.fillStyle = '#352820';
+        ctx.fillRect(0, 0, c.width, 14);
+
+        // Header
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#352820';
+        ctx.font = 'bold 38px Georgia, serif';
+        ctx.fillText('Brafé Café', 380, 74);
+        ctx.fillStyle = '#766B60';
+        ctx.font = '500 18px sans-serif';
+        ctx.fillText('Study Café & Library • Street 275, BKK2, Phnom Penh', 380, 104);
+        ctx.fillText('OFFICIAL PAYMENT RECEIPT (' + (r.isCash ? 'PAY AT COUNTER' : 'PAID') + ')', 380, 134);
+
+        // Meta Box
+        ctx.fillStyle = '#F8F6F1';
+        roundRect(ctx, 48, 160, 664, 124, 14);
+        ctx.fill();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#352820';
+        ctx.font = '600 18px sans-serif';
+        ctx.fillText('Receipt No: #' + r.orderNo, 72, 196);
+        ctx.fillText('Customer: ' + r.customerName, 72, 228);
+        ctx.fillText('Payment: ' + r.method, 72, 260);
+
+        ctx.textAlign = 'right';
+        ctx.fillText('Date: ' + r.dateTime, 688, 196);
+        ctx.fillText('Note: ' + r.tableNote, 688, 228);
+        ctx.fillText('Ref: ' + r.txnId, 688, 260);
+
+        // Items Table Header
+        let y = 328;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#766B60';
+        ctx.font = 'bold 16px sans-serif';
+        ctx.fillText('ITEM', 56, y);
+        ctx.textAlign = 'center';
+        ctx.fillText('QTY', 480, y);
+        ctx.textAlign = 'right';
+        ctx.fillText('AMOUNT', 704, y);
+
+        ctx.strokeStyle = '#E5DED2';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(48, y + 12);
+        ctx.lineTo(712, y + 12);
+        ctx.stroke();
+
+        y += 42;
+        ctx.fillStyle = '#352820';
+        ctx.font = '500 19px sans-serif';
+        r.items.forEach(item => {
+          ctx.textAlign = 'left';
+          ctx.fillText(item.title, 56, y);
+          ctx.textAlign = 'center';
+          ctx.fillText(String(item.qty), 480, y);
+          ctx.textAlign = 'right';
+          ctx.fillText('$' + (item.price * item.qty).toFixed(2), 704, y);
+          y += rowH;
+        });
+
+        // Totals
+        ctx.strokeStyle = '#352820';
+        ctx.beginPath();
+        ctx.moveTo(48, y);
+        ctx.lineTo(712, y);
+        ctx.stroke();
+
+        y += 36;
+        ctx.font = '500 19px sans-serif';
+        ctx.fillStyle = '#766B60';
+        ctx.textAlign = 'left';
+        ctx.fillText('Subtotal', 56, y);
+        ctx.textAlign = 'right';
+        ctx.fillText('$' + r.subtotal.toFixed(2), 704, y);
+
+        y += 30;
+        ctx.fillText('Student Discount (10%)', 56, y);
+        ctx.fillStyle = '#788B70';
+        ctx.fillText('-$' + r.discount.toFixed(2), 704, y);
+
+        y += 42;
+        ctx.fillStyle = '#352820';
+        ctx.font = 'bold 28px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('TOTAL PAID', 56, y);
+        ctx.textAlign = 'right';
+        ctx.fillText('$' + r.total.toFixed(2) + ' (' + formatKhr(r.total) + ' ៛)', 704, y);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#766B60';
+        ctx.font = '500 17px sans-serif';
+        ctx.fillText('Thank you for studying & sipping with Brafé Café!', 380, canvasH - 36);
+
+        const a = document.createElement('a');
+        a.download = 'Brafe-Receipt-' + r.orderNo + '.png';
+        a.href = c.toDataURL('image/png');
+        a.click();
+      };
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      // Countdown Timer for QR
+      setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('qrCountdown').textContent = m + ':' + s;
+        }
+      }, 1000);
+
+      // Init
+      currentOrder = loadPendingOrder();
+      renderOrderSummary();
+    })();
+  </script>
+</body>
+
+</html>
