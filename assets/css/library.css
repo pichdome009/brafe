@@ -35,11 +35,12 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 9px;
+  margin-bottom: -30px;
 }
 
 #Library .second a {
+  margin-top:15px;
   background-color: var(--card-bg);
   color: var(--espresso);
   border: 1px solid var(--border-light);
