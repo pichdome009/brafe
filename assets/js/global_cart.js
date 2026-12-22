@@ -296,7 +296,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var loginInput = loginForm.querySelector('input[type="text"]').value;
 
       localStorage.setItem("brafe_user", JSON.stringify({
-        name: "Sokha Chan",
+        name: "Mey Yong",
         email: loginInput
       }));
 
@@ -447,6 +447,119 @@ document.addEventListener("DOMContentLoaded", function () {
 // ===============================
 
 // page: contact
+// BRAFE CONTACT MESSAGE FORM
+const contactMessageForm = document.getElementById("profile-form-message");
+if (contactMessageForm) {
+  function escapeContactHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (c) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[c];
+    });
+  }
+
+  const statusAlertEl = document.getElementById("contact-status-alert");
+  contactMessageForm.addEventListener("input", function () {
+    if (statusAlertEl && statusAlertEl.style.display !== "none") {
+      statusAlertEl.style.display = "none";
+    }
+  });
+
+  contactMessageForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const nameEl = document.getElementById("contact-name");
+    const emailEl = document.getElementById("contact-email");
+    const phoneEl = document.getElementById("contact-phone");
+    const subjectEl = document.getElementById("contact-subject");
+    const messageEl = document.getElementById("message");
+
+    const fullName = nameEl ? nameEl.value.trim() : "";
+    const email = emailEl ? emailEl.value.trim() : "";
+    const phone = phoneEl ? phoneEl.value.trim() : "";
+    const subject = subjectEl ? subjectEl.value : "General Inquiry";
+    const message = messageEl ? messageEl.value.trim() : "";
+
+    if (!fullName || !email || !phone || !message) {
+      if (typeof Swal !== "undefined") {
+        Swal.fire({
+          icon: "warning",
+          title: "Missing Information",
+          text: "Please complete your Full Name, Email, Phone Number, and Message before sending.",
+          confirmButtonColor: "#352820"
+        });
+      }
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      if (typeof Swal !== "undefined") {
+        Swal.fire({
+          icon: "warning",
+          title: "Invalid Email",
+          text: "Please enter a valid email address.",
+          confirmButtonColor: "#352820"
+        });
+      }
+      return;
+    }
+
+    const refId = "MSG-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000);
+    const savedMsg = {
+      refId: refId,
+      fullName: fullName,
+      email: email,
+      phone: phone,
+      subject: subject,
+      message: message,
+      sentAt: new Date().toLocaleString()
+    };
+
+    try {
+      const history = JSON.parse(localStorage.getItem("brafe_contact_messages") || "[]");
+      history.unshift(savedMsg);
+      localStorage.setItem("brafe_contact_messages", JSON.stringify(history));
+    } catch (err) {}
+
+    if (typeof Swal !== "undefined") {
+      Swal.fire({
+        icon: "success",
+        iconColor: "#788B70",
+        title: "Message Sent Successfully!",
+        html:
+          '<div style="text-align:left; background:#F8F6F1; border:1px solid #E5DED2; border-radius:12px; padding:14px 16px; font-size:0.9rem; line-height:1.65; color:#352820;">' +
+          '<div><strong>Ref ID:</strong> <code>' + escapeContactHtml(refId) + '</code></div>' +
+          '<div><strong>Name:</strong> ' + escapeContactHtml(fullName) + '</div>' +
+          '<div><strong>Email:</strong> ' + escapeContactHtml(email) + '</div>' +
+          '<div><strong>Phone:</strong> ' + escapeContactHtml(phone) + '</div>' +
+          '<div><strong>Subject:</strong> ' + escapeContactHtml(subject) + '</div>' +
+          '<div style="margin-top:6px; padding-top:6px; border-top:1px dashed #D8CFC2;"><strong>Message:</strong><br>' +
+          escapeContactHtml(message).replace(/\n/g, "<br>") + '</div>' +
+          '</div>' +
+          '<p style="margin-top:12px; margin-bottom:0; font-size:0.86rem; color:#766B60;">Thank you for contacting Brafé Café &amp; Library. Our team will get back to you soon!</p>',
+        confirmButtonText: "OK, Got it",
+        confirmButtonColor: "#352820"
+      });
+    }
+
+    if (statusAlertEl) {
+      statusAlertEl.innerHTML =
+        '<div class="alert alert-success d-flex align-items-start gap-2 rounded-3 mb-0" role="alert" style="background-color:rgba(120,139,112,0.14); border-color:#788B70; color:#352820;">' +
+        '<i class="bi bi-check-circle-fill mt-1" style="color:#566B50;"></i>' +
+        '<div><strong>Thank you, ' + escapeContactHtml(fullName) + '!</strong> Your message (<code>' + escapeContactHtml(refId) + '</code>) about <strong>' + escapeContactHtml(subject) + '</strong> has been sent. We will reply to <strong>' + escapeContactHtml(email) + '</strong> soon.</div>' +
+        '</div>';
+      statusAlertEl.style.display = "block";
+    }
+
+    contactMessageForm.reset();
+  });
+}
+
 // BRAFE FAQ ACCORDION
 
 const faqItems = document.querySelectorAll(".faq-item");

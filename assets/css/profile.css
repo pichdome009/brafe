@@ -156,6 +156,12 @@
   margin-bottom: 0;
 }
 
+.contact-box-title {
+  font-size: 1.25rem;
+  margin-bottom: 0;
+  margin: auto;
+}
+
 /* Booking items */
 .booking-item {
   display: flex;
