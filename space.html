@@ -9,103 +9,100 @@
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="icon" href="assets/images/logo/brafe-logo.jpg">
     <!-- link bootstrap -->
-  <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
-  <!-- link bootstrap-icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-  <!-- link css -->
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/nav-footer.css">
-  <link rel="stylesheet" href="assets/css/profile.css">
+    <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+    <!-- link bootstrap-icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- link css -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/nav-footer.css">
+    <link rel="stylesheet" href="assets/css/profile.css">
 </head>
 
 <body>
     <!-- navbar login -->
-  <section class="sec-navbar">
-    <nav class="navbar navbar-expand-lg py-3" data-bs-theme="dark">
-      <div class="container">
-        <a class="navbar-brand text-white fs-2 fw-bold d-flex align-items-center gap-2" href="index.html">
-          <span class="brand-logo-box">
-            <img src="assets/images/logo/brafe-logo.jpg" alt="Brafe Logo" class="brand-logo">
-          </span>
-          Brafé
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarLogin"
-          aria-controls="navbarLogin" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarLogin">
-          <ul class="navbar-nav m-auto mb-2 mb-lg-0 fs-5 fw-medium gap-lg-4">
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="index.html">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="about-us.html">About Us</a>
-            </li>
-            <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                aria-expanded="false">
-                Services
-              </a>
-              <ul class="dropdown-menu shadow border-0 rounded-4 p-3 fs-6">
-                <li><a class="dropdown-item rounded-3 py-2 text-white" href="space.html"><i
-                      class="bi bi-lamp-fill me-2"></i>Spaces</a></li>
-                <!-- <li><a class="dropdown-item rounded-3 py-2 text-white" href="index.html#spaces"><i
-                      class="bi bi-people-fill me-2"></i>Group Study Pods</a></li> -->
-                <li><a class="dropdown-item rounded-3 py-2 text-white" href="library.html"><i
-                      class="bi bi-book-half me-2"></i>Library</a></li>
-                <!-- <li><a class="dropdown-item rounded-3 py-2 text-white" href="menu.html"><i
-                      class="bi bi-cup-hot-fill me-2"></i>Café Menu</a></li>
-                <li> -->
-                  <hr class="dropdown-divider">
-                </li>
-                <li><a class="dropdown-item rounded-3 py-2 text-white" href="member-passes.html"><i
-                      class="bi bi-postcard-heart-fill me-2"></i>Member Passes</a></li>
-                <!-- <li><a class="dropdown-item rounded-3 py-2 text-white" href="cart.html"><i
-                      class="bi bi-bag-check-fill me-2"></i>My Booking Cart</a></li> -->
-              </ul>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="menu.html">Menu</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="contact.html">Contact</a>
-            </li>
-          </ul>
+    <section class="sec-navbar sticky-top">
+        <nav class="navbar navbar-expand-lg py-3" data-bs-theme="dark">
+            <div class="container">
+                <a class="navbar-brand text-white fs-2 fw-bold d-flex align-items-center gap-2" href="index.html">
+                    <span class="brand-logo-box">
+                        <img src="assets/images/logo/brafe-logo.jpg" alt="Brafe Logo" class="brand-logo">
+                    </span>
+                    Brafé
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarLogin"
+                    aria-controls="navbarLogin" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarLogin">
+                    <ul class="navbar-nav m-auto mb-2 mb-lg-0 fs-5 fw-medium gap-lg-4">
+                        <li class="nav-item">
+                            <a class="nav-link" aria-current="page" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about-us.html">About Us</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Services
+                            </a>
+                            <ul class="dropdown-menu shadow border-0 rounded-4 p-3 fs-6">
+                                <li><a class="dropdown-item rounded-3 py-2 text-white active" href="space.html"><i
+                                            class="bi bi-lamp-fill me-2"></i>Spaces</a></li>
+                                <li><a class="dropdown-item rounded-3 py-2 text-white" href="library.html"><i
+                                            class="bi bi-book-half me-2"></i>Library</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item rounded-3 py-2 text-white" href="member-passes.html"><i
+                                            class="bi bi-postcard-heart-fill me-2"></i>Member Passes</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="menu.html">Menu</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                    </ul>
 
-          <div class="d-flex align-items-center gap-3">
-            <!-- Cart button -->
-            <a href="cart.html" class="cart-btn" title="View Cart">
-              <i class="bi bi-bag-fill"></i>
-              <span class="cart-count" id="cart-count">0</span>
-            </a>
+                    <div class="d-flex align-items-center gap-3">
+                        <!-- Cart button -->
+                        <a href="cart.html" class="cart-btn" title="View Cart">
+                            <i class="bi bi-bag-fill"></i>
+                            <span class="cart-count" id="cart-count">0</span>
+                        </a>
 
-            <!-- Profile dropdown -->
-            <div class="profile-dropdown dropdown">
-              <button class="nav-profile-btn btn text-white dropdown-toggle d-flex align-items-center gap-2 rounded-pill px-3 py-2"
-                type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <div class="profile-avatar-md"></div>
-                <!-- <i class="bi bi-person-circle fs-5"></i> -->
-                <span class="fw-semibold">Mey Yong</span>
-              </button>
-              <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass rounded-4 p-2 mt-2">
-                <li><a class="dropdown-item dropdown-item-custom rounded-3 py-2 text-white" href="profile.html"><i
-                      class="bi bi-person me-2"></i>My Account</a></li>
-                <li><a class="dropdown-item dropdown-item-custom rounded-3 py-2 text-white mt-1" href="profile.html#bookings"><i
-                      class="bi bi-calendar-check me-2"></i>My Bookings</a></li>
-                <li><a class="dropdown-item dropdown-item-custom rounded-3 py-2 text-white mt-1" href="profile.html#books"><i
-                      class="bi bi-bookmark me-2"></i>Saved Books</a></li>
-                <li>
-                  <hr class="dropdown-divider">
-                </li>
-                <li><a class="dropdown-item dropdown-item-custom rounded-3 py-2 text-danger" href="register.html"><i
-                      class="bi bi-box-arrow-right me-2"></i>Sign Out</a></li>
-              </ul>
+                        <!-- Profile dropdown -->
+                        <div class="profile-dropdown dropdown">
+                            <button
+                                class="nav-profile-btn btn text-white dropdown-toggle d-flex align-items-center gap-2 rounded-pill px-3 py-2"
+                                type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <div class="profile-avatar-md"></div>
+                                <span class="fw-semibold">Mey Yong</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass rounded-4 p-2 mt-2">
+                                <li><a class="dropdown-item dropdown-item-custom rounded-3 py-2 text-white"
+                                        href="profile.html"><i class="bi bi-person me-2"></i>My Account</a></li>
+                                <li><a class="dropdown-item dropdown-item-custom rounded-3 py-2 text-white mt-1"
+                                        href="profile.html#bookings"><i class="bi bi-calendar-check me-2"></i>My
+                                        Bookings</a></li>
+                                <li><a class="dropdown-item dropdown-item-custom rounded-3 py-2 text-white mt-1"
+                                        href="profile.html#books"><i class="bi bi-bookmark me-2"></i>Saved Books</a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item dropdown-item-custom rounded-3 py-2 text-danger"
+                                        href="register.html"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </nav>
-  </section>
+        </nav>
+    </section>
+
     <header class="profile-header">
         <div class="container">
             <div class="profile-breadcrumb">
@@ -118,6 +115,7 @@
             </p>
         </div>
     </header>
+
     <section style="background: #F8F6F1; padding-top: 40px; padding-bottom: 40px;">
         <div class="container">
             <div class="space">
@@ -125,111 +123,112 @@
                     <div class="icon-bg">
                         <a href="#" class="main-icon"><i class='bx bxs-tree'></i></a>
                     </div>
-                <div class="space-text">
-                    <h2 class="sub-title">Walk-In Spaces</h2>
-                    <p>Perfect for those who prefer a more open and airy <br> environment to study or work.</p>
-                </div>
-            </div>
-            <div class="walk-in">
-                <span class="dot"></span>
-                <span>Walk-In</span>
-            </div>
-        </div>
-        <div class="table">
-            <div class="card">
-                <img src="https://images.openai.com/static-rsc-4/143MnVCBv91OGs74iqBp3hWyd6Uma3XU9uuuwZxjHlpiHAsorRql3nGgOagtOnf5SkGZWPanJT6P1XBM7VKPomJje_2P-zY4N98omvecEzW3KwayMucjEEmhOgGF_8huyieGe6BdkB-ZtxooHIY6rayGkzAOvnNaPQqGp51snbirT94e9q_7m1xMDCMi-fyP?purpose=fullsize"
-                    alt="">
-                <div class="desc">
-                    <h3>Cozy Study Corner</h3>
-                    <p>Spacious and well-lit area for collaborative work or individual study.</p>
-                    <div class="bubble">
-                        <span>Indoor</span>
-                        <span>WiFi</span>
-                        <span>Private</span>
-                    </div>
-                    <div class="tb-button">
-                        <button>Walk In</button>
+                    <div class="space-text">
+                        <h2 class="sub-title">Walk-In Spaces</h2>
+                        <p>Perfect for those who prefer a more open and airy <br> environment to study or work.</p>
                     </div>
                 </div>
+                <div class="walk-in">
+                    <span class="dot"></span>
+                    <span>Walk-In</span>
+                </div>
             </div>
-            <div class="card">
-                <img src="https://i.pinimg.com/736x/0a/10/a2/0a10a27e7e0797ea8550d3636ed89ccc.jpg" alt="">
-                <div class="desc">
-                    <h3>Open Study Area</h3>
-                    <p>Perfect for those who prefer a more intimate setting to study or work.</p>
-                    <div class="bubble">
-                        <span>Indoor</span>
-                        <span>WiFi</span>
-                        <span>Large</span>
+            <div class="table">
+                <div class="card">
+                    <img src="https://images.openai.com/static-rsc-4/143MnVCBv91OGs74iqBp3hWyd6Uma3XU9uuuwZxjHlpiHAsorRql3nGgOagtOnf5SkGZWPanJT6P1XBM7VKPomJje_2P-zY4N98omvecEzW3KwayMucjEEmhOgGF_8huyieGe6BdkB-ZtxooHIY6rayGkzAOvnNaPQqGp51snbirT94e9q_7m1xMDCMi-fyP?purpose=fullsize"
+                        alt="">
+                    <div class="desc">
+                        <h3>Cozy Study Corner</h3>
+                        <p>Spacious and well-lit area for collaborative work or individual study.</p>
+                        <div class="bubble">
+                            <span>Indoor</span>
+                            <span>WiFi</span>
+                            <span>Private</span>
+                        </div>
+                        <div class="tb-button">
+                            <button type="button">Walk In</button>
+                        </div>
                     </div>
-                    <div class="tb-button">
-                        <button>Walk In</button>
+                </div>
+                <div class="card">
+                    <img src="https://i.pinimg.com/736x/0a/10/a2/0a10a27e7e0797ea8550d3636ed89ccc.jpg" alt="">
+                    <div class="desc">
+                        <h3>Open Study Area</h3>
+                        <p>Perfect for those who prefer a more intimate setting to study or work.</p>
+                        <div class="bubble">
+                            <span>Indoor</span>
+                            <span>WiFi</span>
+                            <span>Large</span>
+                        </div>
+                        <div class="tb-button">
+                            <button type="button">Walk In</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="assets/images/tables/table.png" alt="">
+                    <div class="desc">
+                        <h3>Modern Workstation</h3>
+                        <p>Equipped with the latest technology for a productive work environment.</p>
+                        <div class="bubble">
+                            <span>Indoor</span>
+                            <span>WiFi</span>
+                            <span>Natural Light</span>
+                        </div>
+                        <div class="tb-button">
+                            <button type="button">Walk In</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://i.pinimg.com/736x/9e/e9/bb/9ee9bb780ee24e43beff218b5b7e7a42.jpg" alt="">
+                    <div class="desc">
+                        <h3>Make Yourself at Home</h3>
+                        <p>Grab a seat wherever you feel most inspired.</p>
+                        <div class="bubble">
+                            <span>Indoor</span>
+                            <span>WiFi</span>
+                            <span>Coffe Scent</span>
+                        </div>
+                        <div class="tb-button">
+                            <button type="button">Walk In</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="assets/images/tables/table2.png" alt="">
+                    <div class="desc">
+                        <h3>Down-to-Earth & Relaxed</h3>
+                        <p>just a cozy corner to chill—we have got a spot waiting for you.</p>
+                        <div class="bubble">
+                            <span>Indoor</span>
+                            <span>WiFi</span>
+                            <span>Large</span>
+                        </div>
+                        <div class="tb-button">
+                            <button type="button">Walk In</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="assets/images/tables/table3.png" alt="">
+                    <div class="desc">
+                        <h3>Your Space, Your Way</h3>
+                        <p>Drop in whenever you need a change of scenery.</p>
+                        <div class="bubble">
+                            <span>Indoor</span>
+                            <span>WiFi</span>
+                            <span>Common</span>
+                        </div>
+                        <div class="tb-button">
+                            <button type="button">Walk In</button>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="card">
-                <img src="assets/images/tables/table.png" alt="">
-                <div class="desc">
-                    <h3>Modern Workstation</h3>
-                    <p>Equipped with the latest technology for a productive work environment.</p>
-                    <div class="bubble">
-                        <span>Indoor</span>
-                        <span>WiFi</span>
-                        <span>Natural Light</span>
-                    </div>
-                    <div class="tb-button">
-                        <button>Walk In</button>
-                    </div>
-                </div>
-            </div>
-            <div class="card">
-                <img src="https://i.pinimg.com/736x/9e/e9/bb/9ee9bb780ee24e43beff218b5b7e7a42.jpg" alt="">
-                <div class="desc">
-                    <h3>Make Yourself at Home</h3>
-                    <p>Grab a seat wherever you feel most inspired.</p>
-                    <div class="bubble">
-                        <span>Indoor</span>
-                        <span>WiFi</span>
-                        <span>Coffe Scent</span>
-                    </div>
-                    <div class="tb-button">
-                        <button>Walk In</button>
-                    </div>
-                </div>
-            </div>
-            <div class="card">
-                <img src="assets/images/tables/table2.png" alt="">
-                <div class="desc">
-                    <h3>Down-to-Earth & Relaxed</h3>
-                    <p>just a cozy corner to chill—we have got a spot waiting for you.</p>
-                    <div class="bubble">
-                        <span>Indoor</span>
-                        <span>WiFi</span>
-                        <span>Large</span>
-                    </div>
-                    <div class="tb-button">
-                        <button>Walk In</button>
-                    </div>
-                </div>
-            </div>
-            <div class="card">
-                <img src="assets/images/tables/table3.png" alt="">
-                <div class="desc">
-                    <h3>Your Space, Your Way</h3>
-                    <p>Drop in whenever you need a change of scenery.</p>
-                    <div class="bubble">
-                        <span>Indoor</span>
-                        <span>WiFi</span>
-                        <span>Common</span>
-                    </div>
-                    <div class="tb-button">
-                        <button>Walk In</button>
-                    </div>
-                </div>
-            </div>
-        </div>
         </div>
     </section>
+
     <section style="background: #EAE5DA; padding-top: 40px; padding-bottom: 40px;">
         <div class="container">
             <div class="space">
@@ -263,7 +262,7 @@
                         </div>
                         <div class="price">
                             <p><span style="font-size: 30px; ">$4</span>/hour</p>
-                            <button>Book Now</button>
+                            <a href="cart.html"><button type="button">Book Now</button></a>
                         </div>
                     </div>
                 </div>
@@ -282,13 +281,14 @@
                         </div>
                         <div class="price">
                             <p><span style="font-size: 30px; ">$4</span>/hour</p>
-                            <button>Book Now</button>
+                            <a href="cart.html"><button type="button">Book Now</button></a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
     <section style="background: #F8F6F1; padding-top: 40px; padding-bottom: 40px;">
         <div class="container">
             <div class="space">
@@ -323,7 +323,7 @@
                         </div>
                         <div class="price">
                             <p><span style="font-size: 30px; ">$8</span>/hour</p>
-                            <button>Book Now</button>
+                            <a href="cart.html"><button type="button">Book Now</button></a>
                         </div>
                     </div>
                 </div>
@@ -342,13 +342,14 @@
                         </div>
                         <div class="price">
                             <p><span style="font-size: 30px; ">$7</span>/hour</p>
-                            <button>Book Now</button>
+                            <a href="cart.html"><button type="button">Book Now</button></a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
     <section style="background: #EAE5DA; padding-top: 50px; padding-bottom: 50px;">
         <div class="container">
             <div class="banner">
@@ -364,232 +365,99 @@
                         <span></span>
                     </div>
                     <div class="register-btt">
-                        <button><i class='bx bxs-user'></i>Register Now</button>
+                        <a href="register.html">
+                            <button type="button"><i class='bx bxs-user'></i> Register Now</button>
+                        </a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    <div class="modal" id="roomModal">
-        <div class="box">
-            <div class="m-left">
-                <img id="mImg" src="" alt="">
-                <span id="mType">Regular</span>
-                <div class="m-title">
-                    <div class="icon-bg"><i class='bx bx-leaf'></i></div>
-                    <h3>Room Features</h3>
-                </div>
-                <div class="list">
-                    <ul>
-                        <li>Quiet and comfortable environment</li>
-                        <li>Power outlets for your devices</li>
-                        <li>Whiteboard for group discussion</li>
-                        <li>Free Wifi</li>
-                    </ul>
-                </div>
-            </div>
 
-            <div class="right">
-                <button class="close-btn" id="closeModal" aria-label="Close"><i class='bx bx-x'></i></button>
-                <h3 id="mName">Room 001</h3>
-                <p id="mDesc"></p>
-
-                <!-- Amenity icons -->
-                <div class="icons">
-                    <div class="icon">
-                        <div class="icon-bg"><i class='bx bx-wifi'></i></div>
-                        <p style="text-align:center; font-size:12px;">WiFi</p>
-                    </div>
-                    <div class="icon">
-                        <div class="icon-bg"><i class='bx bxs-plug'></i></div>
-                        <p style="text-align:center; font-size:12px;">Power</p>
-                    </div>
-                    <div class="icon">
-                        <div class="icon-bg"><i class='bx bx-bell-off'></i></div>
-                        <p style="text-align:center; font-size:12px;">Quiet</p>
-                    </div>
-                    <div class="icon">
-                        <div class="icon-bg"><i class='bx bx-chalkboard'></i></div>
-                        <p style="text-align:center; font-size:12px;">Board</p>
-                    </div>
-                    <div class="icon" id="tvIcon" style="display:none;">
-                        <div class="icon-bg"><i class='bx bx-tv'></i></div>
-                        <p style="text-align:center; font-size:12px;">TV</p>
-                    </div>
-                </div>
-
-                <span class="divider"></span>
-
-                <h3 style="font-size: 20px;">Room Details</h3>
-                <div class="m-top">
-                    <div class="ch">
-                        <i class='bx bxs-door-open'></i>
-                        <div class="info">
-                            <p>Room Type</p>
-                            <p id="mType2">Regular</p>
-                        </div>
-                    </div>
-                    <div class="ch">
-                        <i class='bx bxs-door-open'></i>
-                        <div class="info">
-                            <p>Capacity</p>
-                            <p id="mCap"></p>
-                        </div>
-                    </div>
-                </div>
-                <div class="m-top">
-                    <div class="ch">
-                        <i class='bx bxs-dollar-circle'></i>
-                        <div class="info">
-                            <p>Price</p>
-                            <p id="mPrice"></p>
-                        </div>
-                    </div>
-                    <div class="ch">
-                        <i class='bx bxs-map'></i>
-                        <div class="info">
-                            <p>Location</p>
-                            <p>2nd floor</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Booking form -->
-                <div class="form">
-                    <h3 style="font-size: 18px;">Book This Room</h3>
-                    <div class="sd">
-                        <div class="btt">
-                            <p>Date</p>
-                            <input type="date" style="padding: 6px 12px;">
-                        </div>
-                        <div class="btt">
-                            <p>Duration</p>
-                            <input type="number" placeholder="1 hour" style="padding: 6px;">
-                        </div>
-                    </div>
-                    <div class="sd" style="margin-top: 10px;">
-                        <div class="btt">
-                            <p>Start Time</p>
-                            <input type="time" style="padding: 4px 12px;">
-                        </div>
-                        <div class="btt">
-                            <p>End Time</p>
-                            <input type="time" style="padding: 4px 12px;">
-                        </div>
-                    </div>
-                    <div class="butt">
-                        <button><i class='bx bx-calendar'></i>Book Now</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
     <!-- footer -->
-  <section class="sec-footer" id="contact">
-    <footer class="footer-brafe">
-      <div class="container">
-        <div class="row g-4 mb-5">
-          <div class="col-lg-4 col-md-6">
-            <a href="index.html" class="footer-logo d-inline-flex align-items-center gap-2">
-              <span class="footer-logo-box">
-                <img src="assets/images/logo/brafe-logo.jpg" alt="Brafe Logo" class="footer-logo-img">
-              </span>
-              Brafé <span>| Study Café</span>
-            </a>
-            <p class="mb-4">
-              A calm study café and library sanctuary in Phnom Penh built for focused reading, student projects, and freshly brewed coffee.
-            </p>
-            <div class="d-flex align-items-center">
-              <a href="facebook.html" class="social-icon-btn" title="Facebook — Brafé Study Café" aria-label="Facebook"><i class="bi bi-facebook fs-5"></i></a>
-              <a href="instagram.html" class="social-icon-btn" title="Instagram — @brafe.studycafe" aria-label="Instagram"><i class="bi bi-instagram fs-5"></i></a>
-              <a href="telegram.html" class="social-icon-btn" title="Telegram — @brafe_studycafe" aria-label="Telegram"><i class="bi bi-telegram fs-5"></i></a>
-              <!-- <a href="javascript:void(0)" class="social-icon-btn"><i class="bi bi-youtube fs-5"></i></a> -->
+    <section class="sec-footer" id="contact">
+        <footer class="footer-brafe">
+            <div class="container">
+                <div class="row g-4 mb-5">
+                    <div class="col-lg-4 col-md-6">
+                        <a href="index.html" class="footer-logo d-inline-flex align-items-center gap-2">
+                            <span class="footer-logo-box">
+                                <img src="assets/images/logo/brafe-logo.jpg" alt="Brafe Logo" class="footer-logo-img">
+                            </span>
+                            Brafé <span>| Study Café</span>
+                        </a>
+                        <p class="mb-4">
+                            A calm study café and library sanctuary in Phnom Penh built for focused reading, student
+                            projects, and freshly brewed coffee.
+                        </p>
+                        <div class="d-flex align-items-center">
+                            <a href="facebook.html" class="social-icon-btn" title="Facebook — Brafé Study Café"
+                                aria-label="Facebook"><i class="bi bi-facebook fs-5"></i></a>
+                            <a href="instagram.html" class="social-icon-btn" title="Instagram — @brafe.studycafe"
+                                aria-label="Instagram"><i class="bi bi-instagram fs-5"></i></a>
+                            <a href="telegram.html" class="social-icon-btn" title="Telegram — @brafe_studycafe"
+                                aria-label="Telegram"><i class="bi bi-telegram fs-5"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+                        <h5 class="footer-heading">Quick Links</h5>
+                        <ul class="footer-links">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about-us.html">About Us</a></li>
+                            <li><a href="menu.html">Menu</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="footer-heading">Popular Spaces</h5>
+                        <ul class="footer-links">
+                            <li><a href="space.html"><i class="bi bi-chevron-right text-sage fs-7 me-2"></i>Silent
+                                    Reading Room</a></li>
+                            <li><a href="space.html"><i class="bi bi-chevron-right text-sage fs-7 me-2"></i>Spaces</a>
+                            </li>
+                            <li><a href="library.html"><i class="bi bi-chevron-right text-sage fs-7 me-2"></i>Library
+                                    Book Catalog</a></li>
+                            <li><a href="member-passes.html"><i
+                                        class="bi bi-chevron-right text-sage fs-7 me-2"></i>Member Monthly Pass</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="footer-heading">Contact</h5>
+                        <ul class="footer-links text-light">
+                            <li class="d-flex align-items-start gap-3 mb-3">
+                                <i class="bi bi-geo-alt-fill icon-pin mt-1 fs-5"></i>
+                                <span>Street 275, BKK2, Phnom Penh, Cambodia</span>
+                            </li>
+                            <li class="d-flex align-items-center gap-3 mb-3">
+                                <i class="bi bi-telephone-fill icon-phone fs-5"></i>
+                                <span>+855 (0) 23 555 0142</span>
+                            </li>
+                            <li class="d-flex align-items-center gap-3">
+                                <i class="bi bi-envelope-fill icon-mail fs-5"></i>
+                                <span>brafe.cafe.library@gmail.com</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <hr class="border-secondary opacity-25">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center py-3">
+                    <p class="mb-0 small">
+                        &copy; 2026 Brafé (Study Café & Library). All rights reserved. Designed with
+                        <i class="bi bi-heart text-danger"></i> for students in Cambodia.
+                    </p>
+                </div>
             </div>
-          </div>
+        </footer>
+    </section>
 
-          <div class="col-lg-2 col-md-6">
-            <h5 class="footer-heading">Quick Links</h5>
-            <ul class="footer-links">
-              <li><a href="index.html">Home</a></li>
-              <li><a href="about-us.html">About Us</a></li>
-              <li><a href="menu.html">Menu</a></li>
-              <li><a href="contact.html">Contact</a></li>
-            </ul>
-          </div>
-
-          <div class="col-lg-3 col-md-6">
-            <h5 class="footer-heading">Popular Spaces</h5>
-            <ul class="footer-links">
-              <li><a href="space.html"><i class="bi bi-chevron-right text-sage fs-7 me-2"></i>Silent Reading Room</a></li>
-              <li><a href="space.html"><i class="bi bi-chevron-right text-sage fs-7 me-2"></i>Spaces</a></li>
-              <li><a href="library.html"><i class="bi bi-chevron-right text-sage fs-7 me-2"></i>Library Book Catalog</a></li>
-              <li><a href="member-passes.html"><i class="bi bi-chevron-right text-sage fs-7 me-2"></i>Member Monthly Pass</a></li>
-            </ul>
-          </div>
-
-          <div class="col-lg-3 col-md-6">
-            <h5 class="footer-heading">Contact</h5>
-            <ul class="footer-links text-light">
-              <li class="d-flex align-items-start gap-3 mb-3">
-                <i class="bi bi-geo-alt-fill icon-pin mt-1 fs-5"></i>
-                <span>Street 275, BKK2, Phnom Penh, Cambodia</span>
-              </li>
-              <li class="d-flex align-items-center gap-3 mb-3">
-                <i class="bi bi-telephone-fill icon-phone fs-5"></i>
-                <span>+855 (0) 23 555 0142</span>
-              </li>
-              <li class="d-flex align-items-center gap-3">
-                <i class="bi bi-envelope-fill icon-mail fs-5"></i>
-                <span>brafe.cafe.library@gmail.com</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <hr class="border-secondary opacity-25">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center py-3">
-          <p class="mb-0 small">
-            &copy; 2026 Brafé (Study Café & Library). All rights reserved. Designed with
-            <i class="bi bi-heart text-danger"></i> for students in Cambodia.
-          </p>
-        </div>
-      </div>
-    </footer>
-  </section>
+    <!-- link js -->
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/global_cart.js"></script>
 </body>
-<script>
-    const modal = document.getElementById('roomModal');
 
-    function openModal(card) {
-        const desc = card.querySelectorAll('.desc > p');
-
-        document.getElementById('mImg').src = card.querySelector('img').src;
-        document.getElementById('mType').textContent = card.querySelector('.regular').textContent.trim();
-        document.getElementById('mType2').textContent = card.querySelector('.regular').textContent.trim();
-        document.getElementById('mName').textContent = card.querySelector('h3').textContent;
-        document.getElementById('mCap').textContent = desc[0].textContent.trim() + ' people';
-        document.getElementById('mDesc').textContent = desc[1].textContent.trim();
-        document.getElementById('mPrice').textContent = card.querySelector('.price span').textContent + ' / hour';
-
-        modal.classList.add('open');
-        document.body.classList.add('no-scroll');
-    }
-
-    function closeModal() {
-        modal.classList.remove('open');
-        document.body.classList.remove('no-scroll');
-    }
-
-    document.querySelectorAll('.room .card').forEach(card => {
-        card.addEventListener('click', () => openModal(card));
-    });
-
-    document.getElementById('closeModal').addEventListener('click', closeModal);
-    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-    document.addEventListener('keydown', e => { if (e.ke = y === 'Escape') closeModal(); });
-</script>
-<!-- link js -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script src="assets/js/global_cart.js"></script>
 </html>
