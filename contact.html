@@ -22,7 +22,7 @@
 
 
   <!-- Main navbar -->
-  <section class="sec-navbar">
+  <section class="sec-navbar sticky-top">
     <nav class="navbar navbar-expand-lg py-3" data-bs-theme="dark">
       <div class="container">
         <a class="navbar-brand text-white fs-2 fw-bold d-flex align-items-center gap-2" href="index.html">
@@ -38,7 +38,7 @@
         <div class="collapse navbar-collapse" id="navbarLogin">
           <ul class="navbar-nav m-auto mb-2 mb-lg-0 fs-5 fw-medium gap-lg-4">
             <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+              <a class="nav-link" aria-current="page" href="index.html">Home</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="about-us.html">About Us</a>
@@ -70,7 +70,7 @@
               <a class="nav-link" href="menu.html">Menu</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="contact.html">Contact</a>
+              <a class="nav-link active" href="contact.html">Contact</a>
             </li>
           </ul>
 
@@ -209,20 +209,20 @@
             <form id="profile-form-message">
               <div class="row g-3">
                 <div class="col-md-6">
-                  <label class="form-label small text-secondary">Full Name</label>
-                  <input type="text" class="form-control" placeholder="e.g. Mey Yong" required value="">
+                  <label class="form-label small text-secondary" for="contact-name">Full Name</label>
+                  <input type="text" id="contact-name" class="form-control" placeholder="e.g. Mey Yong" required value="">
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label small text-secondary">Email Address</label>
-                  <input type="email" class="form-control" placeholder="e.g. exmaple@gmail.com" required value="">
+                  <label class="form-label small text-secondary" for="contact-email">Email Address</label>
+                  <input type="email" id="contact-email" class="form-control" placeholder="e.g. example@gmail.com" required value="">
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label small text-secondary">Phone Number</label>
-                  <input type="text" class="form-control" placeholder="e.g. +855 (0) 23 555 0143" required value="">
+                  <label class="form-label small text-secondary" for="contact-phone">Phone Number</label>
+                  <input type="text" id="contact-phone" class="form-control" placeholder="e.g. +855 (0) 23 555 0143" required value="">
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label small text-secondary">Subject</label>
-                  <select class="form-select" required>
+                  <label class="form-label small text-secondary" for="contact-subject">Subject</label>
+                  <select id="contact-subject" class="form-select" required>
                     <option selected>General Inquiry</option>
                     <option>Table Reservation</option>
                     <option>Menu & Pricing</option>
@@ -232,9 +232,10 @@
                   </select>
                 </div>
                 <div class="text-area-message">
-                  <label class="form-label small text-secondary">Your Message</label>
-                  <textarea name="message" id="message" placeholder="Write your messagea here..."></textarea>
+                  <label class="form-label small text-secondary" for="message">Your Message</label>
+                  <textarea name="message" id="message" placeholder="Write your message here..." required></textarea>
                 </div>
+                <div class="col-12" id="contact-status-alert" style="display: none;"></div>
                 <div class="col-12 mt-3">
                   <button type="submit" class="btn btn-primary">Send Message</button>
                 </div>
@@ -307,7 +308,7 @@
               </div>
               <div class="socail-media-contact">
                 <div class="profile-box-header mt-3">
-                  <h4 class="profile-box-title">Follow Our</h4>
+                  <h4 class="contact-box-title">Follow Our</h4>
                 </div>
                 <div class="socail-medai-links">
                   <ul class="d-flex socai-links">
